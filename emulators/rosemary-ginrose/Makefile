@@ -1,5 +1,5 @@
 PORTNAME=	rosemary
-PORTVERSION=	26.0.5.0
+PORTVERSION=	26.0.6.0
 CATEGORIES=	emulators
 PKGNAMESUFFIX=	-ginrose
 
@@ -20,7 +20,7 @@ RUN_DEPENDS=	${LOCALBASE}/lib/libSDL3.so.0:devel/sdl3 \
 USES=		cargo gl
 USE_GITHUB=	yes
 GH_ACCOUNT=	nunreasonable
-GH_TAGNAME=	ginrose-26.0.5.0
+GH_TAGNAME=	ginrose-26.0.6.0
 USE_GL=		egl
 
 CARGO_BUILD_ARGS=	--bin rosemary
