@@ -22,7 +22,6 @@
     SUBDIR += Nanosaur
     SUBDIR += OpenLara
     SUBDIR += OpenLoco
-    SUBDIR += OpenTomb
     SUBDIR += SRB2
     SUBDIR += SpaceCadetPinball
     SUBDIR += SpaceCadetPinball-devel
@@ -98,7 +97,6 @@
     SUBDIR += blackjackclient
     SUBDIR += blackshadeselite
     SUBDIR += blinken
-    SUBDIR += blinkensisters
     SUBDIR += blobby
     SUBDIR += blobwars
     SUBDIR += block
@@ -112,7 +110,6 @@
     SUBDIR += bomber
     SUBDIR += bomberclone
     SUBDIR += bombherman
-    SUBDIR += bomns
     SUBDIR += bovo
     SUBDIR += braincurses
     SUBDIR += brainparty
@@ -211,7 +208,6 @@
     SUBDIR += doom-wolfendoom
     SUBDIR += doomlegacy
     SUBDIR += doomsday
-    SUBDIR += dreamchess
     SUBDIR += duel
     SUBDIR += dunelegacy
     SUBDIR += dungeon
@@ -301,7 +297,6 @@
     SUBDIR += fretsonfire
     SUBDIR += fretsonfire-data
     SUBDIR += frikqcc
-    SUBDIR += frobtads
     SUBDIR += frotz
     SUBDIR += frozen-bubble
     SUBDIR += fs2open
@@ -690,7 +685,6 @@
     SUBDIR += nwndata
     SUBDIR += nxengine
     SUBDIR += oblige
-    SUBDIR += odamex
     SUBDIR += oldrunner
     SUBDIR += omega
     SUBDIR += oneko-sakura
@@ -713,7 +707,6 @@
     SUBDIR += openbubbles
     SUBDIR += openbve
     SUBDIR += opencity
-    SUBDIR += openclaw
     SUBDIR += openclonk
     SUBDIR += openenroth
     SUBDIR += openfodder

@@ -25,7 +25,7 @@ BUILD_DEPENDS=	bash:shells/bash \
 		ggrep:textproc/gnugrep \
 		terminfo-db>0:misc/terminfo-db \
 		${LOCALBASE}/lib/compat/libssl.so.111:misc/compat13x
-LIB_DEPENDS=	libbrotlienc.so:archivers/brotli \
+LIB_DEPENDS?=	libbrotlienc.so:archivers/brotli \
 		libicuuc.so:devel/icu \
 		libinotify.so:devel/libinotify \
 		libunwind.so.11:devel/libunwind-devel
@@ -51,15 +51,15 @@ DOTNET_ENV+=	CMAKE_LIBRARY_PATH=${LOCALBASE}/libunwind11/lib \
 		CPATH=${LOCALBASE}/libunwind11/include
 
 BOOTSTRAP_DOTNETVERSION?=			10.0
-BOOTSTRAP_SDKVERSION?=				${BOOTSTRAP_DOTNETVERSION}.112
-BOOTSTRAP_SDKVERSIONSUFFIX?=			-servicing.26422.108
+BOOTSTRAP_SDKVERSION?=				${BOOTSTRAP_DOTNETVERSION}.114
+BOOTSTRAP_SDKVERSIONSUFFIX?=			-servicing.26522.126
 BOOTSTRAP_SOURCEBUILT_ARTIFACTS_DISTNAME?=	Private.SourceBuilt.Artifacts.${BOOTSTRAP_SDKVERSION}${BOOTSTRAP_SDKVERSIONSUFFIX}.freebsd-${DOTNET_ARCH}
 BOOTSTRAP_SDK_DISTNAME=				dotnet-sdk-${BOOTSTRAP_SDKVERSION}-freebsd-${DOTNET_ARCH}
 
 DOTNETVERSION?=		10.0
 SDKVERSION?=		${DOTNETVERSION}.114
 SDKVERSIONSUFFIX?=	-servicing.26522.126
-SDKSERVICESUFFIX?=	-servicing.26422.108
+SDKSERVICESUFFIX?=	-servicing.26522.126
 MANIFESTSUFFIX=		${DOTNETVERSION}.100
 DOTNET_ARCH=		${ARCH:S|amd64|x64|:C|aarch64|arm64|}
 SDK_DISTNAME?=		dotnet-sdk-${SDKVERSION}-${SDK_RID}

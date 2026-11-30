@@ -1,6 +1,6 @@
 PORTNAME=	clickhouse
 DISTVERSIONPREFIX=	v
-DISTVERSION=	26.8.11.7
+DISTVERSION=	26.8.16.41
 DISTVERSIONSUFFIX=-lts
 CATEGORIES=	databases
 DIST_SUBDIR=	${PORTNAME}
@@ -10,7 +10,7 @@ MAINTAINER=	bofh@FreeBSD.org
 COMMENT=	Fast open-source OLAP database management system
 WWW=		https://clickhouse.com/
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
 
 ONLY_FOR_ARCHS=	aarch64 amd64 powerpc64le
 ONLY_FOR_ARCHS_REASON=	only supported on aarch64, amd64 and powerpc64le
@@ -78,6 +78,9 @@ TEST_CMAKE_BOOL=	ENABLE_TESTS
 
 BINARY_ALIAS=	find=${LOCALBASE}/bin/gfind \
 		grep=${LOCALBASE}/bin/ggrep
+
+# Required by StringZilla when used from outside the StringZilla build
+CFLAGS_aarch64+=-DSZ_USE_NEON=1
 
 .include <bsd.port.options.mk>
 

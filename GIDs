@@ -348,13 +348,13 @@ airplane_radiosd:*:403:
 svn:*:404:
 rustfs:*:405:
 tuwunel:*:406:
-# free: 407
-# free: 408
-# free: 409
+continuwuity:*:407:
+woodpecker:*:408:
+emfor:*:409:
 # free: 410
 uhub:*:411:
-# free: 412
-# free: 413
+paseo-relay:*:412:
+paseo-hub:*:413:
 # free: 414
 # free: 415
 # free: 416
@@ -772,7 +772,7 @@ statsd:*:826:
 _tuptime:*:827:
 cirrus:*:828:
 # free: 829
-# free: 830
+opencloud:*:830:
 telemt:*:831:
 beehive:*:832:
 bhyvemgrd:*:833:
