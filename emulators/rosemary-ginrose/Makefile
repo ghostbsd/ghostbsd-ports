@@ -1,5 +1,5 @@
 PORTNAME=	rosemary
-PORTVERSION=	26.0.6.0
+PORTVERSION=	26.0.7.0
 CATEGORIES=	emulators
 PKGNAMESUFFIX=	-ginrose
 
@@ -13,14 +13,15 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 ONLY_FOR_ARCHS=	amd64
 ONLY_FOR_ARCHS_REASON=	runs x86-64 macOS programs natively, without the lifter on other hosts yet
 
+BUILD_DEPENDS=	sdl3>=3.4.0:devel/sdl3
 LIB_DEPENDS=	libcurl.so:ftp/curl
 RUN_DEPENDS=	${LOCALBASE}/lib/libSDL3.so.0:devel/sdl3 \
 		${LOCALBASE}/lib/libvulkan.so.1:graphics/vulkan-loader
 
-USES=		cargo gl
+USES=		cargo gl pkgconfig
 USE_GITHUB=	yes
 GH_ACCOUNT=	nunreasonable
-GH_TAGNAME=	ginrose-26.0.6.0
+GH_TAGNAME=	ginrose-26.0.7.0
 USE_GL=		egl
 
 CARGO_BUILD_ARGS=	--bin rosemary
