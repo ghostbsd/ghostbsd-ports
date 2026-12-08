@@ -1,11 +1,11 @@
 PORTNAME=	rosemary
-PORTVERSION=	26.0.7.0
+PORTVERSION=	26.1.0.0
 CATEGORIES=	emulators
 PKGNAMESUFFIX=	-ginrose
 
 MAINTAINER=	rafaelpasquarella@gmail.com
 COMMENT=	Ginrose's build of Rosemary, a compatibility layer for macOS apps
-WWW=		https://github.com/nunreasonable/rosemary
+WWW=		https://github.com/nunreasonable/ginrose-rosemary
 
 LICENSE=	GPLv3
 LICENSE_FILE=	${WRKSRC}/LICENSE
@@ -21,7 +21,8 @@ RUN_DEPENDS=	${LOCALBASE}/lib/libSDL3.so.0:devel/sdl3 \
 USES=		cargo gl pkgconfig
 USE_GITHUB=	yes
 GH_ACCOUNT=	nunreasonable
-GH_TAGNAME=	ginrose-26.0.7.0
+GH_PROJECT=	ginrose-rosemary
+GH_TAGNAME=	ginrose-26.1.0.0
 USE_GL=		egl
 
 CARGO_BUILD_ARGS=	--bin rosemary
