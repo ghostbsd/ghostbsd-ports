@@ -1,5 +1,5 @@
 PORTNAME=	rosemary
-PORTVERSION=	26.1.0.0
+PORTVERSION=	26.1.1.0
 CATEGORIES=	emulators
 PKGNAMESUFFIX=	-ginrose
 
@@ -22,7 +22,7 @@ USES=		cargo gl pkgconfig
 USE_GITHUB=	yes
 GH_ACCOUNT=	nunreasonable
 GH_PROJECT=	ginrose-rosemary
-GH_TAGNAME=	ginrose-26.1.0.0
+GH_TAGNAME=	ginrose-26.1.1.0
 USE_GL=		egl
 
 CARGO_BUILD_ARGS=	--bin rosemary
