@@ -1,0 +1,10 @@
+[
+{ type: install
+  message: <<EOM
+To let RustDesk accept incoming connections, enable and start the service:
+
+  sysrc rustdesk_enable=YES
+  service rustdesk start
+EOM
+}
+]
