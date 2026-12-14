@@ -16,7 +16,7 @@ load_rc_config "${name}"
 : "${rustdesk_pidfile:=/var/run/${name}.pid}"
 
 pidfile="${rustdesk_pidfile}"
-procname="${rustdesk_bin}"
+procname="/usr/sbin/daemon"
 command="/usr/sbin/daemon"
 command_args="-f -P ${pidfile} -r -t ${name} -- ${rustdesk_bin} --service"
 
