@@ -1,8 +1,11 @@
 [
 { type: install
   message: <<EOM
-To let RustDesk accept incoming connections, enable and start the service:
+To let RustDesk accept incoming connections, enable and start the service.
+It finds the desktop session through ConsoleKit2, which needs D-Bus running:
 
+  sysrc dbus_enable=YES
+  service dbus start
   sysrc rustdesk_enable=YES
   service rustdesk start
 EOM

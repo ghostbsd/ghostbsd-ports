@@ -1,7 +1,7 @@
 #!/bin/sh
 
 # PROVIDE: rustdesk
-# REQUIRE: NETWORKING LOGIN
+# REQUIRE: NETWORKING LOGIN dbus
 # KEYWORD: shutdown
 
 . /etc/rc.subr
@@ -32,7 +32,7 @@ rustdesk_prestart()
 
 rustdesk_poststop()
 {
-	/bin/pkill -f "^${rustdesk_bin} --" 2>/dev/null || true
+	/bin/pkill -f "^${rustdesk_bin} --(service|server)( |$)" 2>/dev/null || true
 }
 
 run_rc_command "$1"
