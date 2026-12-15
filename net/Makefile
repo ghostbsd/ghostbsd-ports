@@ -1517,6 +1517,7 @@
     SUBDIR += rubygem-xmlrpc
     SUBDIR += rude
     SUBDIR += rustconn
+    SUBDIR += rustdesk
     SUBDIR += rustdesk-server
     SUBDIR += ryu
     SUBDIR += s3m

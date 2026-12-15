@@ -1,0 +1,6 @@
+RustDesk is an open source remote desktop application: it lets you control
+other computers and lets others control this one, through public or
+self-hosted rendezvous/relay servers.
+
+This port builds the native FreeBSD fork, with X11 screen capture,
+PulseAudio sound, ConsoleKit2 session tracking and a GTK3 interface.
