@@ -1,6 +1,6 @@
 PORTNAME=	ginrose
 DISTVERSIONPREFIX=	v
-DISTVERSION=	26.1.2.0
+DISTVERSION=	26.1.3.1
 CATEGORIES=	games
 
 MAINTAINER=	rafaelpasquarella@gmail.com
