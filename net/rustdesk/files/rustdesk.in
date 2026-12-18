@@ -1,0 +1,38 @@
+#!/bin/sh
+
+# PROVIDE: rustdesk
+# REQUIRE: NETWORKING LOGIN dbus
+# KEYWORD: shutdown
+
+. /etc/rc.subr
+
+name="rustdesk"
+rcvar="rustdesk_enable"
+
+load_rc_config "${name}"
+
+: "${rustdesk_enable:=NO}"
+: "${rustdesk_bin:=%%PREFIX%%/bin/rustdesk}"
+: "${rustdesk_pidfile:=/var/run/${name}.pid}"
+
+pidfile="${rustdesk_pidfile}"
+procname="/usr/sbin/daemon"
+command="/usr/sbin/daemon"
+command_args="-f -P ${pidfile} -r -t ${name} -- ${rustdesk_bin} --service"
+
+start_precmd="rustdesk_prestart"
+stop_postcmd="rustdesk_poststop"
+
+rustdesk_prestart()
+{
+	export PATH="${PATH}:%%PREFIX%%/sbin:%%PREFIX%%/bin"
+	export PULSE_LATENCY_MSEC=60
+	export PIPEWIRE_LATENCY=1024/48000
+}
+
+rustdesk_poststop()
+{
+	/bin/pkill -f "^${rustdesk_bin} --(service|server)( |$)" 2>/dev/null || true
+}
+
+run_rc_command "$1"
