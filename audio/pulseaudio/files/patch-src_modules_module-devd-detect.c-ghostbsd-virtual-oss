@@ -2,10 +2,12 @@ GhostBSD: load module-oss for virtual_oss dsp_<name> devices as devfs creates th
 with their mixer_<name>, and unload it when they go. Switch to a device that is
 plugged in or turned on, and save it as the default, so the last device used
 comes back after a reboot. A virtual_oss device is switched to without saving
-it: it is absent at boot, and the device used before it stays the saved one.
+it: it may be absent at boot, and the device used before it stays the saved one.
 Switch to the FreeBSD default when a jack in use is unplugged, using the
 kernel's dev.pcm.N.play.connected and rec.connected.
 
+--- src/modules/module-devd-detect.c.orig
++++ src/modules/module-devd-detect.c
 @@ -28,13 +28,30 @@
  #include <string.h>
  #include <sys/socket.h>
@@ -255,7 +257,7 @@ kernel's dev.pcm.N.play.connected and rec.connected.
 +    if (m) {
 +        device->module = m->index;
 +        pa_log_info("Device %s module loaded (%u).", device->cdev, m->index);
-+        /* Not saved: a speaker is absent at boot, so the saved default stays the device used before it. */
++        /* Not saved: a speaker may be absent at boot, so the saved default stays the device used before it. */
 +        pa_log_info("Switching to sink %s, not saved.", device->cdev);
 +        pa_core_set_policy_default_sink(u->core, device->cdev);
 +    } else
