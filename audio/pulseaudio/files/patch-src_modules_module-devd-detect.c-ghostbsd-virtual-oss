@@ -1,0 +1,458 @@
+GhostBSD: load module-oss for virtual_oss dsp_<name> devices as devfs creates them,
+with their mixer_<name>, and unload it when they go. Switch to a device that is
+plugged in or turned on, and save it as the default, so the last device used
+comes back after a reboot. A virtual_oss device is switched to without saving
+it: it is absent at boot, and the device used before it stays the saved one.
+Switch to the FreeBSD default when a jack in use is unplugged, using the
+kernel's dev.pcm.N.play.connected and rec.connected.
+
+@@ -28,13 +28,30 @@
+ #include <string.h>
+ #include <sys/socket.h>
+ #include <sys/un.h>
++/* GhostBSD: begin use the last device */
++#include <sys/types.h>
++#include <sys/sysctl.h>
++/* GhostBSD: end */
++/* GhostBSD: begin virtual_oss devices */
++#include <dirent.h>
+ 
++#include <pulse/rtclock.h>
++#include <pulse/timeval.h>
++#include <pulse/xmalloc.h>
++/* GhostBSD: end */
++
+ #include <pulsecore/core-util.h>
+ #include <pulsecore/module.h>
+ #include <pulsecore/hashmap.h>
+ #include <pulsecore/iochannel.h>
+ #include <pulsecore/ioline.h>
+ #include <pulsecore/log.h>
++/* GhostBSD: begin use the last device */
++#include <pulsecore/core.h>
++#include <pulsecore/namereg.h>
++#include <pulsecore/sink.h>
++#include <pulsecore/source.h>
++/* GhostBSD: end */
+ 
+ PA_MODULE_AUTHOR("Greg V");
+ PA_MODULE_DESCRIPTION("Detect hotplugged audio hardware and load matching drivers");
+@@ -42,23 +59,352 @@
+ PA_MODULE_LOAD_ONCE(true);
+ PA_MODULE_USAGE("");
+ 
++/* GhostBSD: begin use the last device */
++#define JACK_UNITS_MAX 32
++/* GhostBSD: end */
++
+ struct userdata {
+     pa_core *core;
+     pa_hashmap *devices;
+     pa_iochannel *io;
+     pa_ioline *line;
++    /* GhostBSD: begin virtual_oss devices */
++    pa_hashmap *virtual_devices;    /* struct virtual_device, by cdev name */
++    /* GhostBSD: end */
++    /* GhostBSD: begin use the last device */
++    pa_defer_event *startup_check;
++    int play_jacks[JACK_UNITS_MAX];     /* by pcm unit: 1 plugged in, 0 unplugged, -1 no jack sense */
++    int rec_jacks[JACK_UNITS_MAX];
++    /* GhostBSD: end */
++};
++
++/* GhostBSD: begin use the last device */
++/*
++ * A switch sets the configured default, which module-default-device-restore saves, so the last device used comes
++ * back after a reboot. A device that goes falls back to the FreeBSD default: module-oss gives that unit the highest
++ * priority, and check_jacks() switches away from an unplugged jack.
++ */
++static void use_sink(struct userdata *u, pa_sink *sink) {
++    pa_log_info("Switching to sink %s.", sink->name);
++    pa_core_set_configured_default_sink(u->core, sink->name);
++}
++
++static void use_source(struct userdata *u, pa_source *source) {
++    pa_log_info("Switching to source %s.", source->name);
++    pa_core_set_configured_default_source(u->core, source->name);
++}
++
++/* The unit of a "/dev/dspN" device string; false for any other device. */
++static bool parse_dsp_unit(pa_proplist *proplist, unsigned *unit) {
++    const char *device = pa_proplist_gets(proplist, PA_PROP_DEVICE_STRING);
++    char *end;
++
++    if (!device || !pa_startswith(device, "/dev/dsp"))
++        return false;
++    device += strlen("/dev/dsp");
++    if (*device < '0' || *device > '9')
++        return false;
++    *unit = (unsigned) strtoul(device, &end, 10);
++    return *end == '\0';
++}
++
++static void use_unit(struct userdata *u, bool playback, unsigned unit) {
++    pa_sink *sink;
++    pa_source *source;
++    unsigned device_unit;
++    uint32_t idx;
++
++    if (playback) {
++        PA_IDXSET_FOREACH(sink, u->core->sinks, idx) {
++            if (parse_dsp_unit(sink->proplist, &device_unit) && device_unit == unit) {
++                use_sink(u, sink);
++                return;
++            }
++        }
++    } else {
++        PA_IDXSET_FOREACH(source, u->core->sources, idx) {
++            if (!source->monitor_of && parse_dsp_unit(source->proplist, &device_unit) && device_unit == unit) {
++                use_source(u, source);
++                return;
++            }
++        }
++    }
++}
++
++/* The unit of the default sink or source, or -1 when it is not a /dev/dspN device. */
++static int unit_in_use(struct userdata *u, bool playback) {
++    pa_proplist *proplist = NULL;
++    unsigned unit;
++
++    if (playback && u->core->default_sink)
++        proplist = u->core->default_sink->proplist;
++    else if (!playback && u->core->default_source)
++        proplist = u->core->default_source->proplist;
++
++    if (!proplist || !parse_dsp_unit(proplist, &unit))
++        return -1;
++    return (int) unit;
++}
++
++static bool read_pcm_parent(unsigned unit, char *parent, size_t size) {
++    char name[64];
++    size_t length = size - 1;
++
++    pa_snprintf(name, sizeof(name), "dev.pcm.%u.%%parent", unit);
++    if (sysctlbyname(name, parent, &length, NULL, 0) != 0)
++        return false;
++    parent[length] = '\0';
++    return true;
++}
++
++/* 1 plugged in, 0 unplugged, -1 when the kernel reports no jack state. */
++static int read_jack(unsigned unit, bool playback) {
++    char name[64];
++    int connected;
++    size_t length = sizeof(connected);
++
++    pa_snprintf(name, sizeof(name), "dev.pcm.%u.%s.connected", unit, playback ? "play" : "rec");
++    if (sysctlbyname(name, &connected, &length, NULL, 0) != 0)
++        return -1;
++    return connected ? 1 : 0;
++}
++
++/*
++ * Compare the jacks on the default unit's card with their last state: switch to a jack plugged in, and away from
++ * an unplugged one in use. Other cards are left out, so an HDMI monitor never takes over.
++ */
++static void check_jacks(struct userdata *u, bool playback) {
++    int *jacks = playback ? u->play_jacks : u->rec_jacks;
++    char default_parent[32];
++    char parent[32];
++    int default_unit;
++    int in_use;
++    int state;
++    size_t length = sizeof(default_unit);
++    unsigned unit;
++
++    if (sysctlbyname("hw.snd.default_unit", &default_unit, &length, NULL, 0) != 0 || default_unit < 0 ||
++        !read_pcm_parent((unsigned) default_unit, default_parent, sizeof(default_parent)))
++        return;
++
++    for (unit = 0; unit < JACK_UNITS_MAX; unit++) {
++        state = -1;
++        if (read_pcm_parent(unit, parent, sizeof(parent)) && pa_streq(parent, default_parent))
++            state = read_jack(unit, playback);
++        if (jacks[unit] == 0 && state == 1)
++            use_unit(u, playback, unit);
++        jacks[unit] = state;
++    }
++
++    in_use = unit_in_use(u, playback);
++    if (in_use >= 0 && in_use < JACK_UNITS_MAX && in_use != default_unit && jacks[in_use] == 0)
++        use_unit(u, playback, (unsigned) default_unit);
++}
++
++/* Read "!system=SND subsystem=CONN type=OUT cdev=dspN", or type=IN, sent when a jack is plugged or unplugged. */
++static bool parse_jack_event(const char *s, bool *playback) {
++    if (!pa_startswith(s, "!system=SND ") || !strstr(s, " subsystem=CONN "))
++        return false;
++
++    if (strstr(s, " type=OUT "))
++        *playback = true;
++    else if (strstr(s, " type=IN "))
++        *playback = false;
++    else
++        return false;
++    return true;
++}
++
++static void use_virtual_devices(struct userdata *u);
++
++/* Runs after the startup script, so module-default-device-restore has restored the last device. */
++static void startup_check_cb(pa_mainloop_api *api, pa_defer_event *event, void *data) {
++    struct userdata *u = data;
++
++    api->defer_free(event);
++    u->startup_check = NULL;
++    check_jacks(u, true);
++    check_jacks(u, false);
++    use_virtual_devices(u);
++}
++/* GhostBSD: end */
++
++/* GhostBSD: begin virtual_oss devices */
++/* A /dev/dsp_<name> device, such as virtual_oss makes for a Bluetooth speaker. */
++struct virtual_device {
++    struct userdata *userdata;
++    char *cdev;                 /* dsp_<name> */
++    uint32_t module;            /* PA_INVALID_INDEX until loaded */
++    pa_time_event *wait;        /* gives virtual_oss time to create mixer_<name> */
+ };
+ 
++#define VIRTUAL_PREFIX "dsp_"
++#define VIRTUAL_MIXER_WAIT_USEC PA_USEC_PER_SEC
++
++static void virtual_device_free(void *data) {
++    struct virtual_device *device = data;
++
++    if (device->wait)
++        device->userdata->core->mainloop->time_free(device->wait);
++    pa_xfree(device->cdev);
++    pa_xfree(device);
++}
++
++static void load_virtual_device(struct virtual_device *device) {
++    struct userdata *u = device->userdata;
++    const char *name = device->cdev + strlen(VIRTUAL_PREFIX);
++    pa_module *m = NULL;
++    char *mixer;
++    char *args;
++
++    /* Playback only: a speaker's virtual_oss records nothing. */
++    mixer = pa_sprintf_malloc("/dev/mixer_%s", name);
++    if (access(mixer, F_OK) == 0)
++        args = pa_sprintf_malloc("device=/dev/%s sink_name=%s sink_properties=device.description=%s record=0 "
++                                 "mixer_device=%s", device->cdev, device->cdev, name, mixer);
++    else
++        args = pa_sprintf_malloc("device=/dev/%s sink_name=%s sink_properties=device.description=%s record=0",
++                                 device->cdev, device->cdev, name);
++    pa_xfree(mixer);
++
++    pa_module_load(&m, u->core, "module-oss", args);
++    pa_xfree(args);
++
++    if (m) {
++        device->module = m->index;
++        pa_log_info("Device %s module loaded (%u).", device->cdev, m->index);
++        /* Not saved: a speaker is absent at boot, so the saved default stays the device used before it. */
++        pa_log_info("Switching to sink %s, not saved.", device->cdev);
++        pa_core_set_policy_default_sink(u->core, device->cdev);
++    } else
++        pa_log_info("Device %s failed to load module.", device->cdev);
++}
++
++static void virtual_wait_done(pa_mainloop_api *api, pa_time_event *event, const struct timeval *tv, void *data) {
++    struct virtual_device *device = data;
++
++    api->time_free(event);
++    device->wait = NULL;
++    load_virtual_device(device);
++}
++
++static void add_virtual_device(struct userdata *u, const char *cdev, bool wait) {
++    struct virtual_device *device;
++
++    if (pa_hashmap_get(u->virtual_devices, cdev))
++        return;
++
++    device = pa_xnew0(struct virtual_device, 1);
++    device->userdata = u;
++    device->cdev = pa_xstrdup(cdev);
++    device->module = PA_INVALID_INDEX;
++    pa_hashmap_put(u->virtual_devices, device->cdev, device);
++
++    if (wait)
++        device->wait = pa_core_rttime_new(u->core, pa_rtclock_now() + VIRTUAL_MIXER_WAIT_USEC, virtual_wait_done,
++                                          device);
++    else
++        load_virtual_device(device);
++}
++
++static void remove_virtual_device(struct userdata *u, const char *cdev) {
++    struct virtual_device *device;
++
++    if (!(device = pa_hashmap_remove(u->virtual_devices, cdev)))
++        return;
++
++    if (device->module != PA_INVALID_INDEX) {
++        pa_log_info("Device %s (module %u) removed.", device->cdev, device->module);
++        pa_module_unload_request_by_index(u->core, device->module, true);
++    }
++    virtual_device_free(device);
++}
++
++/* Read "!system=DEVFS subsystem=CDEV type=CREATE cdev=dsp_<name>", or DESTROY; false for any other event. */
++static bool parse_devfs_event(const char *s, bool *created, char *cdev, size_t size) {
++    const char *start;
++    size_t length;
++
++    if (!pa_startswith(s, "!system=DEVFS ") || !strstr(s, " subsystem=CDEV "))
++        return false;
++
++    if (strstr(s, " type=CREATE "))
++        *created = true;
++    else if (strstr(s, " type=DESTROY "))
++        *created = false;
++    else
++        return false;
++
++    if (!(start = strstr(s, " cdev=" VIRTUAL_PREFIX)))
++        return false;
++    start += strlen(" cdev=");
++    length = strcspn(start, " \n");
++    if (length <= strlen(VIRTUAL_PREFIX) || length >= size)
++        return false;
++
++    memcpy(cdev, start, length);
++    cdev[length] = '\0';
++    return true;
++}
++
++/* The devices that were there before PulseAudio started. */
++static void scan_virtual_devices(struct userdata *u) {
++    struct dirent *entry;
++    DIR *dir;
++
++    if (!(dir = opendir("/dev")))
++        return;
++    while ((entry = readdir(dir)))
++        if (pa_startswith(entry->d_name, VIRTUAL_PREFIX))
++            add_virtual_device(u, entry->d_name, false);
++    closedir(dir);
++}
++
++/* Restoring the saved default at startup clears the speaker found by the scan, so it is set again. */
++static void use_virtual_devices(struct userdata *u) {
++    struct virtual_device *device;
++    void *state;
++
++    PA_HASHMAP_FOREACH(device, u->virtual_devices, state)
++        if (device->module != PA_INVALID_INDEX)
++            pa_core_set_policy_default_sink(u->core, device->cdev);
++}
++/* GhostBSD: end */
++
+ static void line_callback(pa_ioline *line, const char *s, void *userdata) {
+     struct userdata *u = userdata;
+     pa_module *m = NULL;
+     unsigned devnum;
+     uint32_t modidx;
+     char args[64];
++    /* GhostBSD: begin virtual_oss devices */
++    char cdev[64];
++    bool created;
++    /* GhostBSD: end */
++    /* GhostBSD: begin use the last device */
++    bool playback;
++    /* GhostBSD: end */
+ 
+     pa_assert(line);
+     pa_assert(u);
+ 
++    /* GhostBSD: begin virtual_oss devices */
++    if (parse_devfs_event(s, &created, cdev, sizeof(cdev))) {
++        if (created)
++            add_virtual_device(u, cdev, true);
++        else
++            remove_virtual_device(u, cdev);
++        return;
++    }
++    /* GhostBSD: end */
++
++    /* GhostBSD: begin use the last device */
++    if (parse_jack_event(s, &playback)) {
++        check_jacks(u, playback);
++        return;
++    }
++    /* GhostBSD: end */
++
+     if (sscanf(s, "+pcm%u", &devnum) == 1) {
+         pa_snprintf(args, sizeof(args), "device=/dev/dsp%u", devnum);
+         pa_module_load(&m, u->core, "module-oss", args);
+@@ -66,6 +412,10 @@
+         if (m) {
+             pa_hashmap_put(u->devices, (void *)(uintptr_t)devnum, (void *)(uintptr_t)m->index);
+             pa_log_info("Card %u module loaded (%u).", devnum, m->index);
++            /* GhostBSD: begin use the last device */
++            use_unit(u, true, devnum);
++            use_unit(u, false, devnum);
++            /* GhostBSD: end */
+         } else {
+             pa_log_info("Card %u failed to load module.", devnum);
+         }
+@@ -87,12 +437,19 @@
+     struct userdata *u = NULL;
+     struct sockaddr_un addr = { .sun_family = AF_UNIX };
+     int fd;
++    /* GhostBSD: begin use the last device */
++    unsigned unit;
++    /* GhostBSD: end */
+ 
+     pa_assert(m);
+ 
+     m->userdata = u = pa_xnew0(struct userdata, 1);
+     u->core = m->core;
+     u->devices = pa_hashmap_new_full(pa_idxset_trivial_hash_func, pa_idxset_trivial_compare_func, NULL, (pa_free_cb_t) device_free);
++    /* GhostBSD: begin virtual_oss devices */
++    u->virtual_devices = pa_hashmap_new_full(pa_idxset_string_hash_func, pa_idxset_string_compare_func, NULL,
++                                             virtual_device_free);
++    /* GhostBSD: end */
+ 
+     if ((fd = socket(AF_UNIX, SOCK_SEQPACKET, 0)) < 0) {
+         pa_log("Failed to open socket for devd.");
+@@ -111,6 +468,18 @@
+     pa_assert_se(u->line = pa_ioline_new(u->io));
+     pa_ioline_set_callback(u->line, line_callback, m->userdata);
+ 
++    /* GhostBSD: begin virtual_oss devices */
++    /* After connecting, so a device that appears meanwhile is not missed. */
++    scan_virtual_devices(u);
++    /* GhostBSD: end */
++    /* GhostBSD: begin use the last device */
++    for (unit = 0; unit < JACK_UNITS_MAX; unit++) {
++        u->play_jacks[unit] = -1;
++        u->rec_jacks[unit] = -1;
++    }
++    u->startup_check = m->core->mainloop->defer_new(m->core->mainloop, startup_check_cb, u);
++    /* GhostBSD: end */
++
+     return 0;
+ }
+ 
+@@ -125,6 +494,15 @@
+     if (u->devices)
+         pa_hashmap_free(u->devices);
+ 
++    /* GhostBSD: begin virtual_oss devices */
++    if (u->virtual_devices)
++        pa_hashmap_free(u->virtual_devices);
++    /* GhostBSD: end */
++    /* GhostBSD: begin use the last device */
++    if (u->startup_check)
++        m->core->mainloop->defer_free(u->startup_check);
++    /* GhostBSD: end */
++
+     if (u->line)
+         pa_ioline_close(u->line);
+ 

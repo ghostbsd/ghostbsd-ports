@@ -1,0 +1,70 @@
+GhostBSD: add mixer_device= so a virtual_oss device can name its own mixer.
+
+--- src/modules/oss/module-oss.c.orig
++++ src/modules/oss/module-oss.c
+@@ -90,6 +90,9 @@
+         "channel_map=<channel map> "
+         "fragments=<number of fragments> "
+         "fragment_size=<fragment size> "
++        /* GhostBSD: begin mixer_device */
++        "mixer_device=<OSS mixer device> "
++        /* GhostBSD: end */
+         "mmap=<enable memory mapping?>");
+ #ifdef __linux__
+ PA_MODULE_DEPRECATED("Please use module-alsa-card instead of module-oss!");
+@@ -108,6 +111,9 @@
+     pa_rtpoll *rtpoll;
+ 
+     char *device_name;
++    /* GhostBSD: begin mixer_device */
++    char *mixer_name;   /* NULL: guess it from device_name */
++    /* GhostBSD: end */
+ 
+     pa_memchunk memchunk;
+ 
+@@ -150,6 +156,9 @@
+     "channels",
+     "channel_map",
+     "mmap",
++    /* GhostBSD: begin mixer_device */
++    "mixer_device",
++    /* GhostBSD: end */
+     NULL
+ };
+ 
+@@ -819,7 +828,14 @@
+ static int open_mixer(struct userdata *u, int *p_devmask) {
+     int mixer_fd;
+ 
+-    mixer_fd = pa_oss_open_mixer_for_device(u->device_name);
++    /* GhostBSD: begin mixer_device */
++    if (u->mixer_name) {
++        mixer_fd = pa_open_cloexec(u->mixer_name, O_RDWR|O_NDELAY, 0);
++        if (mixer_fd < 0)
++            pa_log_warn("Failed to open mixer '%s': %s", u->mixer_name, pa_cstrerror(errno));
++    } else
++        mixer_fd = pa_oss_open_mixer_for_device(u->device_name);
++    /* GhostBSD: end */
+     if (mixer_fd < 0)
+         return (mixer_fd);
+ 
+@@ -1353,6 +1369,9 @@
+     u->mode = mode;
+     u->frame_size = pa_frame_size(&ss);
+     u->device_name = pa_xstrdup(dev);
++    /* GhostBSD: begin mixer_device */
++    u->mixer_name = pa_xstrdup(pa_modargs_get_value(ma, "mixer_device", NULL));
++    /* GhostBSD: end */
+     u->in_nfrags = u->out_nfrags = (uint32_t) (u->nfrags = nfrags);
+     u->out_fragment_size = u->in_fragment_size = (uint32_t) (u->frag_size = frag_size);
+     u->orig_frag_size = orig_frag_size;
+@@ -1648,6 +1667,9 @@
+         pa_close(u->fd);
+ 
+     pa_xfree(u->device_name);
++    /* GhostBSD: begin mixer_device */
++    pa_xfree(u->mixer_name);
++    /* GhostBSD: end */
+ 
+     pa_xfree(u);
+ }
