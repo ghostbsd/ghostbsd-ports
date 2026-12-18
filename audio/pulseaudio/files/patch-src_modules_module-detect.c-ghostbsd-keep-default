@@ -1,0 +1,44 @@
+GhostBSD: let module-default-device-restore restore the user's pick at startup.
+
+--- src/modules/module-detect.c.orig
++++ src/modules/module-detect.c
+@@ -165,35 +165,10 @@
+             if (pa_module_load(&m, c, "module-oss", args) < 0)
+                 continue;
+ 
+-            if (!pa_endswith(line, "default"))
+-                continue;
+-
+-            const char *p = strrchr(line, '(');
+-
+-            if (!p)
+-                continue;
+-
+-            if (!c->configured_default_sink && (strstr(p, "play") || (strstr(p, "p:") && !strstr(p, "(0p:")))) {
+-                uint32_t idx = PA_IDXSET_INVALID;
+-                pa_sink *s;
+-                PA_IDXSET_FOREACH(s, c->sinks, idx) {
+-                    if (s->module == m) {
+-                        pa_core_set_configured_default_sink(c, s->name);
+-                        break;
+-                    }
+-                }
+-            }
+-
+-            if (!c->configured_default_source && (strstr(p, "rec") || (strstr(p, "r:") && !strstr(p, "/0r:")))) {
+-                uint32_t idx = PA_IDXSET_INVALID;
+-                pa_source *s;
+-                PA_IDXSET_FOREACH(s, c->sources, idx) {
+-                    if (s->module == m) {
+-                        pa_core_set_configured_default_source(c, s->name);
+-                        break;
+-                    }
+-                }
+-            }
++            /* GhostBSD: begin keep the saved default */
++            /* Setting the "default" unit here would block module-default-device-restore from restoring
++             * the user's pick. module-oss gives that unit the highest priority instead. */
++            /* GhostBSD: end */
+         }
+ 
+         n++;

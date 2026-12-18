@@ -1,0 +1,74 @@
+GhostBSD: raise the priority of the hw.snd.default_unit sink and source, so
+PulseAudio falls back to the FreeBSD default when the default device goes.
+
+--- src/modules/oss/module-oss.c.orig
++++ src/modules/oss/module-oss.c
+@@ -42,6 +42,9 @@
+ 
+ #include <sys/soundcard.h>
+ #include <sys/ioctl.h>
++/* GhostBSD: begin default unit priority */
++#include <sys/sysctl.h>
++/* GhostBSD: end */
+ #include <stdlib.h>
+ #include <stdio.h>
+ #include <errno.h>
+@@ -1260,7 +1263,36 @@
+      * processing messages until we received PA_MESSAGE_SHUTDOWN */
+     pa_asyncmsgq_post(u->thread_mq.outq, PA_MSGOBJECT(u->core), PA_CORE_MESSAGE_UNLOAD_MODULE, u->module, 0, NULL, NULL);
+     pa_asyncmsgq_wait_for(u->thread_mq.inq, PA_MESSAGE_SHUTDOWN);
++}
++
++/* GhostBSD: begin default unit priority */
++/* Above the other OSS devices, so PulseAudio falls back to it when the default sink or source goes. */
++#define DEFAULT_UNIT_PRIORITY 100
++
++static bool is_default_unit(const char *device) {
++    const char *digits;
++    char *end;
++    unsigned long unit;
++    int default_unit;
++    size_t size = sizeof(default_unit);
++
++    if (!pa_startswith(device, "/dev/dsp"))
++        return false;
++
++    digits = device + strlen("/dev/dsp");
++    if (*digits == '\0')
++        return true;    /* /dev/dsp opens the default unit */
++    if (*digits < '0' || *digits > '9')
++        return false;
++    unit = strtoul(digits, &end, 10);
++    if (*end != '\0')
++        return false;
++
++    if (sysctlbyname("hw.snd.default_unit", &default_unit, &size, NULL, 0) < 0)
++        return false;
++    return unit == (unsigned long) default_unit;
+ }
++/* GhostBSD: end */
+ 
+ int pa__init(pa_module*m) {
+ 
+@@ -1453,6 +1485,10 @@
+         }
+ 
+         u->source->parent.process_msg = source_process_msg;
++        /* GhostBSD: begin default unit priority */
++        if (is_default_unit(u->device_name))
++            u->source->priority += DEFAULT_UNIT_PRIORITY;
++        /* GhostBSD: end */
+         u->source->set_state_in_io_thread = source_set_state_in_io_thread_cb;
+         u->source->userdata = u;
+ 
+@@ -1523,6 +1559,10 @@
+         }
+ 
+         u->sink->parent.process_msg = sink_process_msg;
++        /* GhostBSD: begin default unit priority */
++        if (is_default_unit(u->device_name))
++            u->sink->priority += DEFAULT_UNIT_PRIORITY;
++        /* GhostBSD: end */
+         u->sink->set_state_in_io_thread = sink_set_state_in_io_thread_cb;
+         u->sink->userdata = u;
+ 
