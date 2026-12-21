@@ -1,5 +1,5 @@
 PORTNAME=	selenium-webdriver
-PORTVERSION=	4.52.0
+PORTVERSION=	4.55.0
 CATEGORIES=	www rubygems
 MASTER_SITES=	RG
 
@@ -16,8 +16,14 @@ RUN_DEPENDS=	rubygem-base64>=0.2<1:converters/rubygem-base64 \
 		rubygem-rubyzip>=1.2.2<4.0:archivers/rubygem-rubyzip \
 		rubygem-websocket>=1.0<2:www/rubygem-websocket
 
-USES=		gem
+USES=		cpe gem
+CPE_PRODUCT=	selenium
 
 NO_ARCH=	yes
 
-.include <bsd.port.mk>
+.include <bsd.port.pre.mk>
+
+# The gem ships a read-only ${PORTNAME}.gemspec. Generate ours separately.
+GEMSPEC=	${DISTNAME}.gemspec
+
+.include <bsd.port.post.mk>

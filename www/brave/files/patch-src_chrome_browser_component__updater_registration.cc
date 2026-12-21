@@ -1,4 +1,4 @@
---- src/chrome/browser/component_updater/registration.cc.orig	2026-10-18 18:43:23 UTC
+--- src/chrome/browser/component_updater/registration.cc.orig	2026-11-24 12:50:30 UTC
 +++ src/chrome/browser/component_updater/registration.cc
 @@ -93,7 +93,7 @@
  #endif  // BUILDFLAG(ENABLE_WIDEVINE_CDM_COMPONENT)
@@ -18,7 +18,7 @@
  #include "chrome/browser/component_updater/wasm_tts_engine_component_installer.h"
  #endif  // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
  
-@@ -227,12 +227,12 @@ void RegisterComponentsForUpdate() {
+@@ -226,12 +226,12 @@ void RegisterComponentsForUpdate() {
  #endif  // BUILDFLAG(ENABLE_ON_DEVICE_TRANSLATION)
  
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \

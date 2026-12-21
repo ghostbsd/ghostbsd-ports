@@ -1,5 +1,5 @@
 PORTNAME=	rustfs
-DISTVERSION=	1.0.7
+DISTVERSION=	1.1.0
 CATEGORIES=	www
 MASTER_SITES=	https://github.com/rustfs/console/releases/download/v${CONSOLE_VERSION}/:console
 DISTFILES=	rustfs-console-v${CONSOLE_VERSION}.zip:console
@@ -17,11 +17,12 @@ BROKEN_i386=	Mark BROKEN on i386: rustc runs out of memory.
 BUILD_DEPENDS=	protoc:devel/protobuf
 LIB_DEPENDS=	libzstd.so:archivers/zstd
 
-USES=		cargo cmake:indirect
+USES=		cargo cmake:indirect cpe
 USE_GITHUB=	yes
 USE_RC_SUBR=	${PORTNAME}
+CPE_TARGET_SW=	rust
 
-CONSOLE_VERSION=	0.1.44
+CONSOLE_VERSION=	0.1.51
 
 # install the built binaries directly; cargo install would rebuild them
 CARGO_BUILD_ARGS=	--package rustfs
@@ -39,6 +40,12 @@ GROUPS=		${PORTNAME}
 PLIST_SUB=	DBDIR=${RUSTFS_DBDIR} GROUP=${GROUPS} USER=${USERS}
 
 RUSTFS_DBDIR?=	/var/db/${PORTNAME}
+
+.include <bsd.port.options.mk>
+
+.if ${ARCH} == powerpc64le
+CARGO_ENV+=	RUSTC_BOOTSTRAP=rustfs_erasure_codec
+.endif
 
 post-extract:
 	@${MKDIR} ${WRKSRC}/rustfs/static

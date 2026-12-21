@@ -1,5 +1,5 @@
-TIMESTAMP = 1794461576
-SHA256 (go/archivers_nfpm/nfpm-v2.49.0/v2.49.0.mod) = 69f5bd7ec4257fd8ccd24e0fa7a231a2ada240aea0b2c9f88d026639904cdd48
-SIZE (go/archivers_nfpm/nfpm-v2.49.0/v2.49.0.mod) = 4225
-SHA256 (go/archivers_nfpm/nfpm-v2.49.0/v2.49.0.zip) = 20a3021a6ec2c08bc588c815b1c8f3e5ff78ebfdacdb7a1b40f06a5c84f23060
-SIZE (go/archivers_nfpm/nfpm-v2.49.0/v2.49.0.zip) = 385721
+TIMESTAMP = 1797094007
+SHA256 (go/archivers_nfpm/nfpm-v2.49.2/v2.49.2.mod) = 50d71ce663dd7b1d487c33604ed1a9ceb9f802d03160c2a1bd31ce238087f888
+SIZE (go/archivers_nfpm/nfpm-v2.49.2/v2.49.2.mod) = 4106
+SHA256 (go/archivers_nfpm/nfpm-v2.49.2/v2.49.2.zip) = cbd45edf6b986d4246a862daf7bc75ac415578241faa735c604285dcd17dc96e
+SIZE (go/archivers_nfpm/nfpm-v2.49.2/v2.49.2.zip) = 389576

@@ -1,13 +1,12 @@
 PORTNAME=	awesome-cli
 DISTVERSIONPREFIX=	v
 DISTVERSION=	0.7.6
-PORTREVISION=	20
+PORTREVISION=	21
 CATEGORIES=	devel
 
 MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Command-line tool to explore Awesome lists
-WWW=		https://project-awesome.org/umutphp/awesome-cli \
-		https://github.com/umutphp/awesome-cli
+WWW=		https://github.com/umutphp/awesome-cli/
 
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE

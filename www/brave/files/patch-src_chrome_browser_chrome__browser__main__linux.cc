@@ -1,15 +1,15 @@
---- src/chrome/browser/chrome_browser_main_linux.cc.orig	2026-10-18 18:43:23 UTC
+--- src/chrome/browser/chrome_browser_main_linux.cc.orig	2026-11-24 12:50:30 UTC
 +++ src/chrome/browser/chrome_browser_main_linux.cc
-@@ -22,7 +22,7 @@
+@@ -24,7 +24,7 @@
  #include "device/bluetooth/dbus/bluez_dbus_manager.h"
  #include "ui/base/l10n/l10n_util.h"
  
 -#if BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
- #include "ui/ozone/public/ozone_platform.h"
- #if BUILDFLAG(USE_DBUS)
- #include "components/dbus/thread_linux/dbus_thread_linux.h"
-@@ -66,8 +66,10 @@ void ChromeBrowserMainPartsLinux::PostCr
+ #include "base/containers/to_vector.h"
+ #include "chrome/browser/profiles/profile_attributes_entry.h"
+ #include "chrome/browser/profiles/profile_attributes_storage.h"
+@@ -88,8 +88,10 @@ void ChromeBrowserMainPartsLinux::PostCr
  
  #if !BUILDFLAG(IS_CHROMEOS)
  #if BUILDFLAG(USE_DBUS)
@@ -20,7 +20,7 @@
    session_end_listener_ = SessionEndListenerLinux::Create();
  #endif  // BUILDFLAG(USE_DBUS)
  #endif  // !BUILDFLAG(IS_CHROMEOS)
-@@ -75,7 +77,7 @@ void ChromeBrowserMainPartsLinux::PostCr
+@@ -97,7 +99,7 @@ void ChromeBrowserMainPartsLinux::PostCr
    ChromeBrowserMainPartsPosix::PostCreateMainMessageLoop();
  }
  
@@ -29,12 +29,22 @@
  void ChromeBrowserMainPartsLinux::PostMainMessageLoopRun() {
    ChromeBrowserMainPartsPosix::PostMainMessageLoopRun();
    ui::OzonePlatform::GetInstance()->PostMainMessageLoopRun();
-@@ -109,7 +111,7 @@ void ChromeBrowserMainPartsLinux::PostBr
- #endif  // BUILDFLAG(USE_DBUS) && !BUILDFLAG(IS_CHROMEOS)
+@@ -114,7 +116,7 @@ void ChromeBrowserMainPartsLinux::PrePro
+       base::BindOnce(base::IgnoreResult(&base::GetLinuxDistro)));
+ #endif
  
- void ChromeBrowserMainPartsLinux::PostDestroyThreads() {
--#if BUILDFLAG(IS_CHROMEOS)
-+#if BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_BSD)
-   // No-op; per PostBrowserStart() comment, this is done elsewhere.
- #else
+-#if BUILDFLAG(IS_LINUX)
++#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
+   // Browser windows pick their WM_CLASS / app_id when they are created, so
+   // find out which profiles have a per-profile desktop entry before the first
+   // window is opened. This is a handful of stat() calls for profiles other
+@@ -151,7 +153,9 @@ void ChromeBrowserMainPartsLinux::PostDe
  #if BUILDFLAG(USE_DBUS)
+   session_end_listener_.reset();
+ #endif
++#if !BUILDFLAG(IS_BSD)
+   bluez::BluezDBusManager::Shutdown();
++#endif
+   // TODO(shelley.vohr): Call dbus_thread_linux::Shutdown() here. It cannot run
+   // yet because the in-process device service (battery, wifi, wake lock) is
+   // destroyed after this last BrowserMainParts hook and still dereferences

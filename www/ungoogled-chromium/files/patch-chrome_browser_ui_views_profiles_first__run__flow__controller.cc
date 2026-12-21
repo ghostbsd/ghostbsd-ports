@@ -1,6 +1,6 @@
---- chrome/browser/ui/views/profiles/first_run_flow_controller.cc.orig	2026-11-17 11:49:09 UTC
+--- chrome/browser/ui/views/profiles/first_run_flow_controller.cc.orig	2026-12-02 00:03:02 UTC
 +++ chrome/browser/ui/views/profiles/first_run_flow_controller.cc
-@@ -86,7 +86,7 @@
+@@ -88,7 +88,7 @@
  #include "chrome/installer/util/shell_util.h"
  #endif
  
@@ -9,7 +9,7 @@
  #include "base/check_deref.h"
  #include "base/i18n/language_tag.h"
  #include "chrome/browser/browser_process.h"
-@@ -1199,7 +1199,7 @@ bool FirstRunFlowController::AreEffectsEnabled() const
+@@ -1194,7 +1194,7 @@ void FirstRunFlowController::MaybeTriggerHatsSurvey() 
  }
  
  void FirstRunFlowController::MaybeTriggerHatsSurvey() {

@@ -1,6 +1,6 @@
---- src/media/gpu/chromeos/mailbox_video_frame_converter.cc.orig	2026-10-18 18:43:23 UTC
+--- src/media/gpu/chromeos/mailbox_video_frame_converter.cc.orig	2026-11-24 12:50:30 UTC
 +++ src/media/gpu/chromeos/mailbox_video_frame_converter.cc
-@@ -231,7 +231,7 @@ MailboxVideoFrameConverter::GenerateShar
+@@ -229,7 +229,7 @@ MailboxVideoFrameConverter::GenerateShar
                             VideoPixelFormatToString(origin_frame->format()));
      return nullptr;
    }

@@ -1,6 +1,6 @@
 PORTNAME=	erlang
 DISTVERSIONPREFIX=	OTP-
-DISTVERSION=	27.3.4.20
+DISTVERSION=	27.3.4.21
 CATEGORIES=	lang parallel java
 PKGNAMESUFFIX=	-runtime${PORTVERSION:C/\..*//}
 DIST_SUBDIR=	erlang
@@ -13,7 +13,7 @@ LICENSE=	APACHE20
 
 USES=		compiler cpe gmake ncurses perl5
 CPE_VENDOR=	erlang
-CPE_PRODUCT=	erlang/otp
+CPE_PRODUCT=	erlang\/otp
 USE_GITHUB=	nodefault
 GH_ACCOUNT=	erlang:otp,corba
 GH_PROJECT=	otp:otp corba:corba

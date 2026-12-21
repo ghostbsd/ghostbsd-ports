@@ -1,3 +1,3 @@
-TIMESTAMP = 1795803527
-SHA256 (kubernetes-kubernetes-v1.37.3_GH0.tar.gz) = e855a5151a209537df57e10c13eb07ab164e2fc50137a6649e99e5366bc0bb57
-SIZE (kubernetes-kubernetes-v1.37.3_GH0.tar.gz) = 42220200
+TIMESTAMP = 1797497196
+SHA256 (kubernetes-kubernetes-v1.38.0_GH0.tar.gz) = 830b964b2f7a2c940c4f04dca24e15f2b47de40190f76d6a5be0e09dc8f949ac
+SIZE (kubernetes-kubernetes-v1.38.0_GH0.tar.gz) = 47683572

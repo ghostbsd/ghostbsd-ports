@@ -1,5 +1,5 @@
-TIMESTAMP = 1795839120
-SHA256 (go/misc_crush/crush-v0.104.0/v0.104.0.mod) = cad68c2151fd3293381f9b1818387d5efeca1f1b3833c7abf1b6695dacc50b3a
-SIZE (go/misc_crush/crush-v0.104.0/v0.104.0.mod) = 9767
-SHA256 (go/misc_crush/crush-v0.104.0/v0.104.0.zip) = e88c4e2179f7ce3964a5cd433039b6a81d96b3dbddb28c8c8fe8c4a1dfb3a423
-SIZE (go/misc_crush/crush-v0.104.0/v0.104.0.zip) = 3922673
+TIMESTAMP = 1797818954
+SHA256 (go/misc_crush/crush-v1.1.0/v1.1.0.mod) = 0912dbd05448cfcc0d79841eeb8133fb8eb7a3a478561bb5f9902e18b6a9819e
+SIZE (go/misc_crush/crush-v1.1.0/v1.1.0.mod) = 9785
+SHA256 (go/misc_crush/crush-v1.1.0/v1.1.0.zip) = c053e74ddd0a9184d7070c36a4a82733325cd8be7732f11539c8699a21b265e0
+SIZE (go/misc_crush/crush-v1.1.0/v1.1.0.zip) = 6865575

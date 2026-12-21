@@ -1,5 +1,5 @@
 PORTNAME=	chromium
-PORTVERSION=	158.0.8127.36
+PORTVERSION=	159.0.8154.58
 PORTREVISION=	1
 PULSEMV=	16
 PULSEV=		${PULSEMV}.1
@@ -139,6 +139,7 @@ GN_ARGS+=	clang_use_chrome_plugins=false \
 		optimize_webui=true \
 		toolkit_views=true \
 		treat_warnings_as_errors=false \
+		use_alloc_token=false \
 		use_allocator_shim=false \
 		use_aura=true \
 		use_custom_libcxx=true \
@@ -282,6 +283,10 @@ FFMPEG_TARGET=	x64
 BUILD_DEPENDS+=	nasm:devel/nasm
 PLIST_SUB+=	NOT_AARCH64=""
 FFMPEG_TARGET=	ia32
+.endif
+
+.if ${ARCH} == amd64 && !empty(CXXFLAGS:M-march=*) && empty(MACHINE_CPU:Mavx512)
+GN_ARGS+=	allow_avx512=false
 .endif
 
 FFMPEG_BDIR=	${WRKSRC}/third_party/ffmpeg/build.${FFMPEG_TARGET}.freebsd/${FFMPEG_BRAND}

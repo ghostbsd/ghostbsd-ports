@@ -1,7 +1,7 @@
 PORTNAME=	rage
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.12.1
-PORTREVISION=	2
+DISTVERSION=	0.13.0
+PORTREVISION=	1
 CATEGORIES=	security
 PKGNAMESUFFIX=	-encryption
 
@@ -9,9 +9,9 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Simple, modern, and secure file encryption tool, using the age format
 WWW=		https://github.com/str4d/rage
 
-LICENSE=	APACHE20 MIT
+LICENSE=	Apache-2.0 MIT
 LICENSE_COMB=	dual
-LICENSE_FILE_APACHE20=	${WRKSRC}/LICENSE-APACHE
+LICENSE_FILE_Apache-2.0=	${WRKSRC}/LICENSE-APACHE
 LICENSE_FILE_MIT=	${WRKSRC}/LICENSE-MIT
 
 LIB_DEPENDS=	libfuse.so:filesystems/fusefs-libs \
@@ -21,7 +21,7 @@ USES=		cargo
 USE_GITHUB=	yes
 GH_ACCOUNT=	str4d
 
-CARGO_FEATURES=	mount
+CARGO_FEATURES=	fuser/libfuse mount
 
 CONFLICTS=	rage
 

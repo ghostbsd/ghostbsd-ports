@@ -1,6 +1,6 @@
 --- src/watchdog/__init__.py.orig
 +++ src/watchdog/__init__.py
-@@ -186,7 +186,7 @@ Mount = namedtuple(
+@@ -207,7 +207,7 @@ Mount = namedtuple(
  
  NFSSTAT_TIMEOUT = 5
  
@@ -9,7 +9,7 @@
  PROCESS_NAME_TIMEOUT_SEC = 5
  
  PROC_STAT_PATH_FORMAT = "/proc/%s/stat"
-@@ -826,6 +826,58 @@ def get_file_safe_mountpoint(mount):
+@@ -989,6 +989,58 @@ def get_file_safe_mountpoint(mount):
      return mountpoint + "." + opts["port"]
  
  
@@ -68,7 +68,7 @@
  def get_current_local_nfs_mounts(mount_file="/proc/mounts"):
      """
      Return a dict of the current NFS mounts for servers running on localhost, keyed by the mountpoint and port as it
-@@ -833,7 +885,92 @@ def get_current_local_nfs_mounts(mount_file="/proc/mounts"):
+@@ -996,7 +1048,92 @@ def get_current_local_nfs_mounts(mount_file="/proc/mounts"):
      """
      mounts = []
  
@@ -162,7 +162,7 @@
          with open(mount_file) as f:
              for mount in f:
                  try:
-@@ -1790,6 +1927,65 @@ def check_stunnel_health(
+@@ -2672,6 +2809,65 @@ def check_stunnel_health(
          rewrite_state_file(state, state_file_dir, state_file)
  
      stunnel_pid = state["pid"]
@@ -225,10 +225,10 @@
 +        restart_tls_tunnel(child_procs, state, state_file_dir, state_file)
 +        return
 +
-     process = subprocess.Popen(
-         ["df", mountpoint],
-         stdout=subprocess.DEVNULL,
-@@ -2748,10 +2944,12 @@ def check_process_name_and_state(pid):
+     try:
+         process = popen_with_spawn_deadline(
+             ["df", mountpoint],
+@@ -3828,10 +4024,12 @@ def check_process_name_and_state(pid):
  
      Reads /proc/<pid>/stat, never /proc/<pid>/cmdline: a cmdline read enters the
      target's address space and can block forever on a wedged process. `state` is
@@ -242,7 +242,7 @@
  
      try:
          with open(PROC_STAT_PATH_FORMAT % pid, "rb") as f:
-@@ -2799,6 +2997,34 @@ def _check_process_name_and_state_macos(pid):
+@@ -3879,6 +4077,34 @@ def _check_process_name_and_state_macos(pid):
          return None, None
  
  

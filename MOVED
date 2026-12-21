@@ -3228,7 +3228,6 @@ x11-fonts/noto-sans-symbols-basic|x11-fonts/noto-sans-symbols|2024-05-13|Remove 
 x11-fonts/noto-sans-symbols-extra|x11-fonts/noto-sans-symbols|2024-05-13|Remove obsoleted port. Use x11-fonts/noto-sans-symbols instead
 x11-fonts/noto-serif-basic|x11-fonts/noto-serif|2024-05-13|Remove obsoleted port. Use x11-fonts/noto-serif instead
 x11-fonts/noto-serif-extra|x11-fonts/noto-serif|2024-05-13|Remove obsoleted port. Use x11-fonts/noto-serif instead
-sysutils/vector||2024-05-15|Has expired: Unmaintained in tree and broken for months
 irc/sic||2024-05-15|Has expired: Last upstream release was in 2001 and no upstream WWW
 x11/wmctrl|x11/wmctrl-fork|2024-05-18|Forked due to the upstream being no longer available; the port had no maintainer
 devel/tarpaulin|devel/cargo-tarpaulin|2024-05-19|Rename port and package to reflect that this is a Cargo plugin
@@ -4866,7 +4865,6 @@ devel/libbfd||2025-12-07|Obsolete port, use devel/binutils instead
 graphics/kdegraphics-mobipocket@qt5|graphics/kdegraphics-mobipocket|2025-12-12|Unflavorize port. Qt5 support has been dropped upstream
 graphics/kdegraphics-mobipocket@qt6|graphics/kdegraphics-mobipocket|2025-12-12|Unflavorize port. Qt5 support has been dropped upstream
 cad/meshlab||2025-12-12|Remove broken port
-math/octave-forge-onsas||2025-12-15|Incompatible with octave packaging structure
 devel/equinix-metal-cli||2025-12-15|Has expired: Equinix Platform EOL upstream
 lang/typstfmt||2025-12-15|Discontinued, upstream repository archived on June 8, 2024
 www/py-requests-kerberos|security/py-requests-kerberos|2025-12-17|Remove duplicate port. Use security/py-requests-kerberos instead
@@ -5711,7 +5709,6 @@ devel/cpp-netlib||2026-10-04|Broken for more than a year and upstream is inactiv
 devel/eclipse-titan||2026-10-04|Broken for more than a year in tree
 dns/dog||2026-10-04|Broken for years in tree and upstream is inactive
 games/frogatto||2026-10-04|Broken for than a year in tree
-lang/intel-compute-runtime||2026-10-04|Broken for than a year in tree
 math/xlapack||2026-10-04|Broken for than a year in tree
 net-p2p/libtorrent-rasterbar||2026-10-04|Broken for than a year in tree and no consumers left
 sysutils/twmn||2026-10-04|Broken for more than a year in tree
@@ -5892,3 +5889,64 @@ devel/libarea||2026-11-30|Has expired: Abandoned upstream, does not build with C
 devel/kdbg||2026-11-30|Has expired: Unmaintained, does not build with CMake 4
 lang/mono5.10||2026-11-30|Has expired: Ports default to a newer version, no consumers left
 science/aircraft-datcom||2026-11-30|Has expired: Ancient software, does not build with CMake 4
+mail/rspamd-devel||2026-11-30|Has expired: Behind the main port, does not build with CMake 4
+devel/luabind||2026-11-30|Has expired: Abandoned upstream, does not build with CMake 4
+devel/libdbusmenu-qt||2026-11-30|Has expired: Not needed for Qt6 apps, does not build with CMake 4
+devel/libevdevplus||2026-11-30|Has expired: Abandoned upstream, does not build with CMake 4
+dns/hesiod||2026-11-30|Has expired: This version has multiple vulnerabilities
+games/traingame||2026-11-30|Has expired: Abandoned upstream, does not build with CMake 4
+graphics/vapoursynth-waifu2x-ncnn-vulkan||2026-11-30|Has expired: Archived upstream, does not build with CMake 4
+multimedia/libvdpau-va-gl||2026-11-30|Has expired: Fails to build with newer cmake, superceded by VAAPI
+devel/libuinputplus||2026-11-30|Has expired: Abandoned upstream, does not build with CMake 4
+sysutils/lxqt-qtplugin||2026-11-30|Has expired: Depends on deprecated libdbusmenu-qt
+devel/libqtxdg|devel/libqt6xdg|2026-11-30|Has expired: Uses qt5 switch to qt6 variant devel/libqt6xdg
+x11/libfm-qt|x11/libfm-qt6|2026-11-30|Has expired: Uses qt5 switch to qt6 variant x11/libfm-qt6
+devel/lxqt-build-tools|devel/lxqt2-build-tools|2026-11-30|Has expired: Uses qt5 switch to qt6 variant devel/lxqt2-build-tools
+audio/oaml||2026-11-30|Has expired: Abandoned upstream, does not build with CMake 4
+security/gonepass||2026-11-30|Has expired: Abandoned upstream, does not build with CMake 4
+cad/libopencad||2026-11-30|Has expired: Abandoned upstream, does not build with CMake 4
+math/ogdf||2026-11-30|Has expired: Unmaintained, does not build with CMake 4
+devel/qt-maybe||2026-11-30|Has expired: Depends on unsupported Qt 5, no consumers left
+games/vavoom-extras||2026-11-30|Removed, part of expired games/vavoom
+games/vavoom||2026-11-30|Has expired: Last release 15 years ago, does not build with CMake 4
+science/minc-tools||2026-11-30|Has expired: Abandoned upstream, does not build with CMake 4
+sysutils/barrier||2026-11-30|Has expired: Deprecated upstream, does not build with CMake 4
+math/qhull7|math/qhull|2026-12-01|Has expired: Conflicts with qhull, and will not with cmake version 4
+www/py-recaptcha||2026-12-01|Has expired: Python 2 code for the reCAPTCHA v1 API, which was shut down
+java/openjdk26||2026-12-01|Has expired: No longer maintained by upstream, use latest or LTS versions instead
+databases/redis80|databases/redis82|2026-12-01|Has expired: Upstream reaches EOL use databases/redis82
+graphics/glslang@shared|graphics/glslang|2026-12-03|Unflavorize, the port now installs both static and shared libraries
+misc/opencyc||2026-12-04|Has expired: Upstream abandoned in 2017
+x11-toolkits/p5-Gtk2-Ex-Utils||2026-12-06|Has expired: Unmaintained upstream
+print/ql570|print/brother-ql570|2026-12-07|Rename to clarify the purpose of the port better
+x11-toolkits/gstreamer1-plugins-qt5||2026-12-07|Has expired: Qt5 is EOL and this port has no known consumers
+x11-fonts/p5-Font-TTFMetrics||2026-12-07|Has expired: Upstream unmaintained and no consumers in the tree
+multimedia/phonon-vlc@qt5||2026-12-09|Unflavorize, Qt5 flavor is not needed anymore
+multimedia/phonon-vlc@qt6|multimedia/phonon-vlc|2026-12-09|Unflavorize
+databases/pecl-memcache|databases/php-memcache|2026-12-09|PECL is deprecated. Migrate databases/pecl-memcache to databases/php-memcache
+graphics/openjpeg15|graphics/openjpeg|2026-12-09|Remove obsoleted port. Use graphics/openjpeg instead
+graphics/urho3d||2026-12-10|Has expired: Project was archived upstream on 2023-01-25
+devel/rubygem-cms_scanner||2026-12-11|Removed, indirectly depends on vulnerable and expired www/rubygem-addressable28
+devel/rubygem-opt_parse_validator||2026-12-11|Removed, depends on vulnerable and expired www/rubygem-addressable28
+www/rubygem-addressable28|www/rubygem-addressable|2026-12-11|Has expired: This version has a vulnerability (CVE-2026-35611)
+print/pdfmixtool@qt5||2026-12-12|Unflavorize, Qt5 support was removed with the 1.2.0 release
+print/pdfmixtool@qt6|print/pdfmixtool|2026-12-12|Unflavorize
+www/ljdeps||2026-12-13|Has expired: No consumers with nothing to install and no upstream
+math/octave-forge-onsas||2026-12-13|Incompatible with octave packaging structure
+net/kcalutils||2026-12-14|Removed, no longer shipped with KDE PIM
+www/py-woob-qt||2026-12-14|Has expired: Depends on EOL Qt5 and has not been updated in 3 years
+devel/pecl-xdebug|devel/php-xdebug|2026-12-15|Converted to standard extension from pecl extension
+astro/py-pysofa|astro/py-pysofa2|2026-12-15|Remove astro/py-pysofa and create astro/py-pysofa2 which does the same and isn't as outdated
+japanese/skk||2026-12-16|Has expired: The role is over, many new SKK implementations do not require a dictionary server
+java/java-cup||2026-12-16|Has expired: Upstream no longer exists including LICENSE site
+x11/xautomation|x11/xdotool|2026-12-17|Has expired: xte cannot move the pointer on current Xorg servers, upstream inactive since 2015, use x11/xdotool instead
+www/py-pyweblib||2026-12-17|Has expired: Python 2 only (implicit relative imports); fails to import on Python 3
+devel/py-cmdtest||2026-12-18|Dead upstream
+devel/py-clipapp||2026-12-18|Dead upstream, incompatibble with python >= 3.12
+www/moinmoin||2026-12-19|Uses expired lang/python27
+devel/py-setuptools44||2026-12-19|Uses expired lang/python27
+lang/python27||2026-12-19|EOLed upstream
+lang/python2||2026-12-19|EOLed upstream
+www/mod_wsgi4||2026-12-19|Uses expired lang/python27
+www/py-django-mezzanine-grappelli||2026-12-19|Has expired: Mezzanine-specific fork and Mezzanine was removed from the tree in 2021
+www/py-jonpy||2026-12-19|Has expired: jon.cgi fails under Python 3 (missing io import) and unmaintained CGI framework

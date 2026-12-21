@@ -1,6 +1,6 @@
---- src/third_party/blink/renderer/modules/peerconnection/webrtc_audio_renderer_test.cc.orig	2026-10-18 18:43:23 UTC
+--- src/third_party/blink/renderer/modules/peerconnection/webrtc_audio_renderer_test.cc.orig	2026-11-24 12:50:30 UTC
 +++ src/third_party/blink/renderer/modules/peerconnection/webrtc_audio_renderer_test.cc
-@@ -394,7 +394,7 @@ TEST_F(WebRtcAudioRendererTest, DISABLED
+@@ -414,7 +414,7 @@ TEST_F(WebRtcAudioRendererTest, DISABLED
    SetupRenderer(kDefaultOutputDeviceId);
    renderer_proxy_->Start();
  #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_APPLE) || \

@@ -19,9 +19,12 @@
     SUBDIR += bvi
     SUBDIR += calligra
     SUBDIR += calligraplan
+    SUBDIR += cape
     SUBDIR += chexedit
     SUBDIR += consult.el
     SUBDIR += cooledit
+    SUBDIR += corfu
+    SUBDIR += corfu-prescient.el
     SUBDIR += cpeditor
     SUBDIR += cream
     SUBDIR += croft
@@ -43,6 +46,7 @@
     SUBDIR += elementary-code
     SUBDIR += emacs
     SUBDIR += emacs-devel
+    SUBDIR += embark
     SUBDIR += encryptpad
     SUBDIR += enter-tex
     SUBDIR += featherpad
@@ -251,6 +255,7 @@
     SUBDIR += poedit
     SUBDIR += poke
     SUBDIR += pragtical
+    SUBDIR += prescient.el
     SUBDIR += psgml
     SUBDIR += puff
     SUBDIR += py-babi
@@ -297,6 +302,7 @@
     SUBDIR += undo-tree
     SUBDIR += uzap
     SUBDIR += ved
+    SUBDIR += vertico-prescient.el
     SUBDIR += vertico.el
     SUBDIR += vigor
     SUBDIR += vile

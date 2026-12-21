@@ -1,5 +1,5 @@
 PORTNAME=	langchain-text-splitters
-DISTVERSION=	1.1.3
+DISTVERSION=	1.2.0
 CATEGORIES=	misc python # machine-learning
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -23,14 +23,15 @@ TEST_DEPENDS=	${PYTHON_PKGNAMEPREFIX}freezegun>0:devel/py-freezegun@${PY_FLAVOR}
 		${PYTHON_PKGNAMEPREFIX}pytest-watcher>0:devel/py-pytest-watcher@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}pytest-xdist>=3.6.1:devel/py-pytest-xdist@${PY_FLAVOR}
 
-USES=		python
+USES=		cpe python
 USE_PYTHON=	pep517 autoplist pytest
+CPE_VENDOR=	langchain
 
 NO_ARCH=	yes
 
 # Integration tests require network access and optional dependencies.
 TEST_ARGS=	--ignore=${WRKSRC}/tests/integration_tests
 
-# tests as of 1.1.3: 170 passed, 1 warning
+# tests as of 1.2.0: 159 passed
 
 .include <bsd.port.mk>

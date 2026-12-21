@@ -978,7 +978,6 @@
     SUBDIR += toycars
     SUBDIR += trackballs
     SUBDIR += tractorgen
-    SUBDIR += traingame
     SUBDIR += tremulous
     SUBDIR += trenchbroom
     SUBDIR += trigger-rally
@@ -1017,8 +1016,6 @@
     SUBDIR += urbanterror-data
     SUBDIR += vamos
     SUBDIR += vanilla-conquer
-    SUBDIR += vavoom
-    SUBDIR += vavoom-extras
     SUBDIR += vcmi
     SUBDIR += vectoroids
     SUBDIR += veloren-weekly

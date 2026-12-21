@@ -1,6 +1,6 @@
 PORTNAME=	erlang
 DISTVERSIONPREFIX=	OTP-
-DISTVERSION=	28.5.0.9
+DISTVERSION=	28.5.0.10
 PORTEPOCH=	1
 CATEGORIES=	lang parallel
 PKGNAMESUFFIX=	-wx
@@ -15,7 +15,9 @@ LICENSE=	APACHE20
 BUILD_DEPENDS=	erlang>=25.0:lang/erlang
 RUN_DEPENDS=	erlang>=25.0:lang/erlang
 
-USES=		autoreconf:build gl gmake perl5 xorg
+USES=		autoreconf:build cpe gl gmake perl5 xorg
+CPE_VENDOR=	erlang
+CPE_PRODUCT=	erlang\/otp
 USE_GITHUB=	yes
 GH_PROJECT=	otp
 USE_GL=		gl glu

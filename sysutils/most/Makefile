@@ -9,7 +9,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Pager (like less) which has support for windows and binary files
 WWW=		https://www.jedsoft.org/most/
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-or-later
 
 LIB_DEPENDS=	libslang.so:devel/libslang2
 
@@ -23,5 +23,8 @@ PLIST_FILES=	bin/most \
 PORTDOCS=	README changes.txt lesskeys.rc most-fun.txt most.rc most.txt
 
 OPTIONS_DEFINE=	DOCS
+
+USES+=		cpe
+CPE_VENDOR=	debian
 
 .include <bsd.port.mk>

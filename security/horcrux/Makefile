@@ -1,10 +1,10 @@
 PORTNAME=	horcrux
 DISTVERSIONPREFIX=	v
 DISTVERSION=	0.3
-PORTREVISION=	47
+PORTREVISION=	48
 CATEGORIES=	security
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Split files into encrypted fragments
 WWW=		https://github.com/jesseduffield/horcrux
 

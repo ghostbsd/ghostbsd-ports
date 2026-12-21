@@ -101,6 +101,7 @@
     SUBDIR += corosync3
     SUBDIR += courier-authlib-ldap
     SUBDIR += courier-sox
+    SUBDIR += cppserver
     SUBDIR += cppzmq
     SUBDIR += croc
     SUBDIR += cryptcat
@@ -316,7 +317,6 @@
     SUBDIR += k6
     SUBDIR += kafka
     SUBDIR += kamailio
-    SUBDIR += kcalutils
     SUBDIR += kcat
     SUBDIR += kdenetwork
     SUBDIR += kdenetwork-filesharing

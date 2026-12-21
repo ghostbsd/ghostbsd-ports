@@ -1,7 +1,7 @@
 PORTNAME=	choria
 PORTVERSION=	0.30.3
 DISTVERSIONPREFIX=v
-PORTREVISION=	7
+PORTREVISION=	8
 CATEGORIES=	sysutils
 
 MAINTAINER=	puppet@FreeBSD.org
@@ -11,7 +11,10 @@ WWW=		https://choria.io/
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		go:modules
+USES=		cpe go:modules
+CPE_VENDOR=	linuxfoundation
+CPE_PRODUCT=	nats-server
+CPE_VERSION=	${GH_TUPLE:Mnats-io\:nats-server\:*:C/^[^:]+\:[^:]+\:v([^:]+)\:.*/\1/}
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	choria-io

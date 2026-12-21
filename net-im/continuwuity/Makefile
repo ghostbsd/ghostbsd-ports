@@ -1,5 +1,6 @@
 PORTNAME=	continuwuity
-DISTVERSION=	26.9.4
+DISTVERSION=	26.11.1
+PORTREVISION=	1
 CATEGORIES=	net-im
 
 MAINTAINER=	joneum@FreeBSD.org
@@ -9,7 +10,7 @@ WWW=		https://continuwuity.org/
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-ONLY_FOR_ARCHS=	aarch64 amd64
+ONLY_FOR_ARCHS=	aarch64 amd64 powerpc64 powerpc64le
 ONLY_FOR_ARCHS_REASON=	upstream supports aarch64 and amd64 only
 
 BUILD_DEPENDS=	${LOCALBASE}/llvm${LLVM_DEFAULT}/lib/libclang.so:devel/llvm${LLVM_DEFAULT}
@@ -21,8 +22,8 @@ USES=		cargo pkgconfig
 USE_FORGEJO=	nodefault
 FJ_HOST=	https://forgejo.ellis.link
 FJ_TUPLE=	${FJ_HOST}:continuwuation:${PORTNAME}:v${DISTVERSION}:main \
-		${FJ_HOST}:continuwuation:rust-rocksdb-zaidoon1:0a25ff92f7c09b55eec496b9c192c7d5136ab2b8:rocksdbrs \
-		${FJ_HOST}:continuwuation:jemallocator:df86ff89d4b1e223b9f7d2dd2fbb7f202da7f554:jemalloc \
+		${FJ_HOST}:continuwuation:rust-rocksdb-zaidoon1:85ded20348e3dab902c239967075795e9c6d101b:rocksdbrs \
+		${FJ_HOST}:continuwuation:jemallocator:46e7821917b06636cdb5b203d312799970eaea92:jemalloc \
 		${FJ_HOST}:continuwuation:rustyline-async:b13aca2cc08d5f78303746cd192d9a03d73e768e:rustyline \
 		${FJ_HOST}:continuwuation:event-listener:b2c19bcaf5a0a69c38c034e417bda04a9b991529:evlisten \
 		${FJ_HOST}:continuwuation:async-channel:e990f0006b68dc9bace7a3c95fc90b5c4e44948d:aschannel \

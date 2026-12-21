@@ -37,7 +37,6 @@
     SUBDIR += jakarta-oro
     SUBDIR += jasmin
     SUBDIR += jattach
-    SUBDIR += java-cup
     SUBDIR += java-getopt
     SUBDIR += java-zoneinfo
     SUBDIR += java3d
@@ -81,7 +80,6 @@
     SUBDIR += openjdk21
     SUBDIR += openjdk21-jre
     SUBDIR += openjdk25
-    SUBDIR += openjdk26
     SUBDIR += openjdk27
     SUBDIR += openjdk8
     SUBDIR += openjdk8-jre

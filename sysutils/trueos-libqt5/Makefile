@@ -1,6 +1,6 @@
 PORTNAME=	trueos-libqt5
-PORTVERSION=	20180529
-PORTREVISION=	2
+PORTVERSION=	20171003
+PORTREVISION=	4
 CATEGORIES=	sysutils
 
 MAINTAINER=	jt@obs-sec.com
@@ -9,19 +9,25 @@ WWW=		https://github.com/trueos/trueos-libqt5
 
 LICENSE=	BSD2CLAUSE
 
-ONLY_FOR_ARCHS= amd64
+DEPRECATED=	Depends on unsupported Qt5
+EXPIRATION_DATE=	2027-01-01
 
-MAKE_JOBS_UNSAFE=yes
-MAKE_ARGS=      PREFIX=${STAGEDIR}${PREFIX}
+ONLY_FOR_ARCHS=	amd64
+
 USES=		gl qmake qt:5 shebangfix tar:xz
 
-USE_LDCONFIG=	yes
-USE_GL+=	gl
-USE_QT=        core gui network svg linguist \
-		buildtools x11extras widgets
-USE_LDCONFIG=   yes
+MAKE_ARGS=	PREFIX=${STAGEDIR}${PREFIX}
 
-QMAKE_ARGS=     CONFIG+="configure"
+MAKE_JOBS_UNSAFE=	yes
+
+USE_LDCONFIG=	yes
+USE_QT=		core gui network svg linguist \
+		buildtools x11extras widgets
+USE_GL+=	gl
+
+WRKSRC_SUBDIR=	src-qt5
+
+QMAKE_ARGS=	CONFIG+="configure"
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	trueos

@@ -1,5 +1,6 @@
 PORTNAME=	telegram-desktop
 DISTVERSION=	7.4.7
+PORTREVISION=	1
 CATEGORIES=	net-im
 MASTER_SITES=	https://github.com/${GH_ACCOUNT}/${GH_PROJECT}/releases/download/v${DISTVERSION}/
 DISTNAME=	tdesktop-${DISTVERSION}-full
@@ -51,8 +52,10 @@ LIB_DEPENDS=	libabsl_base.so:devel/abseil \
 		libxxhash.so:devel/xxhash \
 		libvpx.so:multimedia/libvpx
 
-USES=		cmake compiler:c++20-lang desktop-file-utils gl gnome jpeg kde:6 localbase \
+USES=		cmake compiler:c++20-lang cpe desktop-file-utils gl gnome jpeg kde:6 localbase \
 		minizip openal pkgconfig python:build qt:6 ssl
+CPE_VENDOR=	telegram
+CPE_PRODUCT=	telegram_desktop
 
 USE_GITHUB=	nodefault
 GH_ACCOUNT=	telegramdesktop

@@ -1,4 +1,4 @@
---- src/v8/src/libsampler/sampler.cc.orig	2026-10-18 18:43:23 UTC
+--- src/v8/src/libsampler/sampler.cc.orig	2026-11-24 12:50:30 UTC
 +++ src/v8/src/libsampler/sampler.cc
 @@ -529,6 +529,16 @@ void SignalHandler::FillRegisterState(vo
    state->pc = reinterpret_cast<void*>(mcontext.__gregs[_REG_PC]);

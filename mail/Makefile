@@ -35,6 +35,8 @@
     SUBDIR += bsfilter
     SUBDIR += bsmtp
     SUBDIR += bulk_mailer
+    SUBDIR += bulwark
+    SUBDIR += bulwark-lite
     SUBDIR += c-sig
     SUBDIR += claws-mail
     SUBDIR += claws-mail-acpi_notifier
@@ -216,6 +218,7 @@
     SUBDIR += mailslurper
     SUBDIR += mailutils
     SUBDIR += mailx
+    SUBDIR += mailyzer
     SUBDIR += mairix
     SUBDIR += mb2md
     SUBDIR += mbar
@@ -603,7 +606,6 @@
     SUBDIR += roundcube-veximaccountadmin
     SUBDIR += roundcube-yubikey_auth
     SUBDIR += rspamd
-    SUBDIR += rspamd-devel
     SUBDIR += rss2email3
     SUBDIR += ruby-notmuch
     SUBDIR += rubygem-actionmailbox-gitlab
@@ -794,5 +796,6 @@
     SUBDIR += xmailbox
     SUBDIR += xmailwatcher
     SUBDIR += xpbiff
+    SUBDIR += yarilo
 
 .include <bsd.port.subdir.mk>

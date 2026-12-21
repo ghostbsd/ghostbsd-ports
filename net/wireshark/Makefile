@@ -1,5 +1,5 @@
 PORTNAME=	wireshark
-DISTVERSION=	4.6.10
+DISTVERSION=	5.0.0
 PORTREVISION=	1
 CATEGORIES=	net
 MASTER_SITES=	https://1.na.dl.wireshark.org/src/ \

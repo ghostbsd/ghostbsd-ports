@@ -115,7 +115,7 @@ MY_DEPENDS=	gitaly>=${GITLAB_VERSION}:devel/gitaly \
 	rubygem-mini_magick4>=4.12<5:graphics/rubygem-mini_magick4 \
 	rubygem-marcel-gitlab>=1.0.4<1.1:devel/rubygem-marcel-gitlab \
 	rubygem-prawn>=0:print/rubygem-prawn \
-	rubygem-prawn-svg>=0:print/rubygem-prawn-svg \
+	rubygem-prawn-svg-gitlab>=0:print/rubygem-prawn-svg-gitlab \
 	rubygem-fog-aws-gitlab>=3.33.3<4:net/rubygem-fog-aws-gitlab \
 	rubygem-fog-core-gitlab>=2.5<3:devel/rubygem-fog-core-gitlab \
 	rubygem-fog-google-gitlab>=1.29.4<2:net/rubygem-fog-google-gitlab \
@@ -169,7 +169,7 @@ MY_DEPENDS=	gitaly>=${GITLAB_VERSION}:devel/gitaly \
 	rubygem-unicode-emoji>=4.0.4<5:devel/rubygem-unicode-emoji \
 	rubygem-icalendar-gitlab>=2.12.5<2.13:devel/rubygem-icalendar-gitlab \
 	rubygem-diffy>=3.4.4<4:textproc/rubygem-diffy \
-	rubygem-rack-gitlab>=2.2.24<2.3:www/rubygem-rack-gitlab \
+	rubygem-rack-gitlab>=2.2.25<2.3:www/rubygem-rack-gitlab \
 	rubygem-rack-timeout>=0.7.0<0.8:www/rubygem-rack-timeout \
 	rubygem-puma-gitlab>=8.0.2<9:www/rubygem-puma-gitlab \
 	rubygem-sd_notify>=0.1.1<0.2:devel/rubygem-sd_notify \
@@ -318,7 +318,7 @@ MY_DEPENDS=	gitaly>=${GITLAB_VERSION}:devel/gitaly \
 	rubygem-zstd-ruby-gitlab>=2.0.8<3:devel/rubygem-zstd-ruby-gitlab \
 	rubygem-arr-pm>=0.0.12<0.1:devel/rubygem-arr-pm \
 	rubygem-devfile>=0.5.5<0.6:net/rubygem-devfile \
-	rubygem-hashdiff>=1.2.1<1.3:devel/rubygem-hashdiff \
+	rubygem-hashdiff-gitlab>=1.2.1<1.3:devel/rubygem-hashdiff-gitlab \
 	rubygem-CFPropertyList-gitlab>=3.0.7<3.1:devel/rubygem-CFPropertyList-gitlab \
 	rubygem-app_store_connect>=0:net/rubygem-app_store_connect \
 	rubygem-telesignenterprise>=2.6<3:devel/rubygem-telesignenterprise \
@@ -335,7 +335,7 @@ MY_DEPENDS=	gitaly>=${GITLAB_VERSION}:devel/gitaly \
 	rubygem-gitlab-cloud-connector>=1.54<2:security/rubygem-gitlab-cloud-connector \
 	rubygem-gvltools>=0.5.0<0.6:devel/rubygem-gvltools \
 	rubygem-gitlab_query_language>=0.42.0<0.43:devel/rubygem-gitlab_query_language \
-	rubygem-zlib>=3.2.3<3.3:devel/rubygem-zlib \
+	rubygem-zlib>=3.2.3<4:devel/rubygem-zlib \
 	rubygem-license_finder-gitlab>=7.2.1<8:devel/rubygem-license_finder-gitlab \
 	rubygem-google-cloud-profiler-v2>=0.3<1:textproc/rubygem-google-cloud-profiler-v2 \
 	rubygem-parallel-gitlab>=1.28.0<2:sysutils/rubygem-parallel-gitlab \
@@ -355,7 +355,8 @@ RUN_DEPENDS=	gmake>=4.4.1:devel/gmake \
 FLAVORS=	ce ee
 FLAVOR?=	${FLAVORS:[1]}
 
-USES=		nodejs:env python:run ruby shebangfix
+USES=		cpe nodejs:env python:run ruby shebangfix
+CPE_PRODUCT=	gitlab
 
 USE_GITLAB=	yes
 GL_ACCOUNT=	gitlab-org

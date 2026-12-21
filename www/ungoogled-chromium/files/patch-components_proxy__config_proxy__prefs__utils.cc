@@ -1,11 +1,11 @@
---- components/proxy_config/proxy_prefs_utils.cc.orig	2026-10-31 12:09:36 UTC
+--- components/proxy_config/proxy_prefs_utils.cc.orig	2026-12-02 00:03:02 UTC
 +++ components/proxy_config/proxy_prefs_utils.cc
-@@ -64,7 +64,7 @@ net::ProxyChain ProxyOverrideRuleProxyFromString(std::
- bool ProxyOverrideRulesAllowed(const PrefService* pref_service,
-                                policy::PolicyService* policy_service) {
+@@ -67,7 +67,7 @@ bool AreUserProxyOverrideRulesAllowed(const PrefServic
+                                       policy::PolicyService* policy_service) {
    CHECK(pref_service);
--#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN)
-+#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN) || BUILDFLAG(IS_BSD)
+ #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN) || \
+-    BUILDFLAG(IS_ANDROID)
++    BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_BSD)
    if (pref_service->GetInteger(prefs::kEnableProxyOverrideRulesForAllUsers) ==
        1) {
      return true;

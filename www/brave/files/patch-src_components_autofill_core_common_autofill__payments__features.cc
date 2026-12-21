@@ -1,6 +1,6 @@
---- src/components/autofill/core/common/autofill_payments_features.cc.orig	2026-10-18 18:43:23 UTC
+--- src/components/autofill/core/common/autofill_payments_features.cc.orig	2026-11-24 12:50:30 UTC
 +++ src/components/autofill/core/common/autofill_payments_features.cc
-@@ -38,7 +38,7 @@ BASE_FEATURE(kAutofillDisableBnplCountry
+@@ -38,7 +38,7 @@ BASE_FEATURE(kAutofillDisableWalletDirec
  // page using server-side AI.
  BASE_FEATURE(kAutofillEnableAiBasedAmountExtraction,
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
@@ -54,7 +54,7 @@
               base::FEATURE_ENABLED_BY_DEFAULT);
  #else
               base::FEATURE_DISABLED_BY_DEFAULT);
-@@ -177,7 +177,7 @@ BASE_FEATURE(kAutofillEnableFlatRateCard
+@@ -183,7 +183,7 @@ BASE_FEATURE(kAutofillEnableFlatRateCard
  // Payments Autofill UI.
  BASE_FEATURE(kAutofillEnableFlatRateCardBenefitsFromCurinos,
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
@@ -63,7 +63,16 @@
               base::FEATURE_ENABLED_BY_DEFAULT);
  #else
               base::FEATURE_DISABLED_BY_DEFAULT);
-@@ -269,7 +269,7 @@ BASE_FEATURE(kAutofillEnableTravelCatego
+@@ -239,7 +239,7 @@ BASE_FEATURE(kAutofillEnablePayNowPayLat
+ // prompted to turn it back on in instances where they can benefit from it.
+ BASE_FEATURE(kAutofillEnableResurrectingPaymentsUsers,
+ #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
+-    BUILDFLAG(IS_CHROMEOS)
++    BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_BSD)
+              base::FEATURE_ENABLED_BY_DEFAULT);
+ #else
+              base::FEATURE_DISABLED_BY_DEFAULT);
+@@ -271,7 +271,7 @@ BASE_FEATURE(kAutofillEnableTravelCatego
  // the card, and FIDO is not.
  BASE_FEATURE(kAutofillEnableVcn3dsAuthentication,
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
@@ -72,7 +81,7 @@
               base::FEATURE_ENABLED_BY_DEFAULT);
  #else
               base::FEATURE_DISABLED_BY_DEFAULT);
-@@ -337,7 +337,7 @@ BASE_FEATURE(kAutofillParseLegalMessageL
+@@ -338,7 +338,7 @@ BASE_FEATURE(kAutofillParseLegalMessageL
  // eligibility.
  BASE_FEATURE(kAutofillPreferBuyNowPayLaterBlocklists,
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
@@ -81,12 +90,3 @@
               base::FEATURE_ENABLED_BY_DEFAULT);
  #else
               base::FEATURE_DISABLED_BY_DEFAULT);
-@@ -394,7 +394,7 @@ const base::FeatureParam<int> kAutofillU
-     "autofill_upstream_enforce_strike_delay_days", 1};
- 
- bool ShouldShowImprovedUserConsentForCreditCardSave() {
--#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_APPLE) || BUILDFLAG(IS_LINUX)
-+#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_APPLE) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
-   // The new user consent UI is fully launched on MacOS, Windows and Linux.
-   return true;
- #else

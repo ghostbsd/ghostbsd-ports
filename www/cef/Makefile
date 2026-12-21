@@ -1,6 +1,6 @@
 PORTNAME=	cef
 DISTVERSION=	152.0.6	# To be upgraded with www/jcef
-PORTREVISION=	3
+PORTREVISION=	6
 CATEGORIES=	www devel
 MASTER_SITES=	https://commondatastorage.googleapis.com/chromium-browser-official/:chromium
 DISTFILES=	chromium-${CHROMIUM_VERSION}-lite${EXTRACT_SUFX}:chromium
@@ -100,9 +100,11 @@ LIB_DEPENDS=	libatk-bridge-2.0.so:accessibility/at-spi2-core \
 		libxkbcommon.so:x11/libxkbcommon \
 		libxshmfence.so:x11/libxshmfence
 
-USES=		bison cargo cmake:indirect compiler:c++20-lang gl gmake gnome \
+USES=		bison cargo cmake:indirect compiler:c++20-lang cpe gl gmake gnome \
 		go:no_targets iconv:wchar_t jpeg localbase:ldflags ninja \
 		nodejs:build perl5 pkgconfig python:build tar:xz xorg
+CPE_VENDOR=	chromiumembedded
+CPE_PRODUCT=	chromium_embedded_framework
 
 CARGO_CARGOTOML=	${WRKSRC}/rollup/rust/Cargo.toml
 CARGO_CARGOLOCK=	${WRKSRC}/rollup/rust/Cargo.lock

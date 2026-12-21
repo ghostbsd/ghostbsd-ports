@@ -76,9 +76,12 @@
     SUBDIR += ccsrch
     SUBDIR += cdxgen
     SUBDIR += certificate_maker
+    SUBDIR += certigo
+    SUBDIR += certimate
     SUBDIR += certmgr
     SUBDIR += certmonger
     SUBDIR += certspotter
+    SUBDIR += certstrap
     SUBDIR += cfssl
     SUBDIR += cfv
     SUBDIR += chaosreader
@@ -195,7 +198,6 @@
     SUBDIR += go-tuf
     SUBDIR += gokart
     SUBDIR += gokey
-    SUBDIR += gonepass
     SUBDIR += gopass
     SUBDIR += gorilla
     SUBDIR += gosec
@@ -350,6 +352,7 @@
     SUBDIR += linux-c7-openssl-devel
     SUBDIR += linux-c7-p11-kit
     SUBDIR += linux-c7-trousers
+    SUBDIR += linux-nessus
     SUBDIR += linux-rl9-ca-certificates
     SUBDIR += linux-rl9-cyrus-sasl2
     SUBDIR += linux-rl9-gnupg
@@ -392,6 +395,7 @@
     SUBDIR += metasploit
     SUBDIR += mhash
     SUBDIR += mindterm-binary
+    SUBDIR += minica
     SUBDIR += minisign
     SUBDIR += mkcacerts
     SUBDIR += mkcert
@@ -457,6 +461,7 @@
     SUBDIR += openssh-portable
     SUBDIR += openssl
     SUBDIR += openssl-agent
+    SUBDIR += openssl-fips
     SUBDIR += openssl-oqsprovider
     SUBDIR += openssl-pkcs11provider
     SUBDIR += openssl-unsafe
@@ -838,6 +843,7 @@
     SUBDIR += pgpdump
     SUBDIR += pgpgpg
     SUBDIR += pgpin
+    SUBDIR += php-lbuchs-webauthn
     SUBDIR += php-mcrypt
     SUBDIR += php82-filter
     SUBDIR += php82-sodium
@@ -913,6 +919,7 @@
     SUBDIR += py-blake3
     SUBDIR += py-btchip-python
     SUBDIR += py-cart
+    SUBDIR += py-casbin
     SUBDIR += py-cerealizer
     SUBDIR += py-cert-human
     SUBDIR += py-certbot
@@ -927,6 +934,7 @@
     SUBDIR += py-certbot-dns-google
     SUBDIR += py-certbot-dns-linode
     SUBDIR += py-certbot-dns-luadns
+    SUBDIR += py-certbot-dns-manager
     SUBDIR += py-certbot-dns-nsone
     SUBDIR += py-certbot-dns-ovh
     SUBDIR += py-certbot-dns-powerdns

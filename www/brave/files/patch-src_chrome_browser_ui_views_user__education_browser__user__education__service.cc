@@ -1,6 +1,6 @@
---- src/chrome/browser/ui/views/user_education/browser_user_education_service.cc.orig	2026-10-18 18:43:23 UTC
+--- src/chrome/browser/ui/views/user_education/browser_user_education_service.cc.orig	2026-11-24 12:50:30 UTC
 +++ src/chrome/browser/ui/views/user_education/browser_user_education_service.cc
-@@ -320,7 +320,7 @@ CreateNavigationAction(GURL target) {
+@@ -402,7 +402,7 @@ CreateNavigationAction(GURL target) {
  }
  
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
@@ -9,7 +9,7 @@
  void NavigateToSettingsPage(ContextPtr ctx,
                              user_education::FeaturePromoHandle promo_handle) {
    BrowserWindowInterface* const browser = GetBrowser(ctx);
-@@ -1566,7 +1566,7 @@ void MaybeRegisterChromeFeaturePromos(
+@@ -1684,7 +1684,7 @@ void MaybeRegisterChromeFeaturePromos(
                  "Triggered when a shared tab becomes the active tab.")));
    }
  
@@ -18,8 +18,8 @@
    // kIPHSupervisedUserProfileSigninFeature:
    registry.RegisterFeature(std::move(
        FeaturePromoSpecification::CreateForCustomAction(
-@@ -1895,7 +1895,7 @@ void MaybeRegisterChromeFeaturePromos(
-               "Omnibox Everywhere.")));
+@@ -2054,7 +2054,7 @@ void MaybeRegisterChromeFeaturePromos(
+               Metadata::FeatureSet{&omnibox::kWebUIOmniboxAskGAboutThisPage})));
  
  #if BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_WIN) || \
 -    BUILDFLAG(IS_CHROMEOS)
@@ -27,9 +27,9 @@
    // kIPHDesktopPWAsLinkCapturingLaunch:
    registry.RegisterFeature(std::move(
        FeaturePromoSpecification::CreateForCustomAction(
-@@ -2743,7 +2743,7 @@ void MaybeRegisterChromeNewBadges(user_e
-       user_education::Metadata(153, "amyasinghal@google.com",
-                                "Shown on the Dictation context menu item.")));
+@@ -3040,7 +3040,7 @@ void MaybeRegisterChromeNewBadges(user_e
+                                "Shown on the Focus on group item in the "
+                                "tab context menu.")));
  
 -#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)

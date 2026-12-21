@@ -1,5 +1,14 @@
---- configure.cmake.orig	2026-08-11 12:42:19 UTC
+--- configure.cmake.orig	2026-12-08 14:47:39 UTC
 +++ configure.cmake
+@@ -102,7 +102,7 @@ if(PkgConfig_FOUND)
+     pkg_check_modules(FFMPEG libavcodec>=${QT_CONFIGURE_CHECK_libavcodec_version}
+                              libavformat>=${QT_CONFIGURE_CHECK_libavformat_version}
+                              libavutil>=${QT_CONFIGURE_CHECK_libavutil_version}
+-                             IMPORTED_TARGET)
++                             IMPORTED_TARGET GLOBAL)
+     pkg_check_modules(OPUS opus>=${QT_CONFIGURE_CHECK_opus_version})
+     pkg_check_modules(VPX vpx>=${QT_CONFIGURE_CHECK_vpx_version} IMPORTED_TARGET)
+     pkg_check_modules(LIBPCI libpci)
 @@ -310,12 +310,12 @@ qt_webengine_configure_check("supported-platform"
  
  qt_webengine_configure_check("supported-platform"
@@ -10,9 +19,9 @@
  )
  qt_webengine_configure_check("supported-platform"
      MODULES QtPdf
--    CONDITION LINUX OR WIN32 OR MACOS OR IOS OR ANDROID
-+    CONDITION LINUX OR WIN32 OR MACOS OR IOS OR ANDROID OR FREEBSD
-     MESSAGE "Build can be done only on Linux, Windows, macO, iOS and Android."
+-    CONDITION LINUX OR WIN32 OR MACOS OR IOS OR ANDROID OR OHOS
++    CONDITION LINUX OR WIN32 OR MACOS OR IOS OR ANDROID OR OHOS OR FREEBSD
+     MESSAGE "Build can be done only on Linux, Windows, macO, iOS, Android and OHOS."
  )
  
 @@ -335,15 +335,6 @@ qt_webengine_configure_check("static-build"

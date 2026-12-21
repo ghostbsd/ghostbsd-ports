@@ -1,6 +1,6 @@
 PORTNAME=	pcdm
 PORTVERSION=	201710031254
-PORTREVISION=	4
+PORTREVISION=	5
 CATEGORIES=	x11
 
 MAINTAINER=	jt@obs-sec.com
@@ -10,7 +10,10 @@ WWW=		https://github.com/trueos/pcdm
 LICENSE=	BSD2CLAUSE
 LICENSE_FILE=	${WRKSRC}/../LICENSE
 
-RUN_DEPENDS=    xorg-minimal>=0:x11/xorg-minimal \
+DEPRECATED=	Depends on unsupported Qt5
+EXPIRATION_DATE=	2027-01-01
+
+RUN_DEPENDS=	xorg-minimal>=0:x11/xorg-minimal \
 		xhost:x11/xhost \
 		setxkbmap:x11/setxkbmap \
 		${LOCALBASE}/bin/qsudo:sysutils/qsudo
@@ -21,9 +24,10 @@ USE_QT=		core gui network svg multimedia imageformats \
 USE_GL=		gl
 USE_XORG=	x11
 
+WRKSRC_SUBDIR=	src-qt5
 MAKE_ARGS=	PREFIX=${STAGEDIR}${PREFIX}
 
-CONFLICTS=      pcbsd-utils-qt*
+CONFLICTS=	pcbsd-utils-qt*
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	trueos

@@ -1,6 +1,6 @@
 PORTNAME=	unftp
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.17.0
+DISTVERSION=	0.19.0
 CATEGORIES=	ftp
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -19,88 +19,81 @@ GH_PROJECT=	unFTP
 RUSTFLAGS=	${ARCH:S/i386/YES/:C/^[a-z].*//:S/YES/-C target-feature=+sse,+sse2/} # add sse sse2 target-features only on i386
 
 CARGO_CRATES=	adler2-2.0.1 \
-		aes-0.8.4 \
 		aho-corasick-1.1.5 \
 		ambient-authority-0.0.2 \
-		android_system_properties-0.1.6 \
-		anstream-1.0.0 \
-		anstyle-1.0.14 \
-		anstyle-parse-1.0.0 \
-		anstyle-query-1.1.5 \
-		anstyle-wincon-3.0.11 \
-		anyhow-1.0.104 \
+		android_system_properties-0.1.7 \
+		anstream-1.0.1 \
+		anstyle-1.0.15 \
+		anstyle-parse-1.0.1 \
+		anstyle-query-1.1.6 \
+		anstyle-wincon-3.0.12 \
+		anyhow-1.0.105 \
 		arc-swap-1.9.5 \
 		arcstr-1.2.0 \
 		asn1-rs-0.7.2 \
 		asn1-rs-derive-0.6.0 \
 		asn1-rs-impl-0.2.0 \
 		async-trait-0.1.92 \
-		asyncband-0.7.4 \
+		asyncband-0.8.1 \
 		atomic-waker-1.1.2 \
-		autocfg-1.5.1 \
-		aws-lc-rs-1.19.0 \
-		aws-lc-sys-0.47.0 \
+		autocfg-1.5.2 \
+		aws-lc-rs-1.20.0 \
+		aws-lc-sys-0.48.0 \
 		axum-0.8.8 \
 		axum-core-0.5.5 \
 		backon-1.6.0 \
+		base16ct-1.0.0 \
 		base64-0.21.7 \
 		base64-0.22.1 \
 		base64-0.23.1 \
 		base64ct-1.8.3 \
-		bitflags-1.3.2 \
 		bitflags-2.13.2 \
-		block-buffer-0.10.4 \
-		block-buffer-0.12.1 \
-		block-padding-0.3.3 \
-		built-0.8.1 \
-		bumpalo-3.20.3 \
+		block-buffer-0.12.2 \
+		built-0.9.0 \
+		bumpalo-3.20.4 \
 		byteorder-1.5.0 \
 		bytes-1.12.2 \
 		cap-primitives-4.0.3 \
 		cap-std-4.0.3 \
 		cargo-lock-11.1.0 \
-		cbc-0.1.2 \
-		cc-1.11.2 \
+		cc-1.14.0 \
 		cdfs-0.2.3 \
+		cfb-0.14.0 \
 		cfg-if-1.0.5 \
 		cfg_aliases-0.2.2 \
-		chrono-0.4.45 \
-		cipher-0.4.4 \
-		clap-4.6.8 \
-		clap_builder-4.6.7 \
-		clap_derive-4.6.8 \
-		clap_lex-1.1.1 \
+		chrono-0.4.46 \
+		clap-4.6.10 \
+		clap_builder-4.6.10 \
+		clap_derive-4.6.9 \
+		clap_lex-1.1.2 \
 		cmake-0.1.58 \
 		cmov-0.5.4 \
-		colorchoice-1.0.5 \
+		colorchoice-1.0.6 \
 		combine-4.6.9 \
 		console-api-0.9.0 \
 		console-subscriber-0.5.0 \
-		const-oid-0.9.6 \
 		const-oid-0.10.3 \
 		convert_case-0.10.0 \
-		core-foundation-0.9.4 \
 		core-foundation-0.10.1 \
 		core-foundation-sys-0.8.7 \
-		cpufeatures-0.2.16 \
+		cpubits-0.1.1 \
 		cpufeatures-0.3.1 \
-		crc32fast-1.5.3 \
+		crc-fast-1.10.0 \
+		crc32fast-1.5.6 \
 		crossbeam-channel-0.5.17 \
-		crossbeam-epoch-0.9.21 \
 		crossbeam-utils-0.8.23 \
+		crypto-bigint-0.7.12 \
 		crypto-common-0.1.7 \
 		crypto-common-0.2.2 \
+		crypto-primes-0.7.2 \
 		ctor-1.0.13 \
-		ctutils-0.4.7 \
+		ctutils-0.4.9 \
 		darling-0.20.10 \
 		darling_core-0.20.10 \
 		darling_macro-0.20.10 \
 		dashmap-6.2.1 \
 		data-encoding-2.11.1 \
-		defmt-1.2.0 \
-		defmt-macros-1.2.0 \
-		defmt-parser-1.1.0 \
-		der-0.7.10 \
+		der-0.8.3 \
 		der-parser-10.0.0 \
 		deranged-0.5.9 \
 		derive_more-2.1.1 \
@@ -116,16 +109,16 @@ CARGO_CRATES=	adler2-2.0.1 \
 		erased-serde-0.3.31 \
 		errno-0.3.15 \
 		fastrand-2.3.0 \
-		find-msvc-tools-0.1.15 \
+		find-msvc-tools-0.1.18 \
 		flate2-1.1.11 \
 		fnv-1.0.7 \
-		form_urlencoded-1.2.2 \
-		fs-set-times-0.20.3 \
-		fs_extra-1.3.0 \
+		form_urlencoded-1.2.3 \
+		fs-set-times-0.20.4 \
 		fuser-0.13.0 \
 		futures-0.3.34 \
 		futures-channel-0.3.34 \
 		futures-core-0.3.34 \
+		futures-executor-0.3.34 \
 		futures-io-0.3.34 \
 		futures-macro-0.3.34 \
 		futures-sink-0.3.34 \
@@ -134,32 +127,30 @@ CARGO_CRATES=	adler2-2.0.1 \
 		generic-array-0.14.7 \
 		getrandom-0.2.17 \
 		getrandom-0.3.4 \
-		getrandom-0.4.3 \
+		getrandom-0.4.4 \
 		git2-0.21.0 \
-		gloo-timers-0.3.0 \
 		google-apis-common-8.0.0 \
 		google-logging2-7.0.0+20251202 \
-		h2-0.4.20 \
+		h2-0.4.21 \
 		hashbrown-0.12.3 \
 		hashbrown-0.14.5 \
-		hashbrown-0.17.1 \
+		hashbrown-0.17.2 \
 		hdrhistogram-7.5.4 \
 		heck-0.5.0 \
 		hermit-abi-0.5.2 \
 		hex-0.4.3 \
-		hmac-0.12.1 \
 		hmac-0.13.0 \
-		http-1.5.0 \
+		http-1.6.0 \
 		http-body-1.1.0 \
 		http-body-util-0.1.5 \
 		httparse-1.10.1 \
-		httpdate-1.0.3 \
+		httpdate-1.0.4 \
 		humantime-2.3.0 \
-		hybrid-array-0.4.15 \
-		hyper-1.12.0 \
-		hyper-rustls-0.27.10 \
+		hybrid-array-0.4.16 \
+		hyper-1.13.1 \
+		hyper-rustls-0.27.11 \
 		hyper-timeout-0.5.2 \
-		hyper-util-0.1.21 \
+		hyper-util-0.1.22 \
 		iana-time-zone-0.1.65 \
 		iana-time-zone-haiku-0.1.2 \
 		icu_collections-2.4.0 \
@@ -173,35 +164,39 @@ CARGO_CRATES=	adler2-2.0.1 \
 		idna-1.1.0 \
 		idna_adapter-1.2.2 \
 		indexmap-1.9.3 \
-		indexmap-2.14.2 \
-		inout-0.1.4 \
-		io-extras-0.19.0 \
+		indexmap-2.15.0 \
+		infer-0.22.0 \
+		io-extras-0.19.1 \
 		io-lifetimes-2.0.4 \
-		io-lifetimes-3.0.1 \
-		ipnet-2.12.2 \
+		io-lifetimes-3.0.2 \
+		ipnet-2.12.3 \
 		iprange-0.6.7 \
 		iri-string-0.7.9 \
 		is-terminal-0.4.17 \
 		is_terminal_polyfill-1.70.2 \
 		itertools-0.11.0 \
 		itertools-0.13.0 \
-		itoa-1.0.18 \
-		jiff-0.2.38 \
-		jiff-core-0.1.1 \
-		jiff-static-0.2.38 \
-		jiff-tzdb-0.1.5 \
-		jiff-tzdb-platform-0.1.3 \
+		itoa-1.0.19 \
+		jiff-1.1.0 \
+		jiff-core-1.1.0 \
+		jiff-static-1.1.0 \
+		jiff-tzdb-1.0.0 \
+		jiff-tzdb-platform-1.0.0 \
 		jni-0.22.4 \
 		jni-macros-0.22.4 \
 		jni-sys-0.4.1 \
 		jni-sys-macros-0.4.1 \
-		jobserver-0.1.35 \
+		jobserver-0.1.36 \
 		js-sys-0.3.85 \
 		lazy_static-1.5.1 \
+		lber-0.5.1 \
+		ldap3-0.12.1 \
 		libc-0.2.191 \
 		libgit2-sys-0.18.8+1.9.7 \
-		libm-0.2.16 \
-		libunftp-0.25.1 \
+		libpam-sys-0.2.0 \
+		libpam-sys-helpers-0.2.0 \
+		libpam-sys-impls-0.2.0 \
+		libunftp-0.27.2 \
 		libz-sys-1.1.30 \
 		link-section-0.19.3 \
 		linktime-proc-macro-0.2.3 \
@@ -215,50 +210,46 @@ CARGO_CRATES=	adler2-2.0.1 \
 		matchit-0.8.4 \
 		maybe-owned-0.3.4 \
 		md-5-0.11.0 \
-		memchr-2.8.3 \
+		memchr-2.8.4 \
 		mime-0.3.18 \
+		mime_guess-2.0.5 \
 		minimal-lexical-0.2.1 \
 		miniz_oxide-0.9.1 \
-		mio-1.2.5 \
-		moka-0.12.16 \
-		nix-0.31.4 \
+		mio-1.2.6 \
+		nix-0.32.0 \
 		nom-7.1.3 \
+		nonstick2-0.1.5 \
 		num-bigint-0.4.8 \
 		num-bigint-0.5.1 \
-		num-bigint-dig-0.8.6 \
 		num-conv-0.2.2 \
 		num-integer-0.1.47 \
-		num-iter-0.1.46 \
 		num-traits-0.2.19 \
 		num_threads-0.1.8 \
 		oid-registry-0.8.1 \
 		once_cell-1.21.4 \
 		once_cell_polyfill-1.70.2 \
-		opendal-0.59.5 \
-		opendal-core-0.59.5 \
-		opendal-http-transport-reqwest-0.59.5 \
-		opendal-layer-concurrent-limit-0.59.5 \
-		opendal-layer-logging-0.59.5 \
-		opendal-layer-retry-0.59.5 \
-		opendal-layer-timeout-0.59.5 \
-		opendal-service-azblob-0.59.5 \
-		opendal-service-azure-common-0.59.5 \
-		openssl-probe-0.2.1 \
+		opendal-0.60.0 \
+		opendal-core-0.60.0 \
+		opendal-executor-tokio-0.60.0 \
+		opendal-http-transport-reqwest-0.60.0 \
+		opendal-layer-concurrent-limit-0.60.0 \
+		opendal-layer-logging-0.60.0 \
+		opendal-layer-retry-0.60.0 \
+		opendal-layer-timeout-0.60.0 \
+		opendal-service-azblob-0.60.0 \
+		opendal-service-azure-common-0.60.0 \
+		openssl-probe-0.2.2 \
 		page_size-0.5.0 \
-		pam-0.7.0 \
-		pam-sys-0.5.6 \
 		parking_lot-0.12.5 \
 		parking_lot_core-0.9.12 \
-		pbkdf2-0.12.2 \
 		pem-4.0.0 \
-		pem-rfc7468-0.7.0 \
+		pem-rfc7468-1.0.0 \
 		percent-encoding-2.3.2 \
 		pin-project-1.1.10 \
 		pin-project-internal-1.1.10 \
-		pin-project-lite-0.2.17 \
-		pkcs1-0.7.5 \
-		pkcs5-0.7.1 \
-		pkcs8-0.10.2 \
+		pin-project-lite-0.2.19 \
+		pkcs1-0.8.0 \
+		pkcs8-0.11.0 \
 		pkg-config-0.3.34 \
 		portable-atomic-1.15.0 \
 		portable-atomic-util-0.2.5 \
@@ -281,32 +272,33 @@ CARGO_CRATES=	adler2-2.0.1 \
 		quinn-udp-0.5.14 \
 		quote-1.0.47 \
 		r-efi-5.3.0 \
-		r-efi-6.0.0 \
+		r-efi-7.2.0 \
 		r2d2-0.8.10 \
-		rand-0.8.5 \
 		rand-0.9.2 \
-		rand_chacha-0.3.1 \
 		rand_chacha-0.9.0 \
-		rand_core-0.6.4 \
 		rand_core-0.9.3 \
-		redis-1.8.2 \
+		rand_core-0.10.1 \
+		redis-1.8.5 \
 		redox_syscall-0.5.18 \
-		regex-1.13.1 \
-		regex-automata-0.4.18 \
-		regex-syntax-0.8.11 \
-		reqsign-azure-storage-3.3.0 \
-		reqsign-core-3.3.2 \
-		reqsign-file-read-tokio-3.0.7 \
+		regex-1.13.2 \
+		regex-automata-0.4.19 \
+		regex-syntax-0.8.12 \
+		reqsign-0.21.0 \
+		reqsign-azure-storage-4.0.0 \
+		reqsign-command-execute-tokio-4.0.0 \
+		reqsign-core-4.0.0 \
+		reqsign-crypto-rustcrypto-1.0.0 \
+		reqsign-file-read-tokio-4.0.0 \
 		reqwest-0.13.5 \
 		ring-0.17.14 \
-		rsa-0.9.10 \
+		rsa-0.10.0 \
 		rustc-hash-2.1.1 \
 		rustc_version-0.4.1 \
 		rusticata-macros-4.1.0 \
 		rustix-0.38.44 \
 		rustix-1.1.6 \
 		rustix-linux-procfs-0.1.1 \
-		rustls-0.23.46 \
+		rustls-0.23.49 \
 		rustls-native-certs-0.8.5 \
 		rustls-pki-types-1.16.0 \
 		rustls-platform-verifier-0.7.1 \
@@ -314,47 +306,46 @@ CARGO_CRATES=	adler2-2.0.1 \
 		rustls-webpki-0.103.17 \
 		rustversion-1.0.23 \
 		ryu-1.0.23 \
-		salsa20-0.10.2 \
 		same-file-1.0.6 \
-		schannel-0.1.30 \
+		schannel-0.1.31 \
 		scheduled-thread-pool-0.2.7 \
 		scopeguard-1.2.0 \
-		scrypt-0.11.0 \
 		seahash-4.1.0 \
 		security-framework-3.7.0 \
 		security-framework-sys-2.17.0 \
 		semver-1.0.28 \
-		serde-1.0.229 \
-		serde_core-1.0.229 \
-		serde_derive-1.0.229 \
-		serde_json-1.0.154 \
+		serde-1.0.230 \
+		serde_core-1.0.230 \
+		serde_derive-1.0.230 \
+		serde_json-1.0.157 \
 		serde_spanned-1.1.2 \
 		serde_with-3.11.0 \
 		serde_with_macros-3.11.0 \
+		serdect-0.4.3 \
 		sha1-0.11.0 \
 		sha1_smol-1.0.1 \
-		sha2-0.10.8 \
 		sha2-0.11.1 \
 		sharded-slab-0.1.7 \
+		shell-words-1.1.1 \
 		shlex-2.0.1 \
-		signal-hook-registry-1.4.8 \
-		signature-2.2.0 \
+		signal-hook-registry-1.4.9 \
+		signature-3.0.0 \
 		simd-adler32-0.3.10 \
 		simd_cesu8-1.2.0 \
 		simdutf8-0.1.5 \
 		simple_logger-4.3.3 \
 		slab-0.4.12 \
-		slog-2.8.2 \
+		slog-2.8.3 \
 		slog-async-2.8.0 \
 		slog-scope-4.4.1 \
 		slog-stdlog-4.1.1 \
 		slog-term-2.9.2 \
-		smallvec-1.16.5 \
+		smallvec-1.16.6 \
 		snafu-0.6.10 \
 		snafu-derive-0.6.10 \
-		socket2-0.6.5 \
-		spin-0.9.9 \
-		spki-0.7.3 \
+		socket2-0.6.7 \
+		spin-0.10.1 \
+		spki-0.8.1 \
 		stable_deref_trait-1.2.1 \
 		strsim-0.11.1 \
 		strum-0.28.0 \
@@ -363,13 +354,13 @@ CARGO_CRATES=	adler2-2.0.1 \
 		syn-1.0.109 \
 		syn-2.0.119 \
 		syn-3.0.10 \
-		sync_wrapper-1.0.2 \
+		sync_wrapper-1.0.3 \
 		synstructure-0.13.2 \
 		synstructure-0.14.0 \
-		system-configuration-0.7.0 \
+		system-configuration-0.8.0 \
 		system-configuration-sys-0.6.0 \
-		tagptr-0.2.0 \
 		take_mut-0.2.2 \
+		tempfile-3.27.0 \
 		term-1.2.1 \
 		thiserror-1.0.69 \
 		thiserror-2.0.21 \
@@ -382,7 +373,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		tinystr-0.8.5 \
 		tinyvec-1.10.0 \
 		tinyvec_macros-0.1.1 \
-		tokio-1.54.1 \
+		tokio-1.54.2 \
 		tokio-macros-2.7.2 \
 		tokio-rustls-0.26.6 \
 		tokio-stream-0.1.19 \
@@ -397,30 +388,34 @@ CARGO_CRATES=	adler2-2.0.1 \
 		tower-http-0.6.8 \
 		tower-layer-0.3.3 \
 		tower-service-0.3.3 \
-		tracing-0.1.44 \
-		tracing-attributes-0.1.31 \
-		tracing-core-0.1.36 \
+		tracing-0.1.45 \
+		tracing-attributes-0.1.32 \
+		tracing-core-0.1.37 \
 		tracing-subscriber-0.3.22 \
 		try-lock-0.2.5 \
 		typenum-1.20.1 \
-		unftp-auth-jsonfile-0.4.1 \
-		unftp-auth-pam-0.3.1 \
-		unftp-auth-rest-0.3.2 \
-		unftp-core-0.1.1 \
-		unftp-sbe-fs-0.4.1 \
+		unftp-auth-jsonfile-0.4.2 \
+		unftp-auth-ldap-0.1.0 \
+		unftp-auth-pam-0.4.0 \
+		unftp-auth-rest-0.3.3 \
+		unftp-core-0.1.3 \
+		unftp-sbe-fs-0.4.3 \
 		unftp-sbe-gcs-0.3.2 \
 		unftp-sbe-iso-0.2.1 \
-		unftp-sbe-opendal-0.4.11 \
+		unftp-sbe-opendal-0.5.0 \
 		unftp-sbe-restrict-0.1.6 \
 		unftp-sbe-rooter-0.3.1 \
+		unftp-site-hash-0.2.0 \
+		unftp-site-mime-type-0.1.0 \
+		unicase-2.10.0 \
 		unicode-ident-1.0.27 \
-		unicode-segmentation-1.13.3 \
+		unicode-segmentation-1.14.0 \
 		unicode-xid-0.2.6 \
 		untrusted-0.9.0 \
-		url-2.5.8 \
-		users-0.8.1 \
-		utf8_iter-1.0.4 \
+		url-2.5.9 \
+		utf8_iter-1.1.0 \
 		utf8parse-0.2.2 \
+		utf_types-1.0.0 \
 		uuid-1.29.3 \
 		valid-0.3.1 \
 		valuable-0.1.1 \
@@ -482,7 +477,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		windows_x86_64_msvc-0.52.6 \
 		windows_x86_64_msvc-0.53.1 \
 		winnow-1.0.4 \
-		winx-0.36.4 \
+		winx-0.36.5 \
 		wit-bindgen-0.46.0 \
 		writeable-0.6.4 \
 		x509-parser-0.18.1 \
@@ -500,7 +495,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		zerotrie-0.2.5 \
 		zerovec-0.11.9 \
 		zerovec-derive-0.11.7 \
-		zlib-rs-0.6.8 \
+		zlib-rs-0.6.9 \
 		zmij-1.0.23
 
 PLIST_FILES=	bin/${PORTNAME}

@@ -1,5 +1,5 @@
-TIMESTAMP = 1794364302
-SHA256 (sqlglot-30.29.0.tar.gz) = 67bef76a4cbd29607b8859c65c213f39c086246c35c96cb96140ca7f8e7515d1
-SIZE (sqlglot-30.29.0.tar.gz) = 6177381
-SHA256 (sqlglotc-30.29.0.tar.gz) = fa7f12ce3302e07a3e18b7bf3fc38ba29d7ccfcc6fe39ad20396ecc2baf895a7
-SIZE (sqlglotc-30.29.0.tar.gz) = 560676
+TIMESTAMP = 1797358048
+SHA256 (sqlglot-30.40.0.tar.gz) = 89be7ff89628da0e61a9ed14fa44df987ec79fab21111acf5b8890721dddc538
+SIZE (sqlglot-30.40.0.tar.gz) = 6359477
+SHA256 (sqlglotc-30.40.0.tar.gz) = 9706cdfdf1fe35d06ea631e32fa40d91cff31d6d5d0ab3bcdd2ab2f5ac2e77e0
+SIZE (sqlglotc-30.40.0.tar.gz) = 611476

@@ -1,6 +1,6 @@
 PORTNAME=	ollama
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.40.17
+DISTVERSION=	0.40.25
 CATEGORIES=	misc # machine-learning
 
 ## Q: Why does misc/ollama use the fork yurivict/ollama ?
@@ -30,7 +30,7 @@ BUILD_DEPENDS=	bash:shells/bash \
 		${LOCALBASE}/include/stb/stb_image.h:devel/stb \
 		patchelf:sysutils/patchelf
 
-USES=		cmake:indirect cpe go:modules localbase pkgconfig
+USES=		cmake:indirect cpe go:modules localbase python:build pkgconfig
 USE_RC_SUBR=	ollama
 
 USE_GITHUB=	nodefault
@@ -40,10 +40,10 @@ GO_MODULE=	github.com/yurivict/${PORTNAME} # fork with FreeBSD patches
 GO_TARGET=	.
 GO_ENV+=	CGO_CXXFLAGS="${CXXFLAGS}"
 
-LLAMA_CPP_VERSION=	b12257	# from the LLAMA_CPP_VERSION file in the llama.cpp repo
+LLAMA_CPP_VERSION=	b13494 # from the LLAMA_CPP_VERSION file in the llama.cpp repo
 LLAMA_CPP_UI_VERSION=	b11738
-LLAMA_CPP_SO_VERSION=	0.9.0
-GGML_SO_VERSION=	0.29.0
+LLAMA_CPP_SO_VERSION=	1.2.0
+GGML_SO_VERSION=	1.3.0
 MLX_CORE_VERSION=	0.31.2
 MLX_C_VERSION=		fba4470b89073180056c9ea46c443051375f7399
 JSON_VERSION=		3.11.3
@@ -64,10 +64,10 @@ CPU_DESC=		Build CPU backend shared libraries for various SIMD instruction sets
 CPU_PLIST_FILES=	lib/ollama/llama-server \
 			lib/ollama/llama-quantize \
 			lib/ollama/libggml-base.so \
-			lib/ollama/libggml-base.so.0 \
+			lib/ollama/libggml-base.so.${GGML_SO_VERSION:R:R} \
 			lib/ollama/libggml-base.so.${GGML_SO_VERSION} \
 			lib/ollama/libggml.so \
-			lib/ollama/libggml.so.0 \
+			lib/ollama/libggml.so.${GGML_SO_VERSION:R:R} \
 			lib/ollama/libggml.so.${GGML_SO_VERSION} \
 			lib/ollama/libllama-common.so \
 			lib/ollama/libllama-common.so.${LLAMA_CPP_SO_VERSION:R:R} \
@@ -82,9 +82,9 @@ CPU_PLIST_FILES=	lib/ollama/llama-server \
 			lib/ollama/libmtmd.so.${LLAMA_CPP_SO_VERSION}
 
 VULKAN_DESC=		Build Vulkan GPU backend shared library
-VULKAN_BUILD_DEPENDS=	glslc:graphics/shaderc \
-			${LOCALBASE}/include/vulkan/vulkan.h:graphics/vulkan-headers \
-			${LOCALBASE}/share/cmake/SPIRV-Headers/SPIRV-HeadersConfig.cmake:graphics/spirv-headers
+VULKAN_BUILD_DEPENDS=	${LOCALBASE}/include/vulkan/vulkan.h:graphics/vulkan-headers
+#VULKAN_BUILD_DEPENDS+=	glslc:graphics/shaderc # bundled as per sources.json
+#VULKAN_BUILD_DEPENDS+=	${LOCALBASE}/share/cmake/SPIRV-Headers/SPIRV-HeadersConfig.cmake:graphics/spirv-headers # bundled as per sources.json
 VULKAN_LIB_DEPENDS=	libvulkan.so:graphics/vulkan-loader
 VULKAN_PLIST_FILES=	lib/ollama/vulkan/libggml-vulkan.so
 
@@ -147,8 +147,8 @@ post-patch:
 	#@${PATCH} -d ${WRKDIR}/llama.cpp-${LLAMA_CPP_VERSION} -p1 \
 	#	< ${WRKSRC}/llama/compat/models/003-llama-cpp-laguna.patch
 	# Apply Ollama llama.cpp compat hooks patch (vision model support)
-	#@${PATCH} -d ${WRKDIR}/llama.cpp-${LLAMA_CPP_VERSION} -p1 \
-	#	< ${WRKSRC}/llama/compat/001-llama-cpp-hooks.patch
+	@${PATCH} -d ${WRKDIR}/llama.cpp-${LLAMA_CPP_VERSION} -p1 \
+		< ${WRKSRC}/llama/compat/001-llama-cpp-hooks.patch
 	# FreeBSD: copy llm/llm_freebsd.go for LlamaServerSysProcAttr
 	@${CP} ${FILESDIR}/llm_freebsd.go ${WRKSRC}/llm/
 	# update version in version.go
@@ -175,6 +175,19 @@ pre-build-VULKAN-on:
 .endif
 	@cd ${WRKSRC}/build && \
 		${MAKE_CMD} ollama-llama-server-vulkan
+
+post-patch-VULKAN-on:
+	@${REINPLACE_CMD} -E \
+		'/"[^"]+"[[:space:]]*:[[:space:]]*\{/ { \
+			h; \
+			s/.*"([^"]+)"[[:space:]]*:.*/\1/; \
+			x; \
+		}; \
+		/"url"[[:space:]]*:/ { \
+			G; \
+			s|"https://codeload\.github\.com/[^"]+/([^"/]+)"(.*)\n(.*)|"file://${DISTDIR}${DIST_SUBDIR:D/${DIST_SUBDIR}}/\3-\1.tar.gz"\2|; \
+		}' \
+		${WRKDIR}/llama.cpp-*/ggml/src/ggml-vulkan/cmake/shaderc/sources.json
 
 post-patch-MLX-on:
 	# FreeBSD compatibility fix: netinet/in.h (defines IPPROTO_TCP) is not
@@ -224,15 +237,15 @@ post-install-CPU-on:
 	${INSTALL_LIB} ${WRKSRC}/build/lib/ollama/libggml-base.so.${GGML_SO_VERSION} \
 		${STAGEDIR}${PREFIX}/lib/ollama/
 	${LN} -sf libggml-base.so.${GGML_SO_VERSION} \
-		${STAGEDIR}${PREFIX}/lib/ollama/libggml-base.so.0
-	${LN} -sf libggml-base.so.0 \
+		${STAGEDIR}${PREFIX}/lib/ollama/libggml-base.so.${GGML_SO_VERSION:R:R}
+	${LN} -sf libggml-base.so.${GGML_SO_VERSION:R:R} \
 		${STAGEDIR}${PREFIX}/lib/ollama/libggml-base.so
-	# versioned libggml
+	# versioned libggml (XXX why is this needed to be done manually?)
 	${INSTALL_LIB} ${WRKSRC}/build/lib/ollama/libggml.so.${GGML_SO_VERSION} \
 		${STAGEDIR}${PREFIX}/lib/ollama/
 	${LN} -sf libggml.so.${GGML_SO_VERSION} \
-		${STAGEDIR}${PREFIX}/lib/ollama/libggml.so.0
-	${LN} -sf libggml.so.0 \
+		${STAGEDIR}${PREFIX}/lib/ollama/libggml.so.${GGML_SO_VERSION:R:R}
+	${LN} -sf libggml.so.${GGML_SO_VERSION:R:R} \
 		${STAGEDIR}${PREFIX}/lib/ollama/libggml.so
 	# versioned libllama-common
 	${INSTALL_LIB} ${WRKSRC}/build/lib/ollama/libllama-common.so.${LLAMA_CPP_SO_VERSION} \
@@ -248,12 +261,12 @@ post-install-CPU-on:
 		${STAGEDIR}${PREFIX}/lib/ollama/libllama.so.${LLAMA_CPP_SO_VERSION:R:R}
 	${LN} -sf libllama.so.${LLAMA_CPP_SO_VERSION:R:R} \
 		${STAGEDIR}${PREFIX}/lib/ollama/libllama.so
-	# versioned libmtmd
+	# versioned libmtmd (XXX why is this needed to be done manually?))
 	${INSTALL_LIB} ${WRKSRC}/build/lib/ollama/libmtmd.so.${LLAMA_CPP_SO_VERSION} \
 		${STAGEDIR}${PREFIX}/lib/ollama/
 	${LN} -sf libmtmd.so.${LLAMA_CPP_SO_VERSION} \
-		${STAGEDIR}${PREFIX}/lib/ollama/libmtmd.so.0
-	${LN} -sf libmtmd.so.0 \
+		${STAGEDIR}${PREFIX}/lib/ollama/libmtmd.so.${LLAMA_CPP_SO_VERSION:R:R}
+	${LN} -sf libmtmd.so.${LLAMA_CPP_SO_VERSION:R:R} \
 		${STAGEDIR}${PREFIX}/lib/ollama/libmtmd.so
 	# unversioned impl libs needed at runtime by llama-server and llama-quantize
 	${INSTALL_LIB} ${WRKSRC}/build/lib/ollama/libllama-server-impl.so \
@@ -270,7 +283,7 @@ post-install-CPU-on:
 		${INSTALL_LIB} $$f ${STAGEDIR}${PREFIX}/lib/ollama/; \
 	done
 
-post-install-VULKAN-on:
+post-install-VULKAN-on: # adjust URLs in ggml/src/ggml-vulkan/cmake/shaderc/sources.json to point to ${DISTFILES} folder
 	@${MKDIR} ${STAGEDIR}${PREFIX}/lib/ollama/vulkan
 	${INSTALL_LIB} ${WRKSRC}/build/lib/ollama/vulkan/libggml-vulkan.so \
 		${STAGEDIR}${PREFIX}/lib/ollama/vulkan/
@@ -291,4 +304,17 @@ do-test:
 	@cd ${WRKSRC} && \
 		${SETENVI} ${WRK_ENV} ${MAKE_ENV} ${GO_ENV} ${GO_CMD} test ./...
 
+Makefile.bundled: extract # convert ggml/src/ggml-vulkan/cmake/shaderc/sources.json into MASTER_SITES/DISTFILES
+	@jq -r ' \
+		to_entries | \
+		map( \
+			.key as $$k | \
+			(.key | gsub("-"; "_")) as $$g | \
+			(.value.url | split("/") | last) as $$rev | \
+			"MASTER_SITES+=\t" + .value.url + "?dummy=/:" + $$g + "\n" + \
+			"DISTFILES+=\t" + $$k + "-" + $$rev + ".tar.gz:" + $$g \
+		) | join("\n") \
+	' ${WRKDIR}/llama.cpp-*/ggml/src/ggml-vulkan/cmake/shaderc/sources.json > ${.TARGET}
+
+.include <Makefile.bundled>
 .include <bsd.port.mk>

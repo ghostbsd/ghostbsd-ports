@@ -1,9 +1,10 @@
 PORTNAME=	sem
 DISTVERSIONPREFIX=	v
 DISTVERSION=	0.30.1
+PORTREVISION=	1
 CATEGORIES=	devel
 
-MAINTAINER=	adamw@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Semantic version control for git
 WWW=		https://ataraxy-labs.github.io/sem/
 

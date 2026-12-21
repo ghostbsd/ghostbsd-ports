@@ -1,6 +1,6 @@
---- src/chrome/browser/prefs/pref_service_incognito_allowlist.cc.orig	2026-10-18 18:43:23 UTC
+--- src/chrome/browser/prefs/pref_service_incognito_allowlist.cc.orig	2026-11-24 12:50:30 UTC
 +++ src/chrome/browser/prefs/pref_service_incognito_allowlist.cc
-@@ -204,7 +204,7 @@ const char* const kPersistentPrefNames[]
+@@ -202,7 +202,7 @@ const char* const kPersistentPrefNames[]
      prefs::kShowFullscreenToolbar,
  #endif
  

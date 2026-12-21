@@ -1,14 +1,15 @@
 PORTNAME=	photocraft
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.23.1
+DISTVERSION=	0.24.6
+PORTREVISION=	1
 CATEGORIES=	graphics
 
 MAINTAINER=	pkubaj@FreeBSD.org
 COMMENT=	Native image editor with layers, masks, type and PSD support
 WWW=		https://getartcraft.com/apps/photocraft
 
-LICENSE=	APACHE20 MIT
-LICENSE_COMB=	dual
+LICENSE=	APACHE20 MIT OFL11
+LICENSE_COMB=	multi
 LICENSE_FILE_APACHE20=	${WRKSRC}/LICENSE-APACHE
 LICENSE_FILE_MIT=	${WRKSRC}/LICENSE-MIT
 
@@ -20,28 +21,31 @@ RUN_DEPENDS=	${LOCALBASE}/lib/libvulkan.so:graphics/vulkan-loader
 USES=		cargo desktop-file-utils shared-mime-info xorg
 USE_GITHUB=	yes
 GH_ACCOUNT=	storytold
+GH_TUPLE=	storytold:craft-fonts:cc9269cd8d8258785dac603fba3122e5d2556795:fonts
 USE_XORG=	x11 xcb xcursor xi
 
-CARGO_CRATES=	accesskit-0.25.1 \
-		accesskit_atspi_common-0.21.0 \
-		accesskit_consumer-0.39.1 \
-		accesskit_ios-0.2.1 \
-		accesskit_macos-0.27.1 \
-		accesskit_unix-0.24.0 \
-		accesskit_windows-0.35.1 \
-		accesskit_winit-0.34.1 \
+CARGO_CRATES=	accesskit-0.25.2 \
+		accesskit_atspi_common-0.21.1 \
+		accesskit_consumer-0.39.2 \
+		accesskit_ios-0.2.2 \
+		accesskit_macos-0.27.2 \
+		accesskit_unix-0.24.1 \
+		accesskit_windows-0.35.2 \
+		accesskit_winit-0.34.2 \
 		adler2-2.0.1 \
 		aes-0.8.4 \
+		aes-0.9.4 \
 		ahash-0.8.12 \
 		aho-corasick-1.1.5 \
-		aligned-0.4.3 \
-		aligned-vec-0.6.4 \
 		alloc-no-stdlib-2.0.4 \
+		alloc-no-stdlib-3.0.0 \
 		alloc-stdlib-0.2.4 \
+		alloc-stdlib-0.3.0 \
 		alloca-0.4.0 \
 		allocator-api2-0.2.21 \
 		ambient-authority-0.0.2 \
 		android-activity-0.6.1 \
+		android-build-0.1.4 \
 		android-properties-0.2.2 \
 		android_system_properties-0.1.6 \
 		anes-0.1.6 \
@@ -52,21 +56,18 @@ CARGO_CRATES=	accesskit-0.25.1 \
 		anstyle-query-1.1.5 \
 		anstyle-wincon-3.0.11 \
 		anyhow-1.0.104 \
-		arbitrary-1.4.2 \
 		arboard-3.7.0 \
-		arg_enum_proc_macro-0.3.4 \
 		arrayref-0.3.9 \
 		arrayvec-0.7.8 \
 		as-raw-xcb-connection-1.0.1 \
-		as-slice-0.2.1 \
 		ash-0.38.0+1.3.281 \
 		async-broadcast-0.7.2 \
 		async-channel-2.5.0 \
-		async-executor-1.14.0 \
+		async-executor-1.14.1 \
 		async-io-2.6.0 \
-		async-lock-3.4.2 \
+		async-lock-3.5.0 \
 		async-process-2.5.0 \
-		async-recursion-1.1.1 \
+		async-recursion-1.2.0 \
 		async-signal-0.2.14 \
 		async-task-4.7.1 \
 		async-trait-0.1.92 \
@@ -75,11 +76,6 @@ CARGO_CRATES=	accesskit-0.25.1 \
 		atspi-common-0.13.0 \
 		atspi-proxies-0.13.0 \
 		autocfg-1.5.1 \
-		av-scenechange-0.14.1 \
-		av1-grain-0.2.5 \
-		avif-serialize-0.8.9 \
-		aws-lc-rs-1.18.2 \
-		aws-lc-sys-0.46.0 \
 		base64-0.22.1 \
 		base64-0.23.1 \
 		base64ct-1.8.3 \
@@ -87,14 +83,14 @@ CARGO_CRATES=	accesskit-0.25.1 \
 		bit-set-0.10.0 \
 		bit-set-0.11.1 \
 		bit-vec-0.9.1 \
-		bit-vec-0.10.1 \
-		bit_field-0.10.3 \
+		bit-vec-0.10.2 \
+		bit_field-0.10.4 \
 		bitflags-1.3.2 \
 		bitflags-2.13.2 \
-		bitstream-io-4.10.0 \
 		blake3-1.8.7 \
 		block-0.1.6 \
 		block-buffer-0.10.4 \
+		block-buffer-0.12.1 \
 		block-padding-0.3.3 \
 		block2-0.5.1 \
 		block2-0.6.2 \
@@ -102,23 +98,26 @@ CARGO_CRATES=	accesskit-0.25.1 \
 		borsh-1.8.1 \
 		borsh-derive-1.8.1 \
 		brotli-8.0.4 \
+		brotli-9.1.3 \
 		brotli-decompressor-5.0.3 \
-		built-0.8.1 \
+		brotli-decompressor-6.3.2 \
 		bumpalo-3.20.3 \
 		bytecount-0.6.9 \
 		bytemuck-1.25.2 \
 		bytemuck_derive-1.12.1 \
 		byteorder-lite-0.1.0 \
 		bytes-1.12.1 \
+		calendrical_calculations-0.2.4 \
 		calloop-0.13.0 \
-		calloop-0.14.4 \
+		calloop-0.14.5 \
 		calloop-wayland-source-0.3.0 \
 		calloop-wayland-source-0.4.1 \
 		cap-primitives-4.0.3 \
 		cap-std-4.0.3 \
 		cast-0.3.0 \
 		cbc-0.1.2 \
-		cc-1.5.1 \
+		cc-1.11.1 \
+		cesu8-1.1.0 \
 		cexpr-0.6.0 \
 		cfg-expr-0.20.10 \
 		cfg-if-1.0.5 \
@@ -130,6 +129,7 @@ CARGO_CRATES=	accesskit-0.25.1 \
 		ciborium-io-0.2.2 \
 		ciborium-ll-0.2.2 \
 		cipher-0.4.4 \
+		cipher-0.5.2 \
 		clang-sys-1.9.1 \
 		clap-4.6.7 \
 		clap_builder-4.6.7 \
@@ -137,20 +137,18 @@ CARGO_CRATES=	accesskit-0.25.1 \
 		clap_derive-4.6.7 \
 		clap_lex-1.1.1 \
 		clap_mangen-0.3.3 \
-		clipboard-win-5.4.1 \
-		cmake-0.1.58 \
-		cmpv2-0.2.0 \
-		cms-0.2.3 \
+		clipboard-win-5.4.3 \
 		cobs-0.3.0 \
 		codespan-reporting-0.13.1 \
 		color-0.3.3 \
 		color_quant-1.1.0 \
 		colorchoice-1.0.5 \
 		colored-2.2.0 \
-		combine-4.6.8 \
+		combine-4.6.9 \
 		concurrent-queue-2.5.0 \
-		const-oid-0.9.6 \
+		const-oid-0.10.3 \
 		constant_time_eq-0.4.2 \
+		constant_time_eq-0.6.1 \
 		cookie-factory-0.3.3 \
 		core-foundation-0.9.4 \
 		core-foundation-0.10.1 \
@@ -160,28 +158,33 @@ CARGO_CRATES=	accesskit-0.25.1 \
 		core-graphics2-0.6.1 \
 		core_detect-1.0.0 \
 		core_maths-0.1.1 \
+		cpubits-0.1.1 \
 		cpufeatures-0.2.17 \
 		cpufeatures-0.3.1 \
-		crc32fast-1.5.3 \
+		crc32fast-1.5.5 \
 		criterion-0.8.2 \
 		criterion-plot-0.8.2 \
-		crmf-0.2.0 \
 		crossbeam-channel-0.5.17 \
 		crossbeam-deque-0.8.8 \
 		crossbeam-epoch-0.9.21 \
 		crossbeam-utils-0.8.23 \
 		crunchy-0.2.4 \
 		crypto-common-0.1.7 \
+		crypto-common-0.2.2 \
 		cursor-icon-1.2.0 \
+		curve25519-dalek-5.1.0 \
+		curve25519-dalek-derive-0.1.1 \
 		darling-0.24.1 \
 		darling_core-0.24.1 \
 		darling_macro-0.24.1 \
 		data-url-0.3.2 \
-		der-0.7.10 \
-		der_derive-0.7.3 \
+		der-0.8.3 \
 		deranged-0.5.9 \
 		dify-0.8.0 \
 		digest-0.10.7 \
+		digest-0.11.3 \
+		dirs-7.0.0 \
+		dirs-sys-0.5.0 \
 		dispatch-0.2.0 \
 		dispatch2-0.3.1 \
 		displaydoc-0.2.7 \
@@ -197,35 +200,37 @@ CARGO_CRATES=	accesskit-0.25.1 \
 		dunce-1.0.5 \
 		dyn-clone-1.0.20 \
 		ecb-0.1.2 \
-		either-1.18.0 \
-		encoding_rs-0.8.42 \
+		ed25519-3.0.0 \
+		ed25519-dalek-3.0.0 \
+		either-1.19.0 \
+		embedded-io-0.4.0 \
+		embedded-io-0.6.1 \
+		encoding_rs-0.8.44 \
 		endi-1.1.1 \
 		enum-map-3.1.0 \
 		enum-map-derive-1.0.1 \
 		enumflags2-0.7.12 \
 		enumflags2_derive-0.7.12 \
 		enumn-0.1.14 \
-		equator-0.4.2 \
-		equator-macro-0.4.2 \
-		equivalent-1.0.2 \
+		equivalent-1.0.3 \
 		errno-0.3.14 \
 		error-code-3.4.0 \
+		escape8259-0.5.4 \
 		euclid-0.22.14 \
 		event-listener-5.4.2 \
 		event-listener-strategy-0.5.4 \
 		exacl-0.13.0 \
-		exr-1.74.2 \
+		exr-1.74.3 \
 		fastrand-2.5.0 \
-		fax-0.2.6 \
-		fax_derive-0.2.0 \
+		fax-0.2.7 \
 		fdeflate-0.3.7 \
 		fearless_simd-0.4.1 \
+		fiat-crypto-0.3.0 \
 		filetime-0.2.29 \
-		find-msvc-tools-0.1.14 \
+		find-msvc-tools-0.1.15 \
 		fixed_decimal-0.7.3 \
-		fixedbitset-0.5.7 \
-		flagset-0.4.7 \
-		flate2-1.1.10 \
+		fixedbitset-0.5.9 \
+		flate2-1.1.11 \
 		float-cmp-0.9.0 \
 		fmt-derive-0.1.2 \
 		fmt-derive-proc-0.1.2 \
@@ -234,16 +239,15 @@ CARGO_CRATES=	accesskit-0.25.1 \
 		foldhash-0.1.5 \
 		foldhash-0.2.0 \
 		font-types-0.11.3 \
-		font-types-0.12.5 \
+		font-types-0.12.7 \
 		fontconfig-parser-0.5.8 \
-		fontdb-0.23.0 \
+		fontdb-0.24.0 \
 		fontique-0.11.1 \
 		foreign-types-0.5.0 \
 		foreign-types-macros-0.2.4 \
 		foreign-types-shared-0.3.1 \
 		form_urlencoded-1.2.2 \
 		fs-set-times-0.20.3 \
-		fs_extra-1.3.0 \
 		futures-0.3.34 \
 		futures-channel-0.3.34 \
 		futures-core-0.3.34 \
@@ -262,7 +266,6 @@ CARGO_CRATES=	accesskit-0.25.1 \
 		getrandom-0.2.17 \
 		getrandom-0.3.4 \
 		getrandom-0.4.3 \
-		gif-0.13.3 \
 		gif-0.14.2 \
 		gl-0.14.0 \
 		gl_generator-0.14.0 \
@@ -277,9 +280,9 @@ CARGO_CRATES=	accesskit-0.25.1 \
 		glutin_wgl_sys-0.6.1 \
 		gpu-allocator-0.28.0 \
 		guillotiere-0.7.0 \
-		h2-0.4.20 \
 		half-2.7.1 \
 		harfrust-0.12.0 \
+		harfrust-0.13.3 \
 		hashbrown-0.15.5 \
 		hashbrown-0.16.1 \
 		hashbrown-0.17.1 \
@@ -293,24 +296,21 @@ CARGO_CRATES=	accesskit-0.25.1 \
 		hex-0.4.3 \
 		hmac-0.12.1 \
 		http-1.5.0 \
-		http-body-1.1.0 \
-		http-body-util-0.1.5 \
 		httparse-1.10.1 \
-		hyper-1.12.0 \
-		hyper-rustls-0.27.10 \
-		hyper-util-0.1.21 \
+		hybrid-array-0.4.15 \
 		iana-time-zone-0.1.65 \
 		iana-time-zone-haiku-0.1.2 \
-		icu_casemap-2.3.0 \
-		icu_casemap_data-2.3.0 \
+		icu_calendar-2.3.0 \
+		icu_collator-2.3.1 \
 		icu_collections-2.3.0 \
+		icu_datetime-2.3.0 \
 		icu_decimal-2.3.0 \
 		icu_locale_core-2.3.0 \
 		icu_locale_fallback-2.3.0 \
 		icu_locale_fallback_data-2.3.0 \
 		icu_normalizer-2.3.0 \
 		icu_normalizer_data-2.3.0 \
-		icu_pattern-0.5.0 \
+		icu_pattern-0.5.1 \
 		icu_plurals-2.3.0 \
 		icu_properties-2.3.0 \
 		icu_properties_data-2.3.0 \
@@ -319,16 +319,20 @@ CARGO_CRATES=	accesskit-0.25.1 \
 		icu_provider_blob-2.3.0 \
 		icu_segmenter-2.3.0 \
 		icu_segmenter_data-2.3.0 \
+		icu_time-2.3.0 \
 		ident_case-1.0.1 \
 		idna-1.1.0 \
 		idna_adapter-1.2.2 \
 		image-0.25.10 \
 		image-webp-0.2.4 \
 		imagesize-0.13.0 \
-		imgref-1.12.3 \
+		imagesize-0.15.0 \
 		indexmap-2.14.2 \
+		inotify-0.11.5 \
+		inotify-sys-0.1.8 \
 		inout-0.1.4 \
-		interpolate_name-0.2.4 \
+		inout-0.2.6 \
+		inventory-0.3.25 \
 		io-extras-0.19.0 \
 		io-lifetimes-2.0.4 \
 		io-lifetimes-3.0.1 \
@@ -337,17 +341,20 @@ CARGO_CRATES=	accesskit-0.25.1 \
 		is-wsl-0.4.0 \
 		is_terminal_polyfill-1.70.2 \
 		itertools-0.13.0 \
-		itertools-0.14.0 \
 		itertools-0.15.0 \
-		itoa-1.0.18 \
+		itoa-1.0.19 \
+		jiff-1.1.1 \
+		jiff-core-1.1.1 \
+		jiff-static-1.1.1 \
+		jni-0.21.1 \
 		jni-0.22.4 \
 		jni-macros-0.22.4 \
 		jni-sys-0.3.1 \
 		jni-sys-0.4.1 \
 		jni-sys-macros-0.4.1 \
 		jobserver-0.1.35 \
-		jpeg-encoder-0.6.1 \
-		js-sys-0.3.106 \
+		jpeg-encoder-0.7.1 \
+		js-sys-0.3.107 \
 		jxl-bitstream-1.1.0 \
 		jxl-coding-1.0.1 \
 		jxl-color-0.11.0 \
@@ -365,71 +372,71 @@ CARGO_CRATES=	accesskit-0.25.1 \
 		khronos-egl-6.0.0 \
 		khronos_api-3.1.0 \
 		kittest-0.5.0 \
+		kqueue-1.2.1 \
+		kqueue-sys-1.1.2 \
 		kurbo-0.11.3 \
 		kurbo-0.13.1 \
-		lazy_static-1.5.0 \
+		lazy_static-1.5.1 \
 		leb128fmt-0.1.0 \
 		lebe-0.5.3 \
 		libc-0.2.191 \
-		libfuzzer-sys-0.4.13 \
 		libloading-0.8.9 \
 		libm-0.2.16 \
+		libmimalloc-sys-0.1.49 \
 		libredox-0.1.25 \
 		libspa-0.10.1 \
 		libspa-sys-0.10.1 \
+		libtest-mimic-0.8.2 \
 		libwayshot-xcap-0.3.3 \
 		linebender_resource_handle-0.1.1 \
 		linux-raw-sys-0.4.15 \
 		linux-raw-sys-0.9.4 \
 		linux-raw-sys-0.12.1 \
 		litemap-0.8.3 \
-		litrs-1.0.0 \
+		litrs-1.0.1 \
 		lock_api-0.4.14 \
-		log-0.4.34 \
-		loop9-0.1.5 \
+		log-0.4.35 \
 		lopdf-0.38.0 \
-		lru-slab-0.1.3 \
 		lz4_flex-0.11.6 \
 		maybe-owned-0.3.4 \
-		maybe-rayon-0.1.1 \
 		md-5-0.10.6 \
+		md-5-0.11.0 \
 		memchr-2.8.3 \
-		memmap2-0.9.11 \
+		memmap2-0.9.12 \
 		memoffset-0.9.1 \
 		memory-stats-1.2.0 \
-		mime-0.3.17 \
+		mimalloc-0.1.52 \
 		minimal-lexical-0.2.1 \
 		miniz_oxide-0.8.9 \
 		miniz_oxide-0.9.1 \
-		mio-1.2.3 \
+		mio-1.2.4 \
 		moxcms-0.8.1 \
 		muda-0.21.2 \
+		multiversion-0.8.1 \
+		multiversion-macros-0.8.1 \
 		multiversion_no_op-1.0.0 \
 		naga-30.0.1 \
 		naga-types-30.0.1 \
 		ndk-0.9.0 \
 		ndk-context-0.1.1 \
 		ndk-sys-0.6.0+11769913 \
-		new_debug_unreachable-1.0.6 \
 		nix-0.31.3 \
-		no_std_io2-0.9.4 \
+		nix-0.32.0 \
 		nohash-hasher-0.2.0 \
 		nom-7.1.3 \
 		nom-8.0.0 \
 		nom_locate-5.0.0 \
-		noop_proc_macro-0.3.0 \
+		notify-9.0.0 \
+		notify-types-2.3.1 \
 		ntapi-0.4.3 \
-		num-bigint-0.4.8 \
 		num-complex-0.4.6 \
 		num-conv-0.2.2 \
-		num-derive-0.4.2 \
 		num-integer-0.1.47 \
-		num-rational-0.4.2 \
 		num-traits-0.2.19 \
 		num_enum-0.7.6 \
 		num_enum_derive-0.7.6 \
 		objc-sys-0.3.5 \
-		objc2-0.5.2 \
+		objc2-0.5.3 \
 		objc2-0.6.5 \
 		objc2-app-kit-0.2.2 \
 		objc2-app-kit-0.3.2 \
@@ -448,6 +455,7 @@ CARGO_CRATES=	accesskit-0.25.1 \
 		objc2-core-image-0.3.2 \
 		objc2-core-location-0.2.2 \
 		objc2-core-media-0.3.2 \
+		objc2-core-services-0.3.2 \
 		objc2-core-text-0.3.2 \
 		objc2-core-video-0.3.2 \
 		objc2-encode-4.1.0 \
@@ -471,23 +479,21 @@ CARGO_CRATES=	accesskit-0.25.1 \
 		once_cell_polyfill-1.70.2 \
 		oorandom-11.1.5 \
 		open-5.4.5 \
-		openssl-probe-0.2.1 \
+		openssl-probe-0.2.2 \
+		option-ext-0.2.0 \
 		orbclient-0.3.55 \
-		ordered-float-5.5.0 \
+		ordered-float-5.5.1 \
 		ordered-stream-0.2.0 \
 		os_pipe-1.2.3 \
 		page_size-0.6.0 \
 		parking-2.2.1 \
 		parking_lot-0.12.5 \
 		parking_lot_core-0.9.12 \
-		parlance-0.1.0 \
+		parlance-0.1.1 \
 		parley-0.11.1 \
 		parley_data-0.11.1 \
-		paste-1.0.15 \
-		pastey-0.1.1 \
 		pastey-0.2.3 \
-		pem-3.0.6 \
-		pem-rfc7468-0.7.0 \
+		pem-rfc7468-1.0.0 \
 		peniko-0.6.1 \
 		percent-encoding-2.3.2 \
 		petgraph-0.8.3 \
@@ -507,6 +513,7 @@ CARGO_CRATES=	accesskit-0.25.1 \
 		piper-0.2.5 \
 		pipewire-0.10.1 \
 		pipewire-sys-0.10.1 \
+		pkcs8-0.11.0 \
 		pkg-config-0.3.34 \
 		plain-0.2.3 \
 		plist-1.10.3 \
@@ -528,85 +535,76 @@ CARGO_CRATES=	accesskit-0.25.1 \
 		proc-macro-error-1.0.4 \
 		proc-macro-error-attr-1.0.4 \
 		proc-macro2-1.0.107 \
+		process-wrap-11.0.0 \
 		profiling-1.0.18 \
-		profiling-procmacros-1.0.18 \
 		proptest-1.12.0 \
-		pulp-0.22.3 \
-		pulp-wasm-simd-flag-0.1.1 \
 		pxfm-0.1.30 \
 		qoi-0.4.1 \
 		quick-error-1.2.3 \
 		quick-error-2.0.1 \
 		quick-xml-0.41.0 \
 		quick-xml-0.42.0 \
-		quinn-0.11.12 \
-		quinn-proto-0.11.19 \
-		quinn-udp-0.5.16 \
 		quote-1.0.47 \
 		r-efi-5.3.0 \
 		r-efi-6.0.0 \
 		rand-0.9.5 \
 		rand-0.10.3 \
 		rand_chacha-0.9.0 \
-		rand_core-0.6.4 \
 		rand_core-0.9.5 \
 		rand_core-0.10.1 \
-		rand_pcg-0.10.2 \
 		rand_xorshift-0.5.0 \
 		range-alloc-0.1.5 \
 		rangemap-1.8.0 \
-		rav1e-0.8.1 \
-		ravif-0.13.0 \
-		raw-cpuid-11.6.0 \
 		raw-window-handle-0.6.2 \
 		raw-window-metal-1.1.0 \
 		rayon-1.12.0 \
 		rayon-core-1.13.0 \
 		read-fonts-0.39.2 \
 		read-fonts-0.41.0 \
+		read-fonts-0.43.3 \
 		read-fonts-0.44.0 \
-		reborrow-0.5.5 \
 		redox_syscall-0.4.1 \
 		redox_syscall-0.5.18 \
-		redox_syscall-0.9.4 \
+		redox_syscall-0.9.5 \
+		redox_users-0.5.3 \
 		ref-cast-1.0.27 \
 		ref-cast-impl-1.0.27 \
 		regex-1.13.1 \
 		regex-automata-0.4.18 \
 		regex-syntax-0.8.11 \
 		renderdoc-sys-1.1.0 \
-		reqwest-0.13.5 \
 		resvg-0.45.1 \
+		resvg-0.48.1 \
 		rfd-0.17.2 \
 		rgb-0.8.53 \
 		ring-0.17.14 \
-		rmcp-3.6.0 \
-		rmcp-macros-3.7.0 \
+		rmcp-3.9.0 \
+		rmcp-macros-3.9.0 \
+		robius-android-env-0.2.0 \
+		robius-common-0.3.0 \
+		robius-share-0.3.0 \
 		roff-1.1.1 \
-		ron-0.12.2 \
+		ron-0.12.3 \
 		roxmltree-0.20.0 \
-		roxmltree-0.21.1 \
+		roxmltree-0.21.2 \
 		rustc-hash-1.1.0 \
 		rustc-hash-2.1.3 \
 		rustc_version-0.4.1 \
 		rustfft-6.4.1 \
 		rustix-0.38.44 \
-		rustix-1.1.5 \
+		rustix-1.1.6 \
 		rustix-linux-procfs-0.1.1 \
 		rustls-0.23.46 \
-		rustls-native-certs-0.8.4 \
-		rustls-pki-types-1.15.1 \
+		rustls-native-certs-0.8.5 \
+		rustls-pki-types-1.16.0 \
 		rustls-platform-verifier-0.7.1 \
 		rustls-platform-verifier-android-0.2.0 \
-		rustls-webpki-0.103.15 \
+		rustls-webpki-0.103.16 \
 		rustversion-1.0.23 \
 		rusty-fork-0.3.1 \
-		rustybuzz-0.20.1 \
 		ruzstd-0.9.1 \
-		ryu-1.0.23 \
-		ryu-js-1.0.3 \
 		same-file-1.0.6 \
-		schannel-0.1.29 \
+		schannel-0.1.30 \
 		schemars-1.2.3 \
 		schemars_derive-1.2.3 \
 		scoped-tls-1.0.1 \
@@ -622,27 +620,16 @@ CARGO_CRATES=	accesskit-0.25.1 \
 		serde_derive-1.0.229 \
 		serde_derive_internals-0.30.0 \
 		serde_json-1.0.154 \
-		serde_json_canonicalizer-0.3.2 \
 		serde_repr-0.1.21 \
-		serde_spanned-1.1.1 \
-		serde_urlencoded-0.7.1 \
-		sha1-0.10.7 \
+		serde_spanned-1.1.3 \
 		sha2-0.10.9 \
+		sha2-0.11.1 \
 		shlex-1.3.0 \
 		shlex-2.0.1 \
 		signal-hook-registry-1.4.8 \
-		signature-2.2.0 \
-		sigstore-bundle-0.6.6 \
-		sigstore-crypto-0.6.6 \
-		sigstore-merkle-0.6.6 \
-		sigstore-rekor-0.6.6 \
-		sigstore-trust-root-0.6.6 \
-		sigstore-tsa-0.6.6 \
-		sigstore-types-0.6.6 \
-		sigstore-verify-0.6.6 \
+		signature-3.0.0 \
 		simd-adler32-0.3.10 \
 		simd_cesu8-1.2.0 \
-		simd_helpers-0.1.0 \
 		simdutf8-0.1.5 \
 		simplecss-0.2.2 \
 		siphasher-1.0.4 \
@@ -651,7 +638,7 @@ CARGO_CRATES=	accesskit-0.25.1 \
 		skrifa-0.47.0 \
 		slab-0.4.12 \
 		slotmap-1.1.1 \
-		smallvec-1.16.2 \
+		smallvec-1.16.5 \
 		smithay-client-toolkit-0.19.2 \
 		smithay-client-toolkit-0.20.0 \
 		smithay-clipboard-0.7.3 \
@@ -659,7 +646,7 @@ CARGO_CRATES=	accesskit-0.25.1 \
 		socket2-0.6.5 \
 		spin-0.9.9 \
 		spirv-0.4.0+sdk-1.4.341.0 \
-		spki-0.7.3 \
+		spki-0.8.1 \
 		stable_deref_trait-1.2.1 \
 		static_assertions-1.1.0 \
 		strength_reduce-0.2.4 \
@@ -671,17 +658,17 @@ CARGO_CRATES=	accesskit-0.25.1 \
 		strum_macros-0.28.0 \
 		subtle-2.6.1 \
 		svgtypes-0.15.3 \
+		svgtypes-0.16.2 \
 		syn-1.0.109 \
 		syn-2.0.119 \
-		syn-3.0.6 \
-		sync_wrapper-1.0.2 \
+		syn-3.0.10 \
 		synstructure-0.14.0 \
 		sys-locale-0.3.2 \
+		sysinfo-0.39.6 \
 		sysinfo-0.40.1 \
-		system-configuration-0.7.0 \
-		system-configuration-sys-0.6.0 \
 		system-deps-7.0.8 \
 		tar-0.4.46 \
+		target-features-0.1.6 \
 		target-lexicon-0.13.5 \
 		tempfile-3.27.0 \
 		termcolor-1.4.1 \
@@ -694,34 +681,29 @@ CARGO_CRATES=	accesskit-0.25.1 \
 		time-core-0.1.9 \
 		time-macros-0.2.32 \
 		tiny-skia-0.11.4 \
+		tiny-skia-0.12.0 \
 		tiny-skia-path-0.11.4 \
-		tinystr-0.8.4 \
+		tiny-skia-path-0.12.0 \
+		tinystr-0.8.5 \
 		tinytemplate-1.2.1 \
 		tinyvec-1.13.3 \
-		tls_codec-0.4.2 \
-		tls_codec_derive-0.4.2 \
 		tokio-1.54.1 \
 		tokio-macros-2.7.2 \
-		tokio-rustls-0.26.6 \
 		tokio-stream-0.1.19 \
-		tokio-util-0.7.19 \
-		toml-1.1.6+spec-1.1.0 \
-		toml_datetime-1.1.1+spec-1.1.0 \
-		toml_edit-0.25.15+spec-1.1.0 \
-		toml_parser-1.1.3+spec-1.1.0 \
-		toml_writer-1.1.2+spec-1.1.0 \
-		tower-0.5.3 \
-		tower-http-0.6.11 \
-		tower-layer-0.3.3 \
-		tower-service-0.3.3 \
+		tokio-util-0.7.20 \
+		toml-1.1.8+spec-1.1.0 \
+		toml_datetime-1.1.3+spec-1.1.0 \
+		toml_edit-0.25.19+spec-1.1.0 \
+		toml_parser-1.1.5+spec-1.1.0 \
+		toml_writer-1.2.0+spec-1.1.0 \
 		tracing-0.1.44 \
 		tracing-attributes-0.1.31 \
 		tracing-core-0.1.36 \
 		transpose-0.2.3 \
+		trash-5.4.0 \
 		tree_magic_mini-3.2.2 \
-		try-lock-0.2.5 \
 		ttf-parser-0.25.1 \
-		twox-hash-2.1.4 \
+		twox-hash-2.1.5 \
 		type-map-0.5.1 \
 		typed-path-0.13.0 \
 		typeid-1.0.3 \
@@ -730,54 +712,52 @@ CARGO_CRATES=	accesskit-0.25.1 \
 		unarray-0.1.4 \
 		unicode-bidi-0.3.18 \
 		unicode-bidi-mirroring-0.4.0 \
-		unicode-ccc-0.4.0 \
 		unicode-general-category-1.1.0 \
-		unicode-ident-1.0.26 \
+		unicode-ident-1.0.27 \
+		unicode-linebreak-0.1.5 \
 		unicode-normalization-0.1.26 \
-		unicode-properties-0.1.4 \
-		unicode-script-0.5.8 \
+		unicode-properties-0.1.5 \
+		unicode-script-0.5.9 \
 		unicode-segmentation-1.13.3 \
 		unicode-vo-0.1.0 \
-		unicode-width-0.2.2 \
-		untrusted-0.7.1 \
+		unicode-width-0.2.3 \
 		untrusted-0.9.0 \
-		ureq-3.5.0 \
-		ureq-proto-0.6.5 \
+		ureq-3.5.1 \
+		ureq-proto-0.7.1 \
 		url-2.5.8 \
+		urlencoding-2.1.3 \
 		usvg-0.45.1 \
-		utf16_iter-1.0.5 \
+		usvg-0.48.1 \
+		utf16_iter-1.1.0 \
 		utf8-zero-0.8.1 \
-		utf8_iter-1.0.4 \
+		utf8_iter-1.1.0 \
 		utf8parse-0.2.2 \
-		uuid-1.26.1 \
-		v_frame-0.3.9 \
-		vello_common-0.0.8 \
+		utf_types-1.0.0 \
+		uuid-1.29.2 \
 		vello_common-0.0.9 \
 		vello_common-0.2.0 \
-		vello_cpu-0.0.8 \
 		vello_cpu-0.2.0 \
-		verifysign-1.0.1 \
+		verifysign-1.1.2 \
 		version-compare-0.2.1 \
 		version_check-0.9.5 \
 		wait-timeout-0.2.1 \
 		walkdir-2.5.0 \
-		want-0.3.2 \
 		wasi-0.11.1+wasi-snapshot-preview1 \
 		wasip2-1.0.4+wasi-0.2.12 \
-		wasm-bindgen-0.2.129 \
-		wasm-bindgen-futures-0.4.79 \
-		wasm-bindgen-macro-0.2.129 \
-		wasm-bindgen-macro-support-0.2.129 \
-		wasm-bindgen-shared-0.2.129 \
-		wasm-encoder-0.262.0 \
+		wasm-bindgen-0.2.130 \
+		wasm-bindgen-futures-0.4.80 \
+		wasm-bindgen-macro-0.2.130 \
+		wasm-bindgen-macro-support-0.2.130 \
+		wasm-bindgen-shared-0.2.130 \
+		wasm-encoder-0.263.0 \
 		wasmi-2.0.0 \
 		wasmi_collections-2.0.0 \
 		wasmi_core-2.0.0 \
 		wasmi_ir-2.0.0 \
 		wasmparser-0.228.0 \
-		wasmparser-0.262.0 \
-		wast-262.0.0 \
-		wat-1.262.0 \
+		wasmparser-0.263.0 \
+		wast-263.0.0 \
+		wat-1.263.0 \
 		wayland-backend-0.3.17 \
 		wayland-client-0.31.15 \
 		wayland-csd-frame-0.3.0 \
@@ -785,14 +765,14 @@ CARGO_CRATES=	accesskit-0.25.1 \
 		wayland-protocols-0.32.13 \
 		wayland-protocols-experimental-20250721.0.1 \
 		wayland-protocols-misc-0.3.12 \
-		wayland-protocols-plasma-0.3.12 \
 		wayland-protocols-wlr-0.3.12 \
 		wayland-scanner-0.31.11 \
 		wayland-server-0.31.14 \
 		wayland-sys-0.31.11 \
-		web-sys-0.3.106 \
+		web-sys-0.3.107 \
 		web-time-1.1.0 \
-		webpki-root-certs-1.0.9 \
+		webpki-root-certs-1.0.12 \
+		webpki-roots-1.0.12 \
 		weezl-0.1.12 \
 		wgpu-30.0.1 \
 		wgpu-core-30.0.1 \
@@ -808,31 +788,55 @@ CARGO_CRATES=	accesskit-0.25.1 \
 		winapi-i686-pc-windows-gnu-0.4.0 \
 		winapi-util-0.1.11 \
 		winapi-x86_64-pc-windows-gnu-0.4.0 \
+		windows-0.56.0 \
 		windows-0.62.2 \
 		windows-collections-0.3.2 \
+		windows-core-0.56.0 \
 		windows-core-0.62.2 \
 		windows-future-0.3.2 \
+		windows-implement-0.56.0 \
 		windows-implement-0.60.2 \
+		windows-interface-0.56.0 \
 		windows-interface-0.59.3 \
 		windows-link-0.2.1 \
 		windows-numerics-0.3.1 \
 		windows-registry-0.6.1 \
+		windows-result-0.1.2 \
 		windows-result-0.4.1 \
 		windows-strings-0.5.1 \
+		windows-sys-0.45.0 \
 		windows-sys-0.52.0 \
 		windows-sys-0.59.0 \
+		windows-sys-0.60.2 \
 		windows-sys-0.61.2 \
+		windows-targets-0.42.2 \
 		windows-targets-0.52.6 \
+		windows-targets-0.53.5 \
 		windows-threading-0.2.1 \
+		windows_aarch64_gnullvm-0.42.2 \
 		windows_aarch64_gnullvm-0.52.6 \
+		windows_aarch64_gnullvm-0.53.1 \
+		windows_aarch64_msvc-0.42.2 \
 		windows_aarch64_msvc-0.52.6 \
+		windows_aarch64_msvc-0.53.1 \
+		windows_i686_gnu-0.42.2 \
 		windows_i686_gnu-0.52.6 \
+		windows_i686_gnu-0.53.1 \
 		windows_i686_gnullvm-0.52.6 \
+		windows_i686_gnullvm-0.53.1 \
+		windows_i686_msvc-0.42.2 \
 		windows_i686_msvc-0.52.6 \
+		windows_i686_msvc-0.53.1 \
+		windows_x86_64_gnu-0.42.2 \
 		windows_x86_64_gnu-0.52.6 \
+		windows_x86_64_gnu-0.53.1 \
+		windows_x86_64_gnullvm-0.42.2 \
 		windows_x86_64_gnullvm-0.52.6 \
+		windows_x86_64_gnullvm-0.53.1 \
+		windows_x86_64_msvc-0.42.2 \
 		windows_x86_64_msvc-0.52.6 \
-		winnow-1.0.4 \
+		windows_x86_64_msvc-0.53.1 \
+		winnow-1.0.5 \
 		winreg-0.55.0 \
 		winresource-0.1.34 \
 		winsafe-0.0.29 \
@@ -843,12 +847,10 @@ CARGO_CRATES=	accesskit-0.25.1 \
 		wl-clipboard-rs-0.9.4 \
 		write16-1.0.0 \
 		writeable-0.6.4 \
+		wuff-0.2.10 \
 		x11-dl-2.21.0 \
 		x11rb-0.13.2 \
 		x11rb-protocol-0.13.2 \
-		x509-cert-0.2.5 \
-		x509-tsp-0.1.0 \
-		xattr-1.6.1 \
 		xcap-0.9.8 \
 		xcb-1.7.1 \
 		xcursor-0.3.11 \
@@ -857,63 +859,60 @@ CARGO_CRATES=	accesskit-0.25.1 \
 		xml-1.4.0 \
 		xml-rs-0.8.29 \
 		xmlwriter-0.1.0 \
-		y4m-0.8.0 \
+		xxhash-rust-0.8.21 \
 		yeslogic-fontconfig-sys-6.0.1 \
-		yoke-0.8.3 \
-		yoke-derive-0.8.3 \
+		yoke-0.8.4 \
+		yoke-derive-0.8.4 \
 		zbus-5.19.0 \
 		zbus-lockstep-0.5.2 \
 		zbus-lockstep-macros-0.5.2 \
 		zbus_macros-5.19.0 \
-		zbus_names-4.3.4 \
+		zbus_names-4.3.5 \
 		zbus_xml-5.2.1 \
-		zcheapstr-1.1.0 \
-		zerocopy-0.8.59 \
-		zerocopy-derive-0.8.59 \
+		zcheapstr-1.2.0 \
+		zerocopy-0.8.63 \
+		zerocopy-derive-0.8.63 \
 		zerofrom-0.1.8 \
 		zerofrom-derive-0.1.8 \
 		zeroize-1.9.1 \
 		zeroize_derive-1.5.0 \
 		zerotrie-0.2.5 \
-		zerovec-0.11.8 \
-		zerovec-derive-0.11.6 \
-		zip-9.1.0 \
+		zerovec-0.11.9 \
+		zerovec-derive-0.11.7 \
+		zip-9.5.1 \
 		zlib-rs-0.6.8 \
 		zmij-1.0.23 \
-		zune-core-0.4.12 \
 		zune-core-0.5.3 \
 		zune-inflate-0.2.54 \
-		zune-jpeg-0.4.21 \
 		zune-jpeg-0.5.15 \
 		zune-jpegxl-0.5.2 \
-		zvariant-5.15.0 \
-		zvariant_derive-5.15.0 \
+		zvariant-5.15.1 \
+		zvariant_derive-5.15.1 \
 		zvariant_utils-4.2.0 \
 		craft-winprint-gdi@git+https://github.com/storytold/winprint.rs?rev=64e7afd4d1483512385012c340ecaaaf0f3beb7f\#64e7afd4d1483512385012c340ecaaaf0f3beb7f \
-		craft-docpath,craft-fonts-build,craft-i18n,craft-jpeg,craft-pdf,craft-print,craft-ui,craft-update,hayro,hayro-interpret,hayro-jbig2,hayro-syntax@git+https://github.com/storytold/craft-libs?rev=6e03f65bf45181db77ba6229716e6624db9eb25b\#6e03f65bf45181db77ba6229716e6624db9eb25b \
-		craft-heif@git+https://github.com/storytold/craft-libs?rev=081078bb1b44aeedfa5bef3d4f13d978dc77510a\#081078bb1b44aeedfa5bef3d4f13d978dc77510a \
-		winprint@git+https://github.com/storytold/winprint.rs?rev=bc06a7c48b768eb27a828c7986f6d2868b245ee0\#bc06a7c48b768eb27a828c7986f6d2868b245ee0 \
-		ecolor,eframe,egui,egui-wgpu,egui-winit,egui_extras,egui_glow,egui_kittest,emath,epaint,epaint_default_fonts@git+https://github.com/storytold/egui.git?rev=6d518fc799681571963842f95b55a6b68431b15a\#6d518fc799681571963842f95b55a6b68431b15a \
-		craft-pcraft-format@git+https://github.com/storytold/craft-libs?rev=b8f7d93b00dfb8f172938f3d2d796ae62dcfe123\#b8f7d93b00dfb8f172938f3d2d796ae62dcfe123 \
-		winit@git+https://github.com/storytold/winit.git?rev=a517b3846ee8457d84ee4975110bfda6797c44dc\#a517b3846ee8457d84ee4975110bfda6797c44dc
+		winprint@git+https://github.com/storytold/winprint.rs?rev=96e4a323c54622a05e907c27cb90feb36fb380c7\#96e4a323c54622a05e907c27cb90feb36fb380c7 \
+		ecolor,eframe,egui,egui-wgpu,egui-winit,egui_extras,egui_glow,egui_kittest,emath,epaint,epaint_default_fonts@git+https://github.com/storytold/egui.git?rev=c4550042e06a4bb43b2c453464b21e247e295dff\#c4550042e06a4bb43b2c453464b21e247e295dff \
+		craft,craft-affinity,craft-appkit,craft-atomic,craft-audio,craft-automation,craft-behavior,craft-browse,craft-cloud-ui,craft-cms,craft-codepage,craft-color,craft-color-transform,craft-color-ui,craft-control,craft-control-protocol,craft-crop-geom,craft-crs,craft-crw,craft-dds,craft-develop,craft-develop-model,craft-dialogs,craft-docpath,craft-draw,craft-drawingml,craft-eps,craft-file-formats,craft-flags,craft-font-catalog,craft-font-manager,craft-font-os-windows,craft-font-store,craft-fonts-build,craft-geom,craft-heif,craft-host,craft-i18n,craft-idml,craft-image-codecs,craft-imaging,craft-ipp,craft-jpeg,craft-keymap,craft-kra,craft-layers,craft-media,craft-menu,craft-metadata,craft-naming,craft-nightly,craft-ora,craft-pages,craft-palette,craft-pathops,craft-pcraft-bundle,craft-pcraft-format,craft-pdf,craft-pdn,craft-platform,craft-plist,craft-print,craft-psd,craft-quit,craft-raw,craft-review,craft-settings,craft-stream-codecs,craft-svg,craft-table,craft-tablet,craft-testkit,craft-text,craft-theme,craft-theme-editor,craft-theme-store,craft-tiff,craft-time,craft-timeline,craft-tracked,craft-ui,craft-ui-canvas,craft-ui-contract,craft-ui-macros,craft-ui-panels,craft-ui-patterns,craft-ui-shell,craft-ui-widgets,craft-update,craft-wayland,craft-webp,craft-win32,craft-window,craft-xcf,craft-xml,craft-zip,hayro,hayro-interpret,hayro-jbig2,hayro-syntax,linesweeper,vello_common,vello_cpu@git+https://github.com/storytold/craft-libs?rev=5645472602bd6021c93542c3706c83d58ee1795d\#5645472602bd6021c93542c3706c83d58ee1795d \
+		winit@git+https://github.com/storytold/winit.git?rev=3fd7ae64762f82a73b78bd24f453f82c4291067d\#3fd7ae64762f82a73b78bd24f453f82c4291067d \
+		craft-ai-agents@git+https://github.com/storytold/craft-ai-integrations?rev=d94a3593adcff504eaaad9e5aee4c84fd2f07a72\#d94a3593adcff504eaaad9e5aee4c84fd2f07a72
 
 CARGO_BUILD_ARGS=	-p ${PORTNAME} -p ${PORTNAME}-cli
-CARGO_ENV=	PHOTOCRAFT_BUILD_DATE=${RELEASE_DATE}
+# Embed the craft-fonts set like upstream's release builds do
+CARGO_ENV=	CRAFT_FONTS_DIR=${WRKSRC_fonts} \
+		CRAFT_FONTS_REQUIRED=1 \
+		PHOTOCRAFT_BUILD_DATE=${RELEASE_DATE}
 # Install the binaries of the joint build: a per-package cargo install
 # unifies features differently and rebuilds most of the workspace
 CARGO_INSTALL=	no
 
-OPTIONS_DEFINE=	AVIF DOCS HEIF
+OPTIONS_DEFINE=	DOCS HEIF
 OPTIONS_DEFAULT=	HEIF
-AVIF_DESC=	AVIF export (encoder only, pure Rust rav1e)
 HEIF_DESC=	Open HEIC/HEIF photos (pure Rust decoder)
 
-# The apps only expose heif; avif is a feature of the codecs crate
-AVIF_VARS=	CARGO_FEATURES+=photocraft-codecs/avif
 HEIF_VARS=	CARGO_FEATURES+=heif
 
 APP_ID=		ai.storyteller.photocraft
-RELEASE_DATE=	2026-11-12
+RELEASE_DATE=	2026-12-10
 
 post-patch:
 	@${REINPLACE_CMD} -e 's|@VERSION@|${DISTVERSION}|; s|@DATE@|${RELEASE_DATE}|' \
@@ -954,6 +953,9 @@ do-install:
 	@${MKDIR} ${STAGEDIR}${DOCSDIR}
 	${INSTALL_DATA} ${WRKSRC}/ATTRIBUTION.md ${WRKSRC}/NOTICE \
 		${STAGEDIR}${DOCSDIR}
+	cd ${WRKSRC_fonts}/fonts && for f in */OFL.txt; do \
+		${INSTALL_DATA} $${f} ${STAGEDIR}${DOCSDIR}/OFL-$${f%/OFL.txt}.txt; \
+	done
 
 post-install-DOCS-on:
 	${INSTALL_DATA} ${WRKSRC}/README.md ${STAGEDIR}${DOCSDIR}

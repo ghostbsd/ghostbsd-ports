@@ -1,5 +1,6 @@
 PORTNAME=	meka
-DISTVERSION=	0.96.2
+DISTVERSION=	0.97.3
+PORTREVISION=	1
 CATEGORIES=	shells # machine-learning
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -9,6 +10,10 @@ WWW=		https://docs.meka.so/ \
 
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
+
+BROKEN_i386=	compilation fails: rustc-LLVM ERROR: out of memory
+
+LIB_DEPENDS=	libzstd.so:archivers/zstd
 
 USES=		cargo
 
@@ -22,8 +27,9 @@ DISTFILES+=	v5.17.14.zip:swaggerui
 MAKE_ENV+=	SWAGGER_UI_DOWNLOAD_URL=file:${WRKDIR}/v5.17.14.zip
 MAKE_ENV+=	AWS_LC_SYS_NO_JITTER_ENTROPY=1
 
-post-extract:
-	@${CP} ${DISTDIR}/v5.17.14.zip ${WRKDIR}/
+CARGO_BUILD_ARGS=	--package meka
+CARGO_INSTALL_PATH=	crates/meka
+CARGO_TEST=		no # upstream tests are not FreeBSD-compatible and also reference meka_provider::mock which is gated behind debug_assertions/ mock-provider; leaving them enabled breaks the build - this requires further investigation
 
 CARGO_CRATES=	adler2-2.0.1 \
 		agent-client-protocol-5.1.0 \
@@ -101,7 +107,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		compression-core-0.4.34 \
 		const-oid-0.10.2 \
 		convert_case-0.10.0 \
-		cookie-0.18.2 \
+		cookie-0.18.3 \
 		cookie_store-0.22.1 \
 		core-foundation-0.9.4 \
 		core-foundation-0.10.1 \
@@ -351,7 +357,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		phf_shared-0.13.1 \
 		pin-project-1.1.13 \
 		pin-project-internal-1.1.13 \
-		pin-project-lite-0.2.17 \
+		pin-project-lite-0.2.19 \
 		pkg-config-0.3.34 \
 		png-0.18.1 \
 		portable-atomic-1.15.0 \
@@ -424,11 +430,11 @@ CARGO_CRATES=	adler2-2.0.1 \
 		security-framework-sys-2.17.0 \
 		selectors-0.37.0 \
 		semver-1.0.28 \
-		serde-1.0.229 \
-		serde_core-1.0.229 \
-		serde_derive-1.0.229 \
+		serde-1.0.230 \
+		serde_core-1.0.230 \
+		serde_derive-1.0.230 \
 		serde_derive_internals-0.30.0 \
-		serde_json-1.0.154 \
+		serde_json-1.0.157 \
 		serde_path_to_error-0.1.20 \
 		serde_spanned-1.1.3 \
 		serde_urlencoded-0.7.1 \
@@ -610,11 +616,17 @@ CARGO_CRATES=	adler2-2.0.1 \
 		zerovec-derive-0.11.7 \
 		zlib-rs-0.6.8 \
 		zmij-1.0.23 \
+		zstd-0.14.3 \
+		zstd-safe-8.2.0 \
+		zstd-sys-2.1.2+zstd.1.5.7 \
 		zune-core-0.5.3 \
 		zune-inflate-0.2.54 \
 		zune-jpeg-0.5.15
 
 PLIST_FILES=	bin/${PORTNAME}
+
+post-extract:
+	@${CP} ${DISTDIR}/v5.17.14.zip ${WRKDIR}/
 
 post-install:
 	@${STRIP_CMD} ${STAGEDIR}${PREFIX}/bin/${PORTNAME}

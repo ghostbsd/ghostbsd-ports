@@ -1,15 +1,9 @@
 PORTNAME=	art
-DISTVERSION=	1.26.10
-PORTREVISION=	2
+DISTVERSION=	1.26.12
 CATEGORIES=	graphics
 MASTER_SITES=	https://github.com/artpixls/ART/releases/download/${DISTVERSION}/
 PKGNAMESUFFIX=	-raw-image-editor
 DISTNAME=	${PORTNAME:tu}-${DISTVERSION}
-
-PATCH_SITES=	https://github.com/artpixls/ART/commit/
-# https://github.com/artpixls/ART/pull/541
-# "Fix build on non-SIMD: duplicate declaration"
-PATCHFILES=	4d7eeb9cf232f424e97b4547a5be6f8daa0b4c74.patch:-p1
 
 MAINTAINER=	yuri@FreeBSD.org
 COMMENT=	Raw image processing program
@@ -18,9 +12,6 @@ WWW=		https://art.pixls.us/ \
 
 LICENSE=	GPLv3
 LICENSE_FILE=	${WRKSRC}/LICENSE.txt
-
-DEPRECATED=	Depends on expiring graphics/ctl
-EXPIRATION_DATE=2026-12-31
 
 BROKEN_armv7=	compilation fails: use of overloaded operator '[]' is ambiguous, see https://bitbucket.org/agriggio/art/issues/256/build-fails-on-32-bit-architectures-use-of
 BROKEN_i386=	ld: error: undefined symbol: __atomic_load

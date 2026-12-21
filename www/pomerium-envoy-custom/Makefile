@@ -1,7 +1,7 @@
 PORTNAME=	pomerium-envoy-custom
 DISTVERSIONPREFIX=
 DISTVERSION=	1.37.0.20261102
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	www
 MASTER_SITES+=	https://github.com/envoyproxy/envoy/archive/:envoy_src \
 		https://github.com/openssh/openssh-portable/archive/:openssh_portable \
@@ -61,9 +61,12 @@ LIB_DEPENDS=	libbrotlidec.so:archivers/brotli \
 		libyaml-cpp.so:devel/yaml-cpp \
 		libzstd.so:archivers/zstd
 
-USES=		cmake:indirect compiler:c++20-lang gmake go:no_targets \
+USES=		cmake:indirect compiler:c++20-lang cpe gmake go:no_targets \
 		java:build ninja:build python:build
 USE_GITHUB=	yes
+CPE_VENDOR=	envoyproxy
+CPE_PRODUCT=	envoy
+CPE_VERSION=	${PORTVERSION:R}
 
 ENVOY_SRC_COMMIT=	17e27840396c1fa3196f184fcb5db1ab13850504
 ZLIBBASE=		${LOCALBASE:H}

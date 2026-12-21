@@ -1,4 +1,4 @@
---- third_party/blink/renderer/modules/webaudio/audio_worklet_thread_test.cc.orig	2026-11-17 11:49:09 UTC
+--- third_party/blink/renderer/modules/webaudio/audio_worklet_thread_test.cc.orig	2026-12-02 00:03:02 UTC
 +++ third_party/blink/renderer/modules/webaudio/audio_worklet_thread_test.cc
 @@ -464,7 +464,7 @@ class AudioWorkletThreadPriorityTest
      // acquire SCHED_RR, so the thread remains in SCHED_NORMAL. However,

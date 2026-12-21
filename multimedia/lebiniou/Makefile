@@ -1,14 +1,14 @@
 PORTNAME=	lebiniou
 DISTVERSIONPREFIX=	version-
 DISTVERSION=	3.67.0
-PORTREVISION=	3
+PORTREVISION=	4
 CATEGORIES=	multimedia graphics
 
 MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	User-friendly, powerful music visualization / VJing tool
 WWW=		https://biniou.lenain.info/
 
-LICENSE=	GPLv2+
+LICENSE=	GPL-2.0-or-later
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 LIB_DEPENDS=	libavutil.so:multimedia/ffmpeg \

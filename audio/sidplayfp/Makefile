@@ -1,5 +1,6 @@
 PORTNAME=	sidplayfp
-DISTVERSION=	3.2.3
+DISTVERSION=	3.3.0
+PORTREVISION=	1
 CATEGORIES=	audio
 MASTER_SITES=	https://github.com/lib${PORTNAME}/${PORTNAME}/releases/download/v${DISTVERSION}/
 
@@ -7,7 +8,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Console SID/MUS player using sidplayfp
 WWW=		https://github.com/libsidplayfp/sidplayfp
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-only
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 LIB_DEPENDS=	libstilview.so:audio/libsidplayfp

@@ -1,6 +1,6 @@
---- codex-rs/features/src/lib.rs.orig	2026-11-23 22:48:37 UTC
+--- codex-rs/features/src/lib.rs.orig	2026-12-11 02:33:27 UTC
 +++ codex-rs/features/src/lib.rs
-@@ -1173,7 +1173,8 @@ pub const FEATURES: &[FeatureSpec] = &[
+@@ -1267,7 +1267,8 @@ pub const FEATURES: &[FeatureSpec] = &[
          id: Feature::DaemonAutoStart,
          key: "daemon_auto_start",
          stage: Stage::Stable,

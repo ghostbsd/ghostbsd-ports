@@ -1,6 +1,6 @@
---- hermes_cli/uninstall.py.orig	2026-11-16 19:28:45 UTC
+--- hermes_cli/uninstall.py.orig	2026-12-13 20:25:58 UTC
 +++ hermes_cli/uninstall.py
-@@ -335,6 +335,16 @@ def _remove_launchd_gateway() -> bool:
+@@ -338,6 +338,16 @@ def _remove_launchd_gateway() -> bool:
      return bool(plists)
  
  
@@ -17,7 +17,7 @@
  def _remove_windows_gateway() -> bool:
      """Windows: uninstall Scheduled Task + Startup-folder entry via ``gateway_windows`` (it owns
      schtasks /Delete, the .cmd unlink and stopping the detached pythonw gateway)."""
-@@ -358,6 +368,7 @@ _GATEWAY_SERVICE_REMOVERS = {
+@@ -364,6 +374,7 @@ _GATEWAY_SERVICE_REMOVERS = {
  _GATEWAY_SERVICE_REMOVERS = {
      "Linux": (_remove_systemd_gateway, "Could not check systemd gateway services"),
      "Darwin": (_remove_launchd_gateway, "Could not remove launchd gateway service"),

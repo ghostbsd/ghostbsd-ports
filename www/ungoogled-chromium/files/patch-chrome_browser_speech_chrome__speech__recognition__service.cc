@@ -1,6 +1,6 @@
---- chrome/browser/speech/chrome_speech_recognition_service.cc.orig	2026-11-17 11:49:09 UTC
+--- chrome/browser/speech/chrome_speech_recognition_service.cc.orig	2026-12-12 11:01:29 UTC
 +++ chrome/browser/speech/chrome_speech_recognition_service.cc
-@@ -255,7 +255,7 @@ void ChromeSpeechRecognitionService::LaunchIfNotRunnin
+@@ -294,7 +294,7 @@ void ChromeSpeechRecognitionService::LaunchIfNotRunnin
  
    content::ServiceProcessHost::Options options;
    options.WithDisplayName(IDS_UTILITY_PROCESS_SPEECH_RECOGNITION_SERVICE_NAME);

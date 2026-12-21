@@ -1,12 +1,12 @@
 PORTNAME=	openrct2
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.5.7
+DISTVERSION=	0.5.8
 CATEGORIES=	games
 MASTER_SITES=	https://github.com/OpenRCT2/title-sequences/releases/download/v0.5.6/:sequence \
-		https://github.com/OpenRCT2/objects/releases/download/v1.8.0/:object \
+		https://github.com/OpenRCT2/objects/releases/download/v1.8.1/:object \
 		https://github.com/OpenRCT2/OpenMusic/releases/download/v1.6.1/:openmsx \
 		https://github.com/OpenRCT2/OpenSoundEffects/releases/download/v1.0.6/:opensfx \
-		https://github.com/OpenRCT2/replays/releases/download/v0.0.97/:replay
+		https://github.com/OpenRCT2/replays/releases/download/v0.0.99/:replay
 DISTFILES=	title-sequences.zip:sequence \
 		objects.zip:object \
 		openmusic.zip:openmsx \
@@ -45,6 +45,10 @@ CMAKE_TESTING_ON=	WITH_TESTS
 # Replays are supplied via DISTFILES; unlike the other assets this download
 # has no SKIP_IF_EXISTS guard, so it would run even with them already staged.
 CMAKE_TESTING_OFF=	DOWNLOAD_REPLAYS
+
+# libzip.pc puts -Wl,-R/usr/local/lib ahead of the build tree in RUNPATH, so
+# openrct2-cli run during the build would load an installed libopenrct2.so.
+MAKE_ENV+=	LD_LIBRARY_PATH=${BUILD_WRKSRC}
 
 OPTIONS_DEFINE=		DOCS FLAC FREETYPE HTTP OPENGL SCRIPTING VORBIS
 OPTIONS_DEFAULT=	FLAC FREETYPE HTTP OPENGL SCRIPTING VORBIS

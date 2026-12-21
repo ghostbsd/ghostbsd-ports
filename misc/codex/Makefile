@@ -1,6 +1,7 @@
 PORTNAME=	codex
 DISTVERSIONPREFIX=	rust-v
-DISTVERSION=	0.172.0
+DISTVERSION=	0.177.4
+PORTREVISION=	1
 CATEGORIES=	misc devel
 DIST_SUBDIR=	${PORTNAME}
 EXTRACT_ONLY=	${DISTFILE_DEFAULT} \
@@ -47,6 +48,15 @@ SHEBANG_FILES=	\
 		codex-rs/skills/src/assets/samples/skill-installer/scripts/list-skills.py \
 		codex-rs/skills/tests/test_skill_installer.py \
 		codex-rs/skills/tests/test_statusline_starter.py \
+		codex-rs/tui/tools/ui_tree/compare_layout.py \
+		codex-rs/tui/tools/ui_tree/fixture_layout.py \
+		codex-rs/tui/tools/ui_tree/layout_assertions.py \
+		codex-rs/tui/tools/ui_tree/layout_expectations.py \
+		codex-rs/tui/tools/ui_tree/layout_profile.py \
+		codex-rs/tui/tools/ui_tree/test_digests.py \
+		codex-rs/tui/tools/ui_tree/test_fixture_layout.py \
+		codex-rs/tui/tools/ui_tree/ui_tree_previews.py \
+		codex-rs/tui/tools/ui_tree/ui_tree_review.py \
 		codex-rs/vendor/bubblewrap/demos/userns-block-fd.py \
 		codex-rs/vendor/bubblewrap/tests/test-seccomp.py \
 		codex-rs/vendor/bubblewrap/tests/use-as-subproject/assert-correct-rpath.py \
@@ -89,6 +99,13 @@ COMPLETIONS_DESC=	Build and/or install shell completions
 COMPLETIONS_PLIST_FILES=etc/bash_completion.d/${PORTNAME} \
 			share/fish/completions/${PORTNAME}.fish \
 			share/zsh/site-functions/_${PORTNAME}
+
+.include <bsd.port.options.mk>
+
+.if ${ARCH} == powerpc64
+PATCH_DEPENDS=	${LOCALBASE}/sbin/icupkg:devel/icu
+ICUDATA_MAJOR=	${WRKSRC_crate_deno_core_icudata:T:R:E}
+.endif
 
 V8_GH_ACCOUNT=		openai-oss-forks
 V8_GH_PROJECT=		rusty_v8
@@ -148,6 +165,7 @@ post-patch:
 		${BUILD_WRKSRC}/core/src/shell_snapshot_tests.rs \
 		${BUILD_WRKSRC}/core/src/shell_tests.rs \
 		${BUILD_WRKSRC}/core/src/tasks/user_shell_tests.rs \
+		${BUILD_WRKSRC}/core/src/thread_manager_tests.rs \
 		${BUILD_WRKSRC}/core/src/tools/handlers/unified_exec_tests.rs \
 		${BUILD_WRKSRC}/core/src/tools/runtimes/mod.rs \
 		${BUILD_WRKSRC}/core/src/tools/runtimes/mod_tests.rs \
@@ -156,12 +174,14 @@ post-patch:
 		${BUILD_WRKSRC}/core/tests/suite/exec.rs \
 		${BUILD_WRKSRC}/core/tests/suite/executor_discovery_v2.rs \
 		${BUILD_WRKSRC}/core/tests/suite/guardian_review.rs \
+		${BUILD_WRKSRC}/core/tests/suite/network_approval_completion.rs \
 		${BUILD_WRKSRC}/core/tests/suite/shell_snapshot.rs \
 		${BUILD_WRKSRC}/core/tests/suite/unified_exec.rs \
 		${BUILD_WRKSRC}/core/tests/suite/unified_exec_process_events.rs \
 		${BUILD_WRKSRC}/core/tests/suite/unified_exec_stdin_approval.rs \
 		${BUILD_WRKSRC}/core/tests/suite/unified_exec_stdin_review_size.rs \
 		${BUILD_WRKSRC}/core/tests/suite/user_notification.rs \
+		${BUILD_WRKSRC}/exec-server/README.md \
 		${BUILD_WRKSRC}/exec-server/src/environment/discovery_v2_tests.rs \
 		${BUILD_WRKSRC}/exec-server/src/local_process.rs \
 		${BUILD_WRKSRC}/exec-server/src/process_sandbox_tests.rs \
@@ -187,15 +207,18 @@ post-patch:
 		${BUILD_WRKSRC}/app-server/tests/suite/v2/turn_interrupt.rs \
 		${BUILD_WRKSRC}/app-server/tests/suite/v2/turn_start.rs \
 		${BUILD_WRKSRC}/cli/tests/sandbox_tty.rs \
-		${BUILD_WRKSRC}/config/src/config_requirements.rs \
+		${BUILD_WRKSRC}/config/src/config_requirements_tests.rs \
 		${BUILD_WRKSRC}/config/src/hooks_tests.rs \
+		${BUILD_WRKSRC}/config/src/loader/cloud_layers_tests.rs \
+		${BUILD_WRKSRC}/config/src/loader/layer_precedence_tests.rs \
+		${BUILD_WRKSRC}/config/src/requirements_merge_tests.rs \
 		${BUILD_WRKSRC}/core-plugins/src/script_attribution.rs \
 		${BUILD_WRKSRC}/core-plugins/src/script_attribution_tests.rs \
 		${BUILD_WRKSRC}/core/src/command_canonicalization_tests.rs \
-		${BUILD_WRKSRC}/core/src/config/config_loader_tests.rs \
 		${BUILD_WRKSRC}/core/src/exec_policy.rs \
 		${BUILD_WRKSRC}/core/src/exec_policy_tests.rs \
 		${BUILD_WRKSRC}/core/src/session/tests.rs \
+		${BUILD_WRKSRC}/core/tests/common/hooks.rs \
 		${BUILD_WRKSRC}/core/tests/suite/approvals.rs \
 		${BUILD_WRKSRC}/core/tests/suite/code_mode.rs \
 		${BUILD_WRKSRC}/core/tests/suite/compact.rs \
@@ -204,13 +227,16 @@ post-patch:
 		${BUILD_WRKSRC}/core/tests/suite/guardian_mcp_elicitation.rs \
 		${BUILD_WRKSRC}/core/tests/suite/hooks.rs \
 		${BUILD_WRKSRC}/core/tests/suite/hooks_cwd_tests.rs \
+		${BUILD_WRKSRC}/core/tests/suite/hooks_intercepted_patch_tests.rs \
 		${BUILD_WRKSRC}/core/tests/suite/hooks_mcp.rs \
 		${BUILD_WRKSRC}/core/tests/suite/interrupt_hooks.rs \
 		${BUILD_WRKSRC}/core/tests/suite/mcp_subagent_elicitation.rs \
 		${BUILD_WRKSRC}/core/tests/suite/mcp_user_verification.rs \
 		${BUILD_WRKSRC}/core/tests/suite/network_approval.rs \
+		${BUILD_WRKSRC}/core/tests/suite/network_approval_completion.rs \
 		${BUILD_WRKSRC}/core/tests/suite/openai_file_mcp.rs \
 		${BUILD_WRKSRC}/core/tests/suite/remote_env.rs \
+		${BUILD_WRKSRC}/core/tests/suite/scenarios_guardian_direct_review.rs \
 		${BUILD_WRKSRC}/core/tests/suite/subagent_notifications.rs \
 		${BUILD_WRKSRC}/core/tests/suite/token_budget.rs \
 		${BUILD_WRKSRC}/core/tests/suite/tool_lifecycle.rs \
@@ -244,7 +270,18 @@ post-patch:
 		${BUILD_WRKSRC}/tui/src/debug_config.rs \
 		${BUILD_WRKSRC}/tui/src/exec_command.rs \
 		${BUILD_WRKSRC}/tui/src/render/highlight.rs \
+		${BUILD_WRKSRC}/tui/src/ui_tree/visual_fixture_tests.rs \
+		${BUILD_WRKSRC}/tui/tests/suite/job_control_tests.rs \
 		${BUILD_WRKSRC}/utils/pty/src/tests.rs
+.if ${ARCH} == powerpc64
+# ICU refuses data that is not in the host byte order
+	@${CP} ${WRKSRC_crate_deno_core_icudata}/src/icudtl.dat \
+		${WRKDIR}/icudt${ICUDATA_MAJOR}l.dat
+	@${LOCALBASE}/sbin/icupkg -tb --ignore-deps \
+		${WRKDIR}/icudt${ICUDATA_MAJOR}l.dat ${WRKDIR}/icudt${ICUDATA_MAJOR}b.dat
+	@${CP} ${WRKDIR}/icudt${ICUDATA_MAJOR}b.dat \
+		${WRKSRC_crate_deno_core_icudata}/src/icudtl.dat
+.endif
 
 post-build-COMPLETIONS-on:
 	@${MKDIR} ${WRKSRC}/completions

@@ -1,3 +1,3 @@
-TIMESTAMP = 1793587484
-SHA256 (opentelemetry_exporter_otlp_proto_http-1.45.2.tar.gz) = 5984a3fb46bc4628e4e2b85d4a6e72637e03962aae6cf372791137768a4ad939
-SIZE (opentelemetry_exporter_otlp_proto_http-1.45.2.tar.gz) = 28843
+TIMESTAMP = 1796505736
+SHA256 (opentelemetry_exporter_otlp_proto_http-1.46.1.tar.gz) = 3f568c0942f0ed12f9b51a416722d0d562830b4a387102ed64fb2b216023f957
+SIZE (opentelemetry_exporter_otlp_proto_http-1.46.1.tar.gz) = 29883

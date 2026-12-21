@@ -229,6 +229,10 @@
     SUBDIR += fractgen
     SUBDIR += fraqtive
     SUBDIR += freeglut
+    SUBDIR += freehep-graphics2d
+    SUBDIR += freehep-graphicsbase
+    SUBDIR += freehep-graphicsio
+    SUBDIR += freehep-graphicsio-emf
     SUBDIR += freeimage
     SUBDIR += freetype-gl
     SUBDIR += freeze
@@ -682,7 +686,6 @@
     SUBDIR += openicc-config
     SUBDIR += openimageio
     SUBDIR += openjpeg
-    SUBDIR += openjpeg15
     SUBDIR += openjph
     SUBDIR += openjump
     SUBDIR += openmvs
@@ -845,6 +848,7 @@
     SUBDIR += photopc
     SUBDIR += photoqt
     SUBDIR += phototonic
+    SUBDIR += php-bacon-qr-code
     SUBDIR += php-facedetect
     SUBDIR += php-geos
     SUBDIR += php-qrencode
@@ -1018,6 +1022,7 @@
     SUBDIR += py-pillow-heif
     SUBDIR += py-pillow-jxl-plugin
     SUBDIR += py-pivy
+    SUBDIR += py-pixelmatch
     SUBDIR += py-plotly
     SUBDIR += py-png
     SUBDIR += py-pointpats
@@ -1250,6 +1255,7 @@
     SUBDIR += skanpage
     SUBDIR += skia
     SUBDIR += skia124
+    SUBDIR += slang
     SUBDIR += spirv-cross
     SUBDIR += spirv-headers
     SUBDIR += spirv-tools
@@ -1292,9 +1298,7 @@
     SUBDIR += ufraw
     SUBDIR += unpaper
     SUBDIR += upscaler
-    SUBDIR += urho3d
     SUBDIR += vapoursynth-fmtconv
-    SUBDIR += vapoursynth-waifu2x-ncnn-vulkan
     SUBDIR += vapoursynth-waifu2x-w2xc
     SUBDIR += variety
     SUBDIR += vcg

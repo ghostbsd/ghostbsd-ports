@@ -1,5 +1,5 @@
-TIMESTAMP = 1795880344
-SHA256 (go/security_lego/lego-v5.8.1/v5.8.1.mod) = a8682687473531084f17b68c1a1e15cd4d0ed7558b3e3f6a266dd9ca45110077
-SIZE (go/security_lego/lego-v5.8.1/v5.8.1.mod) = 11237
-SHA256 (go/security_lego/lego-v5.8.1/v5.8.1.zip) = bdce50fd8d00469ed0daa236b52a62c536d526aa70e44480603953560cb81155
-SIZE (go/security_lego/lego-v5.8.1/v5.8.1.zip) = 2774186
+TIMESTAMP = 1797091433
+SHA256 (go/security_lego/lego-v5.10.2/v5.10.2.mod) = c92a88ed3f73610804941aaed4ff121e123c59296f6e8897e148171ab4b56680
+SIZE (go/security_lego/lego-v5.10.2/v5.10.2.mod) = 11267
+SHA256 (go/security_lego/lego-v5.10.2/v5.10.2.zip) = 78d0f7a900b7c964647026f147a26f80cb02c971cd1e5dfeeff97606ed2d1b38
+SIZE (go/security_lego/lego-v5.10.2/v5.10.2.zip) = 2982774

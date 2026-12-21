@@ -164,13 +164,11 @@ PYCRYPTOGRAPHY_DEFAULT?=	legacy
 .  endif
 # Possible values: 3.11, 3.12, 3.13, 3.13t, 3.14, 3.14t, 3.15
 PYTHON_DEFAULT?=	3.12
-# Possible values: 2.7
-PYTHON2_DEFAULT?=	2.7
 # Possible values: 3.3, 3.4, 4.0
 RUBY_DEFAULT?=		3.4
 # Possible values: rust, rust-nightly
 RUST_DEFAULT?=		rust
-# Possible values: 4.16, 4.19, 4.20, 4.22, 4.23
+# Possible values: 4.16, 4.19, 4.20, 4.22, 4.23, 4.24, 4.25
 SAMBA_DEFAULT?=		4.16
 # When updating this, please also update the same list in ssl.mk and the checks
 # for USES=ssl in qa.sh!

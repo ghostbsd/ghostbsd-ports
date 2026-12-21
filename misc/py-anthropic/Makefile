@@ -1,5 +1,5 @@
 PORTNAME=	anthropic
-DISTVERSION=	2.14.0
+DISTVERSION=	2.23.0
 CATEGORIES=	misc python # machine-learning
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -8,7 +8,7 @@ MAINTAINER=	olivier@FreeBSD.org
 COMMENT=	Convenient access to the Anthropic REST API via python
 WWW=		https://github.com/anthropics/anthropic-sdk-python
 
-LICENSE=	MIT
+LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}hatch-fancy-pypi-readme>=0:devel/py-hatch-fancy-pypi-readme@${PY_FLAVOR} \
@@ -23,8 +23,11 @@ RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}anyio>=4.1.0:devel/py-anyio@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}sniffio>=0:devel/py-sniffio@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}typing-extensions>=4.14:devel/py-typing-extensions@${PY_FLAVOR}
 
-USES=		python:3.11+
+USES=		cpe python
 USE_PYTHON=	pep517 autoplist
+CPE_VENDOR=	anthropic
+CPE_PRODUCT=	claude_sdk_for_python
+CPE_TARGET_SW=	python
 
 NO_ARCH=	yes
 

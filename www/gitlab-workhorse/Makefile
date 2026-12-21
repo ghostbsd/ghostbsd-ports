@@ -14,10 +14,11 @@ LICENSE_FILE=	${WRKSRC}/../LICENSE
 BROKEN_i386=	Platform i386 is not supported upstream
 
 BUILD_DEPENDS=	git>=2.42.0:devel/git
-RUN_DEPENDS=	p5-Image-ExifTool>=0:graphics/p5-Image-ExifTool
+RUN_DEPENDS=	p5-Image-ExifTool>=13.68:graphics/p5-Image-ExifTool
 
-USES=		gmake go:modules,no_targets
+USES=		cpe gmake go:modules,no_targets
 USE_GITLAB=	yes
+CPE_PRODUCT=	gitlab
 GL_ACCOUNT=	gitlab-org
 GL_PROJECT=	gitlab-foss
 GO_MOD_DIST=	gitlab

@@ -1,10 +1,9 @@
 PORTNAME=	brave
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.97.59
-PORTREVISION=	1
+DISTVERSION=	1.100.59
 TSV=		7.0.2
 CATEGORIES=	www
-MASTER_SITES=	https://github.com/chromium-linux-tarballs/chromium-tarballs/releases/download/${CHROME_VERSION}/:chromium \
+MASTER_SITES=	https://commondatastorage.googleapis.com/chromium-browser-official/:chromium \
 		https://codeload.github.com/microsoft/TypeScript/tar.gz/v${TSV}?dummy=/:typescript \
 		https://nerd.hu/distfiles/:external \
 		${NODE_MODULES_SITE}:nodemods
@@ -12,7 +11,7 @@ DISTFILES=	${_CHROMIUM_DIST}:chromium \
 		${_TS_DIST}:typescript \
 		${_TS_VENDOR_DIST}:external
 
-_CHROMIUM_DIST=		chromium-${CHROME_VERSION}-linux.tar.xz
+_CHROMIUM_DIST=		chromium-${CHROME_VERSION}-lite.tar.xz
 _TS_DIST=		microsoft-TypeScript-v${TSV}_GH0.tar.gz
 _TS_VENDOR_DIST=	TypeScript-${TSV}-vendor.tar.gz
 
@@ -37,18 +36,28 @@ ONLY_FOR_ARCHS=	aarch64 amd64
 ONLY_FOR_ARCHS_REASON=	the Chromium build is only supported on amd64 and aarch64
 
 # Chromium release the pinned brave-core revision is built against, see
-# "config.projects.chrome.tag" in src/brave/package.json.  Brave 1.97.59 pins
-# 155.0.8059.85, but no tarball has been published for it, so this takes .84,
-# the closest one there is, from the same chromium-linux-tarballs project
-# www/chromium fetches from.  Every brave-core 1.97.59 patch and every patch in
-# files/ applies to it without fuzz.  Move to .85 once its tarball appears.
-CHROME_VERSION=	155.0.8059.84
+# "config.projects.chrome.tag" in src/brave/package.json.  The tarball is
+# Google's official -lite one, the same www/chromium fetches: it leaves out
+# test data and the like, which the brave target does not need.  (Up to 1.99
+# this came from chromium-linux-tarballs, which had not published 158.0.8127.92
+# when 1.100.59 came out.)
+CHROME_VERSION=	158.0.8127.92
 
-# The FreeBSD patches for the Chromium tree in files/ started out as the ones
-# from www/chromium 154.0.8037.57, rewritten for the src/ prefix this port
-# unpacks Chromium into.  www/chromium has not moved to 155 yet, so they have
-# been carried forward to 155 here and regenerated against the tree as
-# brave-core patches it.
+# The FreeBSD patches for the Chromium tree in files/ are the ones of
+# www/chromium, rewritten for the src/ prefix this port unpacks Chromium into
+# and regenerated against the tree as brave-core patches it.  They follow
+# www/chromium 158.0.8127.36.
+#
+# Chromium generates the C++ side of some of its Rust code (web bundles and
+# isolated web apps, private verification tokens, incremental font transfer,
+# CBOR, the QR code generator, the font format check, and in Brave the
+# wallet's Polkadot code) with Crubit's cc_bindings_from_rs.  That tool has to
+# be built against the internals of the very rustc that compiles Chromium,
+# which lang/rust now installs (rustc-dev), so Crubit is built here the way
+# www/chromium does it: the revision in GH_TUPLE and the crates in
+# Makefile.crates are the ones of www/chromium and go with lang/rust, not with
+# the revision Chromium's own toolchain uses (CRUBIT_REVISION in
+# tools/rust/update_rust.py).
 #
 # This port builds natively: depot_tools, gclient, cipd, siso and reclient are
 # not used at all.  Everything is taken from a Chromium release tarball
@@ -63,7 +72,7 @@ GH_PROJECT=	brave-browser
 GH_TUPLE=	brave:brave-core:v${DISTVERSION}:core/src/brave \
 		brave-intl:bat-native-tweetnacl:8b424ccf29957fe01c88c36076fd32006a357887:tweetnacl/src/brave/vendor/bat-native-tweetnacl \
 		brave:gn-project-generators:b76e14b162aa0ce40f11920ec94bfc12da29e5d0:gnprojgen/src/brave/vendor/gn-project-generators \
-		brave:web-discovery-project:4b07a24d03ee1a266230d2ffb78fd390e35e262a:wdp/src/brave/vendor/web-discovery-project \
+		brave:web-discovery-project:30044d0f3c3874b7bed05306a1a2243a256310ee:wdp/src/brave/vendor/web-discovery-project \
 		brave-intl:bat-native-bip39wally-core:547a7810333d821e29b8f55126aba031aa0d5fcd:bip39wally/src/brave/third_party/bip39wally-core-native \
 		chfast:ethash:e4a15c3d76dc09392c7efd3e30d84ee3b871e9ce:ethash/src/brave/third_party/ethash/src \
 		bitcoin:bitcoin:8105bce5b384c72cf08b25b7c5343622754e7337:bitcoincore/src/brave/third_party/bitcoin-core/src \
@@ -71,7 +80,20 @@ GH_TUPLE=	brave:brave-core:v${DISTVERSION}:core/src/brave \
 		brave:playlist-component:673d40f017a1559bb685a15cf608ad1d4a94f8fb:playlist/src/brave/third_party/playlist_component/src \
 		brave-intl:futures-retry:2aaaafbc3d394661534d4dbd14159d164243c20e:futuresretry/src/brave/third_party/rust/futures_retry/v0_5/crate \
 		brave:librustzcash:f01f50d64214278552edbe4a34b9049244ce03c1:librustzcash/src/brave/components/brave_wallet/browser/zcash/rust/librustzcash/src \
-		evanw:esbuild:v${_ESBUILD_VERSION:sh}:esbuild/src/esbuild
+		evanw:esbuild:v${_ESBUILD_VERSION:sh}:esbuild/src/esbuild \
+		google:crubit:dcf92a1baf2c8a6561ed0361502cfec20e2f65f5:crubit/crubit
+
+# Crubit is unpacked beside src/ and moved to where Chromium looks for it,
+# //third_party/rust-toolchain/lib/third_party/crubit, by pre-patch: src/
+# only gets its third_party/ once the Chromium tarball is moved in there.
+_CRUBIT_DIR=		${WRKSRC}/src/third_party/rust-toolchain/lib/third_party/crubit
+CARGO_CARGOTOML=	${_CRUBIT_DIR}/Cargo.toml
+CARGO_CARGOLOCK=	${_CRUBIT_DIR}/Cargo.lock
+CARGO_TARGET_DIR=	${_CRUBIT_DIR}/target
+CARGO_BUILD_ARGS=	-p cc_bindings_from_rs
+CARGO_BUILD=		no
+CARGO_INSTALL=		no
+CARGO_TEST=		no
 
 # Chromium builds devtools-frontend with esbuild, which ships no FreeBSD
 # binary, so it is taken from ports.  (Up to 154 devtools-frontend also
@@ -83,9 +105,11 @@ GH_TUPLE=	brave:brave-core:v${DISTVERSION}:core/src/brave \
 # (third_party/typescript/linux-amd64/src/lib/tsc).  It is built from the
 # TypeScript sources instead (only tsc/, the Go implementation, is unpacked),
 # with the Go modules it needs from a vendor tarball, the same way
-# www/chromium does it.  Chromium's own WebUI keeps
-# using the TypeScript in node_modules (use_typescript_go=false), and the
-# tsc that its Python helpers look up in PATH comes from lang/typescript-go.
+# www/chromium does it.  Since 157 Chromium's own WebUI is compiled with it as
+# well, whatever use_typescript_go says, through third_party/typescript's
+# typescript.py; that has to find this tsgo and not the tsc of
+# lang/typescript-go in PATH, whose lib.dom.d.ts lacks Chromium's change
+# (innerHTML taking TrustedHTML) and fails the WebUI sources on TS2322.
 _ESBUILD_VERSION=	${MAKE} -C ${PORTSDIR}/devel/esbuild -V DISTVERSION
 
 BUILD_DEPENDS=	${LOCALBASE}/include/linux/videodev2.h:multimedia/v4l_compat \
@@ -101,7 +125,7 @@ BUILD_DEPENDS=	${LOCALBASE}/include/linux/videodev2.h:multimedia/v4l_compat \
 		flock:sysutils/flock \
 		gperf:devel/gperf \
 		libva>0:multimedia/libva \
-		rustc:lang/rust \
+		rust>=1.99.1_2:lang/rust \
 		tsc:lang/typescript-go \
 		xcb-proto>0:x11/xcb-proto
 
@@ -146,10 +170,17 @@ LIB_DEPENDS=	libatk-bridge-2.0.so:accessibility/at-spi2-core \
 RUN_DEPENDS=	noto-basic>0:x11-fonts/noto-basic \
 		xdg-open:devel/xdg-utils
 
-USES=		bison compiler:c++20-lang cpe desktop-file-utils gl gmake \
-		gnome go:no_targets iconv:wchar_t jpeg localbase:ldflags ninja \
-		nodejs:24,build perl5 pkgconfig python:build shebangfix tar:xz \
-		xorg
+USES=		bison cargo compiler:c++20-lang cpe desktop-file-utils gl \
+		gmake gnome go:no_targets iconv:wchar_t jpeg localbase:ldflags \
+		ninja nodejs:26,build perl5 pkgconfig python:build shebangfix \
+		tar:xz xorg
+
+# Keep the ports framework's LTO out, as www/chromium does.  For USES=cargo it
+# builds the release profile with panic=abort and LTO, and cc_bindings_from_rs
+# links rustc_driver from lang/rust, which is built with panic=unwind, so the
+# link fails ("the linked panic runtime `panic_unwind` is not compiled with
+# this crate's panic strategy `abort`").  Chromium's own LTO is the LTO option.
+LTO_UNSAFE=	yes
 
 CPE_VENDOR=	brave
 CPE_PRODUCT=	brave
@@ -215,6 +246,7 @@ GN_BASE_ARGS=	target_os="freebsd" target_cpu="${GN_CPU}" \
 		clang_use_chrome_plugins=false \
 		enable_backup_ref_ptr_support=false enable_rust=true \
 		fatal_linker_warnings=false is_clang=true \
+		rust_crubit_root="//third_party/rust-toolchain" \
 		rust_sysroot_absolute="${LOCALBASE}" \
 		treat_warnings_as_errors=false use_allocator_shim=false \
 		use_custom_libcxx=true use_custom_libunwind=true use_lld=true \
@@ -264,12 +296,15 @@ SERVICE_KEY_STT=
 SERVICE_API_STATS=	fe033168-0ff8-4af6-9a7f-95e2cbfc9f4f
 SERVER_URL=		https://variations.brave.com/seed
 
-# Since 155 V8 generates its instance-types.h with metagen, which parses the
-# V8 headers through libclang: the prebuilt libclang and its Python bindings
-# come from CIPD (third_party/llvm-libclang), and the clang builtin headers
-# are looked up in Chromium's own toolchain (third_party/llvm-build), neither
-# of which exists here.  v8_use_metagen_instance_types=false takes the header
-# Torque emits instead, which V8 still generates either way.
+# V8 generates its object layouts with metagen, which parses the V8 headers
+# through libclang: the prebuilt libclang and its Python bindings come from
+# CIPD (third_party/llvm-libclang), and the clang builtin headers are looked up
+# in Chromium's own toolchain (third_party/llvm-build), neither of which exists
+# here.  155 could still be told to take the header Torque emits instead
+# (v8_use_metagen_instance_types=false); 157 no longer has that argument, so
+# metagen gets the libclang of the compiler this port builds with, the way
+# www/chromium does it, and the patch to v8/BUILD.gn points it at that
+# compiler's builtin headers.
 GN_ARGS+=	${GN_BASE_ARGS} \
 		import("//brave/build/args/brave_defaults.gni") \
 		import("//brave/build/args/blink_platform_defaults.gni") \
@@ -305,7 +340,8 @@ GN_ARGS+=	${GN_BASE_ARGS} \
 		use_system_libffi=true \
 		use_system_libjpeg=true \
 		use_typescript_go=false \
-		v8_use_metagen_instance_types=false \
+		v8_metagen_libclang_so="${LOCALBASE}/llvm${LLVM_DEFAULT}/lib/libclang.so" \
+		v8_metagen_libclang_bindings_dir="${LOCALBASE}/llvm${LLVM_DEFAULT}/lib/python${PYTHON_VER}/site-packages" \
 		ffmpeg_branding="${FFMPEG_BRAND}" \
 		brave_google_api_key="AIzaSyAREPLACEWITHYOUROWNGOOGLEAPIKEY2Q" \
 		brave_google_api_endpoint="https://www.googleapis.com/geolocation/v1/geolocate?key="
@@ -438,6 +474,8 @@ BINARY_ALIAS+=	ar=${LOCALBASE}/bin/llvm-ar${LLVM_DEFAULT} \
 		ld=${LOCALBASE}/bin/ld.lld${LLVM_DEFAULT} \
 		nm=${LOCALBASE}/bin/llvm-nm${LLVM_DEFAULT}
 
+LDFLAGS+=      -L${LOCALBASE}/llvm${LLVM_DEFAULT}/lib/
+
 .if ${ARCH} == aarch64
 GN_CPU=			arm64
 RUST_ABI_TARGET=	aarch64-unknown-freebsd
@@ -484,11 +522,15 @@ _PYTHONPATH=	${BUILD_WRKSRC}/brave/script:${BUILD_WRKSRC}/tools/grit/grit/extern
 # passes the environment through, so a fixed limit here reaches every bundle.
 NODE_HEAP_MB?=	4096
 
+# metagen imports the clang Python bindings from the installed llvm package,
+# and Python would write their bytecode next to them, into ${LOCALBASE}, which
+# the filesystem violation check catches.  Keep all bytecode inside WRKDIR.
 MAKE_ENV+=	C_INCLUDE_PATH=${LOCALBASE}/include \
 		CPLUS_INCLUDE_PATH=${LOCALBASE}/include \
 		GOCACHE=${WRKDIR}/go-cache \
 		NODE_OPTIONS=--max-old-space-size=${NODE_HEAP_MB} \
 		PYTHONPATH=${_PYTHONPATH} \
+		PYTHONPYCACHEPREFIX=${WRKDIR}/pycache \
 		PYTHONUNBUFFERED=1 \
 		RUSTC_BOOTSTRAP=1
 CONFIGURE_ENV+=	${MAKE_ENV}
@@ -513,8 +555,9 @@ pre-everything::
 # in files/, which the regular patch phase applies right after this target.
 # The layout below patches/ mirrors the Chromium tree.
 #
-# Roughly fifty of them are for Android and iOS files that the release tarball
-# does not ship.  None of brave-core's patches creates a file, so a patch whose
+# About 110 of them are for Android and iOS files that the release tarball
+# does not ship, and two are for test data under chrome/test/data, which the
+# -lite tarball leaves out.  None of brave-core's patches creates a file, so a patch whose
 # target is missing is one for a platform this port does not build, and it is
 # skipped; everything else has to apply.
 pre-patch:
@@ -529,6 +572,10 @@ pre-patch:
 		cd ${WRKDIR}/chromium-${CHROME_VERSION} && ${FIND} . -mindepth 1 \
 		    -maxdepth 1 -exec ${MV} {} ${WRKSRC}/src/ \; && \
 		${RMDIR} ${WRKDIR}/chromium-${CHROME_VERSION}; \
+	fi
+	@if [ ! -f ${_CRUBIT_DIR}/Cargo.toml ]; then \
+		${MKDIR} ${_CRUBIT_DIR:H} && \
+		${MV} ${WRKSRC}/crubit ${_CRUBIT_DIR}; \
 	fi
 # tsgo needs tsc/ only, and not its 50,000 test files.  The Go modules from
 # the vendor tarball go beside tsc/go.mod: www/chromium relies on the tarball
@@ -572,6 +619,18 @@ pre-patch:
 	done
 
 pre-configure:
+# Crubit's cc_bindings_from_rs links against rustc_driver and the other
+# compiler crates, which lang/rust only installs (as rustc-dev) since
+# 1.99.1_2.  A rust from before that satisfies "rustc" in PATH and only fails
+# once cargo gets to run_compiler.rs, on "can't find crate for
+# `rustc_driver`", so say so up front.
+	@if ! ${LS} ${LOCALBASE}/lib/rustlib/${RUST_ABI_TARGET}/lib/librustc_driver-*.so \
+	    >/dev/null 2>&1; then \
+		${ECHO_MSG} "===>  No librustc_driver in ${LOCALBASE}/lib/rustlib/${RUST_ABI_TARGET}/lib."; \
+		${ECHO_MSG} "      Crubit needs the rustc-dev component of lang/rust,"; \
+		${ECHO_MSG} "      which it installs since 1.99.1_2: upgrade lang/rust."; \
+		${FALSE}; \
+	fi
 # Chromium picks the Rust standard library out of the sysroot by crate
 # name, and where a crate is present more than once it takes whichever
 # sorts first.  Two toolchains installed side by side therefore end up
@@ -608,10 +667,10 @@ pre-configure:
 .for _e in ${FFMPEG_CONFIGS}
 	${CP} -pR ${FFMPEG_BDIR}/${_e} ${FFMPEG_CDIR}
 .endfor
-	@${REINPLACE_CMD} -e 's|$${LOCALBASE}|${LOCALBASE}|;s|$${MODCLANG_VERSION}|${LLVM_DEFAULT}|' \
+	@${REINPLACE_CMD} -e 's|$${LOCALBASE}|${LOCALBASE}|g;s|$${MODCLANG_VERSION}|${LLVM_DEFAULT}|g' \
 		${BUILD_WRKSRC}/build/linux/strip_binary.gni \
-		${BUILD_WRKSRC}/build/rust/rust_bindgen.gni \
-		${BUILD_WRKSRC}/build/rust/rust_bindgen_generator.gni
+		${BUILD_WRKSRC}/build/rust/rust_bindgen_generator.gni \
+		${BUILD_WRKSRC}/v8/BUILD.gn
 # Chromium's own change to the TypeScript library files, see
 # third_party/typescript/README.chromium.  The CIPD package has it applied
 # already; the tsgo built from source in pre-build has to get it here.
@@ -677,12 +736,20 @@ do-configure:
 	${LN} -sf ${LOCALBASE}/bin/node \
 		${BUILD_WRKSRC}/third_party/node/freebsd/node-freebsd/bin/node
 # Brave builds its wasm crates with cargo, out of this directory and with
-# it first in PATH, so both binaries have to be here.
+# it first in PATH, so both binaries have to be here.  rust_crubit_root points
+# here as well: Crubit's cc_bindings_from_rs is built against lang/rust's
+# rustc-dev, and the C++ it generates is formatted with this rustfmt.
+	${CARGO_CARGO_RUN} build --manifest-path ${CARGO_CARGOTOML} \
+		--verbose ${CARGO_BUILD_ARGS:N--release} --release
 	@${MKDIR} ${BUILD_WRKSRC}/third_party/rust-toolchain/bin
 	${LN} -sf ${LOCALBASE}/bin/rustc \
 		${BUILD_WRKSRC}/third_party/rust-toolchain/bin/rustc
 	${LN} -sf ${LOCALBASE}/bin/cargo \
 		${BUILD_WRKSRC}/third_party/rust-toolchain/bin/cargo
+	${LN} -sf ${LOCALBASE}/bin/rustfmt \
+		${BUILD_WRKSRC}/third_party/rust-toolchain/bin/rustfmt
+	${LN} -sf ${CARGO_TARGET_DIR}/release/cc_bindings_from_rs \
+		${BUILD_WRKSRC}/third_party/rust-toolchain/bin/cc_bindings_from_rs
 	${LN} -sf ${LOCALBASE}/bin/gperf \
 		${BUILD_WRKSRC}/third_party/gperf/cipd/bin/gperf
 	@${MKDIR} ${BUILD_WRKSRC}/buildtools/freebsd

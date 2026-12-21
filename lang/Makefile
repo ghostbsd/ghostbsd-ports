@@ -155,6 +155,7 @@
     SUBDIR += huc
     SUBDIR += idris2
     SUBDIR += inko
+    SUBDIR += intel-compute-runtime
     SUBDIR += intercal
     SUBDIR += itcl
     SUBDIR += itcl4
@@ -307,8 +308,6 @@
     SUBDIR += python-doc-text
     SUBDIR += python-mode.el
     SUBDIR += python-tools
-    SUBDIR += python2
-    SUBDIR += python27
     SUBDIR += python3
     SUBDIR += python311
     SUBDIR += python312

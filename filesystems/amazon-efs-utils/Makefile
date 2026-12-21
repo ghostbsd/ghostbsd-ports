@@ -1,6 +1,6 @@
 PORTNAME=	amazon-efs-utils
 DISTVERSIONPREFIX=	v
-DISTVERSION=	3.3.4
+DISTVERSION=	4.0.1
 PORTREVISION=	1
 CATEGORIES=	filesystems python
 
@@ -16,9 +16,11 @@ ONLY_FOR_ARCHS_REASON=	aws-lc-fips-sys (FIPS static build via s2n-tls) supports 
 
 RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}botocore>0:devel/py-botocore@${PY_FLAVOR}
 
-USES=		cargo gmake go:no_targets llvm python:run shebangfix
+USES=		cargo cpe gmake go:no_targets llvm python:run shebangfix
 USE_PYTHON=	noflavors
 USE_RC_SUBR=	amazon-efs-mount-watchdog
+CPE_VENDOR=	amazon
+CPE_PRODUCT=	efs-utils
 
 SHEBANG_FILES=	src/mount_efs/__init__.py \
 		src/watchdog/__init__.py

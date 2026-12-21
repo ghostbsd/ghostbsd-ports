@@ -4,9 +4,7 @@
 
 PORTNAME=	pulseaudio
 DISTVERSION=	17.0
-# GhostBSD: begin mixer_device, was 7
 PORTREVISION=	8
-# GhostBSD: end
 CATEGORIES=	audio
 MASTER_SITES=	https://freedesktop.org/software/pulseaudio/releases/
 

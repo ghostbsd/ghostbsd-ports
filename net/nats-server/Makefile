@@ -1,6 +1,7 @@
 PORTNAME=	nats-server
 DISTVERSIONPREFIX=	v
 DISTVERSION=	2.15.3
+PORTREVISION=	1
 CATEGORIES=	net
 
 MAINTAINER=	olgeni@FreeBSD.org
@@ -10,7 +11,8 @@ WWW=		https://nats.io/
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		go:modules
+USES=		cpe go:modules
+CPE_VENDOR=	linuxfoundation
 
 USE_RC_SUBR=	nats.sh
 

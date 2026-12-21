@@ -1,6 +1,6 @@
---- src/chrome/browser/ui/views/location_bar/location_bar_view.cc.orig	2026-10-18 18:43:23 UTC
+--- src/chrome/browser/ui/views/location_bar/location_bar_view.cc.orig	2026-11-24 12:50:30 UTC
 +++ src/chrome/browser/ui/views/location_bar/location_bar_view.cc
-@@ -1836,7 +1836,7 @@ void LocationBarView::OnPopupStateChange
+@@ -1963,7 +1963,7 @@ void LocationBarView::OnPopupStateChange
      }
    }
  

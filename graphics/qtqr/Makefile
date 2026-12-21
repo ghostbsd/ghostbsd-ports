@@ -1,6 +1,6 @@
 PORTNAME=	qtqr
 DISTVERSION=	2.1
-PORTREVISION=	3
+PORTREVISION=	4
 CATEGORIES=	graphics python
 MASTER_SITES=	https://launchpad.net/qr-tools/2.0/${PORTVERSION}/+download/ \
 		LOCAL/ehaupt
@@ -11,8 +11,11 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	GUI that makes it easy to create and decode QR codes
 WWW=		https://launchpad.net/qr-tools
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-only
 LICENSE_FILE=	${WRKSRC}/LICENCE
+
+DEPRECATED=	Abandoned, depends on unsupported Qt5
+EXPIRATION_DATE=	2027-04-01
 
 RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}numpy>=0:math/py-numpy@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}pillow>0:graphics/py-pillow@${PY_FLAVOR} \

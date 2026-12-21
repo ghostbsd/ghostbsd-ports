@@ -1,5 +1,5 @@
-TIMESTAMP = 1795946684
-SHA256 (go/net-mgmt_flow/flow-v0.4.0/v0.4.0.mod) = 69c6ee3a57d84323052991e27f4dd1b82b3bcbbdeb74bc8afd08102bd8a7fd7c
-SIZE (go/net-mgmt_flow/flow-v0.4.0/v0.4.0.mod) = 1768
-SHA256 (go/net-mgmt_flow/flow-v0.4.0/v0.4.0.zip) = 687423d5daa07793d3d83128f24e3a8f6dc24ab0c6a1d772274a34f8d91b2c2d
-SIZE (go/net-mgmt_flow/flow-v0.4.0/v0.4.0.zip) = 539205
+TIMESTAMP = 1796999505
+SHA256 (go/net-mgmt_flow/flow-v1.2.0/v1.2.0.mod) = db381bb7212a7197fe857d0a161bd87e1d5b636c52f07ba8efa26e85ba61bcc0
+SIZE (go/net-mgmt_flow/flow-v1.2.0/v1.2.0.mod) = 1424
+SHA256 (go/net-mgmt_flow/flow-v1.2.0/v1.2.0.zip) = fa22204bde4944de10290094203f1b4af1bb5eb0ad16f85fef4a09f1a0d89641
+SIZE (go/net-mgmt_flow/flow-v1.2.0/v1.2.0.zip) = 15569321

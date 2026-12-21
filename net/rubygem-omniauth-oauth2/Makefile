@@ -1,5 +1,5 @@
 PORTNAME=	omniauth-oauth2
-PORTVERSION=	1.10.0
+PORTVERSION=	1.10.1
 CATEGORIES=	net rubygems
 MASTER_SITES=	RG
 
@@ -13,7 +13,9 @@ LICENSE_FILE=	${WRKSRC}/LICENSE.md
 RUN_DEPENDS=	rubygem-oauth2>=2.0.2<3:net/rubygem-oauth2 \
 		rubygem-omniauth>=2.3.1<3:security/rubygem-omniauth
 
-USES=		gem
+USES=		cpe gem
+CPE_VENDOR=	omniauth-oauth2_project
+CPE_TARGET_SW=	ruby
 
 NO_ARCH=	yes
 

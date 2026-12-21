@@ -1,14 +1,14 @@
 PORTNAME=	gonic
 DISTVERSIONPREFIX=	v
 DISTVERSION=	0.23.0
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	audio net
 
 MAINTAINER=	tagattie@FreeBSD.org
 COMMENT=	Music streaming server / subsonic server API implementation
 WWW=		https://github.com/sentriz/gonic
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-only
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 RUN_DEPENDS=	ffmpeg:multimedia/ffmpeg \

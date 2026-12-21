@@ -1,9 +1,9 @@
 PORTNAME=	visp-go
 DISTVERSION=	g20210723
-PORTREVISION=	48
+PORTREVISION=	49
 CATEGORIES=	audio
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Vi-like Spotify client for terminal users
 WWW=		https://visp.site
 

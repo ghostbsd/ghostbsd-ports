@@ -121,7 +121,7 @@ POST_BUILD_DIST_TARGETS=electron_dist_zip electron_chromedriver_zip \
 LDFLAGS+=	${INOTIFY_LIB}
 
 DATADIR=	${PREFIX}/share/${PORTNAME}${PKGNAMESUFFIX}
-BINARY_ALIAS=	python3=${PYTHON_CMD}
+BINARY_ALIAS=	python3=${WRKDIR}/python3-S
 BUNDLE_LIBS=	yes
 TARGET_ORDER_OVERRIDE=	750:cargo-extract
 
@@ -242,7 +242,7 @@ SNDIO_VARS_OFF=		GN_ARGS+=use_sndio=false
 # See ${WRKSRC}/electron/DEPS for CHROMIUM_VER
 CHROMIUM_VER=			152.0.7977.169
 # See ${WRKSRC}/electron/DEPS for NODE_VER
-NODE_VER=			24.22.3
+NODE_VER=			24.24.0
 # See ${WRKSRC}/electron/DEPS for NAN_VER
 NAN_VER=			675cefebca42410733da8a454c8d9391fcebfbc2
 # See ${WRKSRC}/electron/DEPS for SQUIRREL_MAC_VER
@@ -346,6 +346,9 @@ post-extract:
 	${MV} ${WRKDIR}/${GH_PROJECT_rollup}-${ROLLUP_VER} \
 		${WRKSRC}/rollup
 	${MV} ${WRKDIR}/package ${WRKSRC}/esbuild
+	# Create python wrapper for disabling system python packages
+	@${PRINTF} '#!/bin/sh\nexec ${PYTHON_CMD} -S "$$@"\n' > ${WRKDIR}/python3-S
+	@${CHMOD} +x ${WRKDIR}/python3-S
 
 pre-patch:
 	${SH} ${FILESDIR}/apply-electron-patches.sh ${WRKSRC}

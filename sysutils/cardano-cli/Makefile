@@ -1,8 +1,7 @@
 PORTNAME=	cardano-cli
 DISTVERSIONPREFIX=	${PORTNAME}-
-DISTVERSION=	11.3.0.0
+DISTVERSION=	11.8.0.0
 CATEGORIES=	sysutils net-p2p
-PORTREVISION=	1
 MAKE_ENV+=	PKG_CONFIG_PATH=${LOCALBASE}/lmdb0/libdata/pkgconfig
 MASTER_SITES=	https://chap.intersectmbo.org/package/:chap
 
@@ -10,7 +9,7 @@ MAINTAINER=	arrowd@FreeBSD.org
 COMMENT=	Command line management tool for Cardano node
 WWW=		https://cardano.org/
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 NOT_FOR_ARCHS=	i386

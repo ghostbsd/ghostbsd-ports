@@ -1,6 +1,6 @@
---- src/gpu/command_buffer/service/webgpu_decoder_impl.cc.orig	2026-10-18 18:43:23 UTC
+--- src/gpu/command_buffer/service/webgpu_decoder_impl.cc.orig	2026-11-24 12:50:30 UTC
 +++ src/gpu/command_buffer/service/webgpu_decoder_impl.cc
-@@ -1749,7 +1749,7 @@ wgpu::Adapter WebGPUDecoderImpl::CreateP
+@@ -1812,7 +1812,7 @@ wgpu::Adapter WebGPUDecoderImpl::CreateP
        backend_types = {wgpu::BackendType::D3D12};
  #elif BUILDFLAG(IS_APPLE)
        backend_types = {wgpu::BackendType::Metal};
@@ -9,7 +9,7 @@
        if (shared_context_state_->GrContextIsVulkan() ||
            webgpu_on_vk_gl_interop_ ||
            shared_context_state_->IsGraphiteDawnVulkan()) {
-@@ -2082,7 +2082,7 @@ WebGPUDecoderImpl::AssociateMailboxDawn(
+@@ -2165,7 +2165,7 @@ WebGPUDecoderImpl::AssociateMailboxDawn(
    }
  
  #if !BUILDFLAG(IS_WIN) && !BUILDFLAG(IS_CHROMEOS) && !BUILDFLAG(IS_APPLE) && \

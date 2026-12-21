@@ -1,5 +1,5 @@
 PORTNAME=	langgraph-checkpoint
-DISTVERSION=	4.3.2
+DISTVERSION=	4.4.1
 CATEGORIES=	misc python # machine-learning
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -27,8 +27,10 @@ TEST_DEPENDS=	${PYTHON_PKGNAMEPREFIX}dataclasses-json>0:devel/py-dataclasses-jso
 		${PYTHON_PKGNAMEPREFIX}pytest>0:devel/py-pytest@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}redis>0:databases/py-redis@${PY_FLAVOR}
 
-USES=		python
+USES=		cpe python
 USE_PYTHON=	pep517 autoplist pytest
+CPE_VENDOR=	langchain
+CPE_TARGET_SW=	python
 
 NO_ARCH=	yes
 
@@ -39,6 +41,6 @@ TEST_ARGS=	--disable-plugin-autoload -p pytest_asyncio.plugin -p pytest_mock \
 		--deselect=tests/test_jsonplus.py::test_serde_jsonplus_pandas_dataframe[df16] \
 		--deselect=tests/test_jsonplus.py::test_serde_jsonplus_pandas_series[series9]
 
-# tests as of 4.3.2: 251 passed, 16 skipped, 4 deselected
+# tests as of 4.4.1: 283 passed, 16 skipped, 4 deselected in 128.91s (0:02:08)
 
 .include <bsd.port.mk>

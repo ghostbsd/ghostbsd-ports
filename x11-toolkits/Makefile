@@ -22,7 +22,6 @@
     SUBDIR += granite7
     SUBDIR += gstreamer1-plugins-gtk
     SUBDIR += gstreamer1-plugins-pango
-    SUBDIR += gstreamer1-plugins-qt5
     SUBDIR += gstreamer1-plugins-qt6
     SUBDIR += gtk-layer-shell
     SUBDIR += gtk-session-lock
@@ -139,7 +138,6 @@
     SUBDIR += p5-Gtk2-Ex-FormFactory
     SUBDIR += p5-Gtk2-Ex-PodViewer
     SUBDIR += p5-Gtk2-Ex-Simple-List
-    SUBDIR += p5-Gtk2-Ex-Utils
     SUBDIR += p5-Gtk2-ImageView
     SUBDIR += p5-Gtk2-PathButtonBar
     SUBDIR += p5-Gtk3
@@ -192,6 +190,7 @@
     SUBDIR += py-python-xlib
     SUBDIR += py-qt5-charts
     SUBDIR += py-qt5-datavis3d
+    SUBDIR += py-qt6-canvaspainter
     SUBDIR += py-qt6-charts
     SUBDIR += py-qt6-datavis3d
     SUBDIR += py-qt6-graphs

@@ -148,6 +148,7 @@ bin/3dMatch
 bin/3dMean
 bin/3dMedianFilter
 bin/3dMultiThresh
+bin/3dNIFTItoInfinityAndBeyond
 bin/3dNLfim
 bin/3dNetCorr
 bin/3dNormalityTest
@@ -914,6 +915,7 @@ lib/afni/plug_zeropad.so
 %%PYTHON_SITELIBDIR%%/afnipy/lib_physio_filt.py
 %%PYTHON_SITELIBDIR%%/afnipy/lib_physio_funcs.py
 %%PYTHON_SITELIBDIR%%/afnipy/lib_physio_interact.py
+%%PYTHON_SITELIBDIR%%/afnipy/lib_physio_interp.py
 %%PYTHON_SITELIBDIR%%/afnipy/lib_physio_logs.py
 %%PYTHON_SITELIBDIR%%/afnipy/lib_physio_opts.py
 %%PYTHON_SITELIBDIR%%/afnipy/lib_physio_outliers.py

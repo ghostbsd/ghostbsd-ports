@@ -1,5 +1,5 @@
-DISTVERSION=	1.8.7
-PORTREVISION=	0
+DISTVERSION=	1.8.8
+PORTREVISION=	1
 PKGNAMESUFFIX=	-plugin
 
 COMMENT=	Screen locker for Wayland with background plugin support
@@ -12,6 +12,8 @@ DISTINFO_FILE=	${.CURDIR}/distinfo
 GH_ACCOUNT=	mstoeckl
 GH_PROJECT=	${PORTNAME}${PKGNAMESUFFIX}
 MESON_DISABLED=	logind
+
+OPTIONS_EXCLUDE=PIXBUF
 
 pre-patch:
 # Compat to apply patch-pam_swaylock "as is"

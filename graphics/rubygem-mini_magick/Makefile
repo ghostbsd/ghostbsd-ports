@@ -1,6 +1,5 @@
 PORTNAME=	mini_magick
-PORTVERSION=	5.4.0
-PORTREVISION=	1
+PORTVERSION=	5.4.1
 CATEGORIES=	graphics rubygems
 MASTER_SITES=	RG
 
@@ -15,9 +14,9 @@ RUN_DEPENDS=	rubygem-logger>=0:devel/rubygem-logger
 
 USES=		cpe gem magick
 
-CPE_VENDOR=	minimagick_project
-CPE_PRODUCT=	${PORTNAME:tl:S/_//g}
-
 NO_ARCH=	yes
+
+CPE_VENDOR=	minimagick_project
+CPE_PRODUCT=	minimagick
 
 .include <bsd.port.mk>

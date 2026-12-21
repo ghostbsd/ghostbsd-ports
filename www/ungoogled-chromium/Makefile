@@ -1,6 +1,5 @@
 PORTNAME=	ungoogled-chromium
-PORTVERSION=	157.0.8103.78
-PORTREVISION=	1
+PORTVERSION=	159.0.8154.112
 PULSEMV=	16
 PULSEV=		${PULSEMV}.1
 UGVERSION=	${DISTVERSION}-1
@@ -133,6 +132,7 @@ GN_ARGS+=	enable_widevine=true \
 		moc_qt5_path="${QT_TOOLDIR}/moc" \
 		optimize_webui=true \
 		toolkit_views=true \
+		use_alloc_token=false \
 		use_allocator_shim=false \
 		use_aura=true \
 		use_custom_libcxx=true \
@@ -291,6 +291,10 @@ PLIST_SUB+=	NOT_AARCH64=""
 FFMPEG_TARGET=	ia32
 .endif
 
+.if ${ARCH} == amd64 && !empty(CXXFLAGS:M-march=*) && empty(MACHINE_CPU:Mavx512)
+GN_ARGS+=	allow_avx512=false
+.endif
+
 FFMPEG_BDIR=	${WRKSRC}/third_party/ffmpeg/build.${FFMPEG_TARGET}.freebsd/${FFMPEG_BRAND}
 FFMPEG_CDIR=	${WRKSRC}/third_party/ffmpeg/chromium/config/${FFMPEG_BRAND}/freebsd/${FFMPEG_TARGET}
 
@@ -301,6 +305,8 @@ LDFLAGS_i386=	-Wl,-znotext
 # build would fail without C_INCLUDE_PATH/CPLUS_INCLUDE_PATH env var set.
 MAKE_ENV+=	C_INCLUDE_PATH=${LOCALBASE}/include \
 		CPLUS_INCLUDE_PATH=${LOCALBASE}/include
+
+MAKE_ENV+=	PYTHONPYCACHEPREFIX=${WRKDIR}/pycache
 
 WRKSRC=		${WRKDIR}/chromium-${DISTVERSION}
 

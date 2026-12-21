@@ -1,10 +1,9 @@
 PORTNAME=	vscode
 DISTVERSION=	${VSCODE_VERSION}
+PORTREVISION=	1
 CATEGORIES=	editors
-MASTER_SITES=	https://github.com/tagattie/FreeBSD-VSCode/releases/download/${DISTVERSION}/:marketplace_exts \
-		https://registry.npmjs.org/@github/copilot-linux-${ELECTRON_ARCH}/-/:copilot_cli_${ELECTRON_ARCH}
-DISTFILES=	vscode-marketplace-exts-${DISTVERSION}${EXTRACT_SUFX}:marketplace_exts \
-		copilot-linux-${ELECTRON_ARCH}-${COPILOT_CLI_VERSION}.tgz:copilot_cli_${ELECTRON_ARCH}
+MASTER_SITES=	https://github.com/tagattie/FreeBSD-VSCode/releases/download/${DISTVERSION}/:marketplace_exts
+DISTFILES=	vscode-marketplace-exts-${DISTVERSION}${EXTRACT_SUFX}:marketplace_exts
 DIST_SUBDIR=	${PORTNAME}
 
 MAINTAINER=	tagattie@FreeBSD.org
@@ -23,7 +22,7 @@ BUILD_DEPENDS=	zip:archivers/zip \
 		rg:textproc/ripgrep \
 		tgrep:textproc/tgrep \
 		npm${NODEJS_SUFFIX}>0:www/npm${NODEJS_SUFFIX} \
-		wasm2c:www/wabt
+		wabt1041==1.0.41:www/wabt1041
 LIB_DEPENDS=	libatk-bridge-2.0.so:accessibility/at-spi2-core \
 		libatspi.so:accessibility/at-spi2-core \
 		libasound.so:audio/alsa-lib \
@@ -109,7 +108,8 @@ EXTRA_PATCHES=	${PATCHDIR}/os-proxy-resolver
 NPM_FETCH_CMD=		${NPM_CMDNAME} install
 NPM_FETCH_FLAGS+=	--os freebsd \
 			--os linux
-MAKE_ENV+=		pnpm_config_store_dir=${WRKDIR}/node-modules-cache/${NPM_MODULE_CACHE} \
+MAKE_ENV+=		CI=true \
+			pnpm_config_store_dir=${WRKDIR}/node-modules-cache/${NPM_MODULE_CACHE} \
 			pnpm_config_supported_architectures='{"os":["linux","freebsd"]}' \
 			pnpm_config_trust_lockfile=true
 UPSTREAM_ELECTRON_VER=	${ELECTRON_VER}
@@ -133,12 +133,6 @@ pre-everything::
 post-extract:
 	@${CP} ${WRKSRC}/build/.moduleignore.linux \
 		${WRKSRC}/build/.moduleignore.freebsd
-	# copy contents of @github/copilot-linux-x64
-	# note: this is just for the build process to pass. GitHub Copilot CLI
-	# is a closed-source product and not usable on FreeBSD without Linuxulator
-	${SH} ${FILESDIR}/pnpm-install-isolated.sh \
-		-n -p ${WRKSRC} -r @github/copilot@${COPILOT_CLI_VERSION} \
-		@github/copilot-freebsd-${ELECTRON_ARCH} ${COPILOT_CLI_VERSION} ${WRKSRC}/node_modules/.pnpm/@github+copilot-linux-${ELECTRON_ARCH}@${COPILOT_CLI_VERSION}/node_modules/@github/copilot-linux-${ELECTRON_ARCH}
 
 .ifndef MAINTAINER_MODE
 post-patch:
@@ -225,13 +219,6 @@ pre-build:
 do-build:
 # remove backup files so that they are not included in the package
 	@${FIND} ${WRKSRC} -type f \( -name '*.bak' -o -name '*.orig' -o -name '*~' \) -delete
-# place npm wrapper script for preventing `npm pack` from accessing network
-	@${SED} -e 's/%%COPILOT_CLI_VERSION%%/${COPILOT_CLI_VERSION}/' \
-		-e 's|%%COPILOT_CLI_TGZ%%|${DISTDIR}/${DIST_SUBDIR}/copilot-linux-${ELECTRON_ARCH}-${COPILOT_CLI_VERSION}.tgz|' \
-		-e 's|%%ELECTRON_ARCH%%|${ELECTRON_ARCH}|' \
-		-e 's|%%NPM_REAL%%|${LOCALBASE}/bin/npm|' \
-		${FILESDIR}/npm-wrapper.sh.in > ${WRKDIR}/.bin/npm
-	@${CHMOD} +x ${WRKDIR}/.bin/npm
 # build and package vscode
 	cd ${WRKSRC} && \
 	pnpm_env="npm_config_offline=true \
@@ -265,13 +252,6 @@ post-build:
 # vscode/ripgrep-universal
 	@${MKDIR} ${VSCODE_APP_OUT_DIR}/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/freebsd-${ELECTRON_ARCH}
 	${CP} ${LOCALBASE}/bin/rg ${VSCODE_APP_OUT_DIR}/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/freebsd-${ELECTRON_ARCH}
-# @github/copilot in extensions
-	@${MKDIR} ${VSCODE_APP_OUT_DIR}/resources/app/extensions/copilot/node_modules/@github/copilot/sdk/ripgrep/bin/freebsd-${ELECTRON_ARCH}
-	${CP} ${LOCALBASE}/bin/rg ${VSCODE_APP_OUT_DIR}/resources/app/extensions/copilot/node_modules/@github/copilot/sdk/ripgrep/bin/freebsd-${ELECTRON_ARCH}
-	@${MKDIR} ${VSCODE_APP_OUT_DIR}/resources/app/extensions/copilot/node_modules/@github/copilot/sdk/tgrep/bin/freebsd-${ELECTRON_ARCH} \
-		${VSCODE_APP_OUT_DIR}/resources/app/extensions/copilot/node_modules/@github/copilot/tgrep/bin/freebsd-${ELECTRON_ARCH}
-	${CP} ${LOCALBASE}/bin/tgrep ${VSCODE_APP_OUT_DIR}/resources/app/extensions/copilot/node_modules/@github/copilot/sdk/tgrep/bin/freebsd-${ELECTRON_ARCH}
-	${CP} ${LOCALBASE}/bin/tgrep ${VSCODE_APP_OUT_DIR}/resources/app/extensions/copilot/node_modules/@github/copilot/tgrep/bin/freebsd-${ELECTRON_ARCH}
 
 do-install:
 	@${MKDIR} ${STAGEDIR}${PREFIX}/etc/bash_completion.d
@@ -348,7 +328,7 @@ copy-package-jsons:
 	@${RM} -r ${PKGJSONSDIR}
 	@${MKDIR} ${PKGJSONSDIR}
 	cd ${WRKSRC} && \
-	${TAR} -cf - `${FIND} . -type f \( -name package.json -o -name pnpm-lock.yaml -o -name pnpm-workspace.yaml -o -name .pnpmfile.mjs \) -print` ./build/npm/patches ./build/npm/pnpm | \
+	${TAR} -cf - `${FIND} . -type f \( -name package.json -o -name pnpm-lock.yaml -o -name pnpm-workspace.yaml -o -name .pnpmfile.mjs \) -print` ./build/npm/headers ./build/npm/patches ./build/npm/pnpm | \
 		${TAR} -xf - -C ${PKGJSONSDIR}
 
 make-marketplace-exts-archive: extract

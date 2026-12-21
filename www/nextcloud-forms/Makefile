@@ -1,5 +1,5 @@
 PORTNAME=	forms
-PORTVERSION=	5.4.5
+PORTVERSION=	5.5.1
 DISTVERSIONPREFIX=	v
 CATEGORIES=	www
 
@@ -11,6 +11,7 @@ LICENSE_FILE=	${WRKSRC}/COPYING
 
 NEXTCLOUD_RUN_DEPENDS=	33
 
-USES=		nextcloud php:flavors
+USES=		cpe nextcloud php:flavors
+CPE_VENDOR=	nextcloud
 
 .include <bsd.port.mk>

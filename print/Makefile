@@ -15,6 +15,8 @@
     SUBDIR += bibcursed
     SUBDIR += bibview
     SUBDIR += brlaser
+    SUBDIR += brother-ptouch-print
+    SUBDIR += brother-ql570
     SUBDIR += c2ps
     SUBDIR += catdvi
     SUBDIR += cdlabelgen
@@ -196,6 +198,7 @@
     SUBDIR += py-pyipp
     SUBDIR += py-pypdf
     SUBDIR += py-python-ly
+    SUBDIR += py-qt6-pdf
     SUBDIR += py-relatorio
     SUBDIR += py-reportlab
     SUBDIR += py-rtf
@@ -231,6 +234,7 @@
     SUBDIR += rubygem-prawn-rails
     SUBDIR += rubygem-prawn-security
     SUBDIR += rubygem-prawn-svg
+    SUBDIR += rubygem-prawn-svg-gitlab
     SUBDIR += rubygem-prawn-svg036
     SUBDIR += rubygem-prawn-table
     SUBDIR += rubygem-prawn-templates

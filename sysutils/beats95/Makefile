@@ -1,6 +1,6 @@
 PORTNAME=	beats
 DISTVERSIONPREFIX=	v
-DISTVERSION=	9.5.7
+DISTVERSION=	9.5.8
 CATEGORIES=	sysutils
 MASTER_SITES=	https://raw.githubusercontent.com/${GH_ACCOUNT}/${GH_PROJECT}/${DISTVERSIONFULL}/:gomod
 PKGNAMESUFFIX=	${DISTVERSION:R:S|.||}
@@ -12,8 +12,10 @@ WWW=		https://www.elastic.co/products/beats/
 
 LICENSE=	APACHE20
 
-USES=		go:modules
+USES=		cpe go:modules
 USE_GITHUB=	yes
+CPE_VENDOR=	elastic
+CPE_PRODUCT=	elastic_beats
 
 GH_ACCOUNT=	elastic
 

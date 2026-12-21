@@ -1,7 +1,7 @@
---- chrome/browser/ui/signin/signin_view_controller.cc.orig	2026-11-17 11:49:09 UTC
+--- chrome/browser/ui/signin/signin_view_controller.cc.orig	2026-12-12 11:01:30 UTC
 +++ chrome/browser/ui/signin/signin_view_controller.cc
-@@ -674,7 +674,7 @@ void SigninViewController::ShowModalSyncConfirmationDi
-       GetOnModalDialogClosedCallback());
+@@ -607,7 +607,7 @@ void SigninViewController::OnBubbleClosed(views::Widge
+   }
  }
  
 -#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
@@ -9,7 +9,7 @@
  void SigninViewController::ShowModalHistorySyncOptInDialog(
      bool should_close_modal_dialog,
      HistorySyncOptinHelper::FlowCompletedCallback callback) {
-@@ -691,7 +691,7 @@ void SigninViewController::ShowModalHistorySyncOptInDi
+@@ -623,7 +623,7 @@ void SigninViewController::ShowModalManagedUserNoticeD
  void SigninViewController::ShowModalManagedUserNoticeDialog(
      std::unique_ptr<signin::EnterpriseProfileCreationDialogParams>
          create_param) {

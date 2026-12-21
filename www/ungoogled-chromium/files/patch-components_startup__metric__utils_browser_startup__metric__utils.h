@@ -1,6 +1,6 @@
---- components/startup_metric_utils/browser/startup_metric_utils.h.orig	2026-10-31 12:09:36 UTC
+--- components/startup_metric_utils/browser/startup_metric_utils.h.orig	2026-12-02 00:03:02 UTC
 +++ components/startup_metric_utils/browser/startup_metric_utils.h
-@@ -205,7 +205,7 @@ class COMPONENT_EXPORT(STARTUP_METRIC_UTILS)
+@@ -194,7 +194,7 @@ class COMPONENT_EXPORT(STARTUP_METRIC_UTILS)
    // Only permit construction from within GetBrowser().
    BrowserStartupMetricRecorder();
  

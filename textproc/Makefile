@@ -187,6 +187,7 @@
     SUBDIR += elasticsearch8
     SUBDIR += elasticsearch94
     SUBDIR += elasticsearch95
+    SUBDIR += elasticsearch96
     SUBDIR += en-aspell
     SUBDIR += en-hunspell
     SUBDIR += en-mythes
@@ -371,6 +372,7 @@
     SUBDIR += kibana93
     SUBDIR += kibana94
     SUBDIR += kibana95
+    SUBDIR += kibana96
     SUBDIR += kmfl-european-latin
     SUBDIR += kmfl-khmer
     SUBDIR += kmfl-sil-ezra
@@ -973,6 +975,7 @@
     SUBDIR += p5-Text-Locus
     SUBDIR += p5-Text-Lorem
     SUBDIR += p5-Text-Markdown
+    SUBDIR += p5-Text-Markdown-Discount
     SUBDIR += p5-Text-MarkdownTable
     SUBDIR += p5-Text-Match-FastAlternatives
     SUBDIR += p5-Text-Metaphone
@@ -1554,6 +1557,7 @@
     SUBDIR += py-mdx_wikilink_plus
     SUBDIR += py-meilisearch
     SUBDIR += py-merge3
+    SUBDIR += py-meteorjson
     SUBDIR += py-mf2py
     SUBDIR += py-mike
     SUBDIR += py-misaka
@@ -1818,6 +1822,7 @@
     SUBDIR += py-tree-sitter-language-pack
     SUBDIR += py-ttp
     SUBDIR += py-ttp-templates
+    SUBDIR += py-turbohtml
     SUBDIR += py-typogrify
     SUBDIR += py-typst
     SUBDIR += py-uc-micro-py
@@ -1930,6 +1935,7 @@
     SUBDIR += rubygem-asciidoctor-pdf
     SUBDIR += rubygem-asciidoctor-plantuml
     SUBDIR += rubygem-asciidoctor-plantuml00
+    SUBDIR += rubygem-asciidoctor-revealjs
     SUBDIR += rubygem-autoprefixer-rails
     SUBDIR += rubygem-babel-source
     SUBDIR += rubygem-babel-transpiler
@@ -1959,6 +1965,7 @@
     SUBDIR += rubygem-cucumber-html-formatter
     SUBDIR += rubygem-cucumber-html-formatter22
     SUBDIR += rubygem-cucumber-html-formatter23
+    SUBDIR += rubygem-cucumber-html-formatter24
     SUBDIR += rubygem-dartsass
     SUBDIR += rubygem-diff-lcs
     SUBDIR += rubygem-diff_match_patch
@@ -2300,6 +2307,7 @@
     SUBDIR += vbindiff
     SUBDIR += ve-hunspell
     SUBDIR += vgrep
+    SUBDIR += vimcat
     SUBDIR += vss-text
     SUBDIR += wa-aspell
     SUBDIR += wa-hunspell

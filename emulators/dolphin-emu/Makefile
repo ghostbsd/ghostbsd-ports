@@ -1,5 +1,6 @@
 PORTNAME=	dolphin-emu
 PORTVERSION=	2609
+PORTREVISION=	2
 CATEGORIES=	emulators
 
 MAINTAINER=	martymac@FreeBSD.org

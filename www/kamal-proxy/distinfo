@@ -1,5 +1,5 @@
-TIMESTAMP = 1794888878
-SHA256 (go/www_kamal-proxy/kamal-proxy-v0.10.3/v0.10.3.mod) = 66a832cd08982ec160a41667f1285503541617abdfea61b11721319b64f56999
-SIZE (go/www_kamal-proxy/kamal-proxy-v0.10.3/v0.10.3.mod) = 1012
-SHA256 (go/www_kamal-proxy/kamal-proxy-v0.10.3/v0.10.3.zip) = ceed311fae96daeae9f3e725d433020b33089e2dc87c2c0a5e80bbcd3907e66c
-SIZE (go/www_kamal-proxy/kamal-proxy-v0.10.3/v0.10.3.zip) = 137378
+TIMESTAMP = 1797358024
+SHA256 (go/www_kamal-proxy/kamal-proxy-v0.10.5/v0.10.5.mod) = 7781dfd57c8540d6d39d74dcaceba12a9ff4104f736c6ecade6ed1d8dec09584
+SIZE (go/www_kamal-proxy/kamal-proxy-v0.10.5/v0.10.5.mod) = 1012
+SHA256 (go/www_kamal-proxy/kamal-proxy-v0.10.5/v0.10.5.zip) = c95e41671903331b81e54c79e08ccebc081b3b8efd2574233839d055e69cd8a5
+SIZE (go/www_kamal-proxy/kamal-proxy-v0.10.5/v0.10.5.zip) = 146258

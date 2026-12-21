@@ -1,13 +1,14 @@
 PORTNAME=	wandb
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.31.2
+DISTVERSION=	0.32.0
 CATEGORIES=	misc # machine-learning
 #MASTER_SITES=	PYPI # no tests
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
 MAINTAINER=	yuri@FreeBSD.org
 COMMENT=	CLI and library for interacting with the Weights and Biases API
-WWW=		https://wandb.ai/
+WWW=		https://wandb.ai \
+		https://github.com/wandb/wandb
 
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
@@ -152,6 +153,6 @@ post-install:
 		${MV} ${STAGEDIR}${PREFIX}/bin/wb-${PYTHON_VER} ${STAGEDIR}${PREFIX}/bin/wb; \
 	fi
 
-# tests as of 0.31.2: 3518 passed, 281 skipped, 26 deselected, 4 xfailed, 2 xpassed in 85.13s (0:01:25)
+# tests as of 0.32.0: 3704 passed, 281 skipped, 26 deselected, 4 xfailed, 2 xpassed in 89.84s (0:01:29)
 
 .include <bsd.port.mk>

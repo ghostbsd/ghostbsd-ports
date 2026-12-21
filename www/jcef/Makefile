@@ -1,12 +1,16 @@
 PORTNAME=	jcef
 DISTVERSION=	152.0.7977.83	# To be supported by math/scilab !!!
+PORTREVISION=	1
 CATEGORIES=	www java
 
 MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Java Chromium Embedded Framework
 WWW=		https://github.com/chromiumembedded/java-cef
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
+
+ONLY_FOR_ARCHS=	amd64
+ONLY_FOR_ARCHS_REASON=	libvk_swiftshader.so is only available for amd64
 
 BUILD_DEPENDS=	bash:shells/bash	\
 		rsync:net/rsync
@@ -28,6 +32,7 @@ CMAKE_ARGS=	-DJAVA_HOME:PATH=${JAVA_HOME}	\
 		-DCEF_ROOT:PATH=${LOCALBASE}/lib/cef	\
 		-DCMAKE_MODULE_PATH:PATH=${LOCALBASE}/lib/cef/cmake
 CONFIGURE_WRKSRC=	${WRKSRC}/jcef_build
+NO_SHLIB_REQUIRES_GLOB=	libjawt.so
 BUILD_WRKSRC=	${CONFIGURE_WRKSRC}
 
 MAKE_ENV=	CLASSPATH="${JAVAJARDIR}/jogl2.jar:${JAVAJARDIR}/gluegen2.jar"

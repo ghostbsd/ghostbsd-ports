@@ -1,7 +1,6 @@
 PORTNAME=	citus
-PORTVERSION=	14.3.0
+PORTVERSION=	15.0.0
 DISTVERSIONPREFIX=	v
-PORTREVISION=	1
 CATEGORIES=	databases
 PKGNAMEPREFIX=	pg_
 
@@ -11,7 +10,7 @@ WWW=		https://www.citusdata.com/
 
 LICENSE=	AGPLv3
 
-USES=		compiler:c11 gmake pgsql:16+ autoreconf ssl
+USES=		compiler:c11 gmake pgsql:17+ autoreconf ssl
 
 LIB_DEPENDS=	liblz4.so:archivers/liblz4 \
 		libzstd.so:archivers/zstd

@@ -1,12 +1,13 @@
 PORTNAME=	resend
-DISTVERSION=	2.56.2
+DISTVERSION=	2.60.0
 CATEGORIES=	mail python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
 MAINTAINER=	tagattie@FreeBSD.org
 COMMENT=	Resend Python SDK
-WWW=		https://github.com/resend/resend-python
+WWW=		https://resend.com/ \
+		https://github.com/resend/resend-python
 
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE.md

@@ -13,6 +13,7 @@ WWW=		https://llvm.org/
 
 .include "${.CURDIR}/../llvm-devel/Makefile.LICENSE"
 
+# GhostBSD: depend on llvm-libs for shared library split (do not remove)
 LIB_DEPENDS=	libzstd.so:archivers/zstd \
 		libLLVM-${LLVM_MAJOR}.so:devel/llvm${LLVM_MAJOR}-libs
 
@@ -488,6 +489,14 @@ post-install:
 	${LN} -f ${STAGEDIR}${PREFIX}/bin/${FIRST_COMMAND}${LLVM_SUFFIX} \
 	    ${STAGEDIR}${PREFIX}/bin/${command}${LLVM_SUFFIX}
 .endfor
+# GhostBSD: remove shared libs now provided by devel/llvm18-libs (do not remove)
+	${RM} ${STAGEDIR}${LLVM_PREFIX}/lib/libLLVM-${LLVM_MAJOR}.so
+	${RM} ${STAGEDIR}${LLVM_PREFIX}/lib/libLLVM.so
+	${RM} ${STAGEDIR}${LLVM_PREFIX}/lib/libLLVM.so.${LLVM_MAJOR_MINOR}
+	${RM} ${STAGEDIR}${LLVM_PREFIX}/lib/libLTO.so
+	${RM} ${STAGEDIR}${LLVM_PREFIX}/lib/libLTO.so.${LLVM_MAJOR_MINOR}
+	${RM} ${STAGEDIR}${LLVM_PREFIX}/lib/libRemarks.so
+	${RM} ${STAGEDIR}${LLVM_PREFIX}/lib/libRemarks.so.${LLVM_MAJOR_MINOR}
 
 post-install-DOCS-on:
 	${RM} -r ${STAGEDIR}${DOCSDIR}

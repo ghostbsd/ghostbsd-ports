@@ -1,6 +1,6 @@
---- src/ui/views/focus/focus_manager.cc.orig	2026-10-18 18:43:23 UTC
+--- src/ui/views/focus/focus_manager.cc.orig	2026-11-24 12:50:30 UTC
 +++ src/ui/views/focus/focus_manager.cc
-@@ -641,7 +641,7 @@ bool FocusManager::RedirectAcceleratorTo
+@@ -649,7 +649,7 @@ bool FocusManager::RedirectAcceleratorTo
      return false;
    }
  
@@ -9,7 +9,7 @@
    // Processing an accelerator can delete things. Because we
    // need these objects afterwards on Linux, save widget_ as weak pointer and
    // save the close_on_deactivate property value of widget_delegate in a
-@@ -659,7 +659,7 @@ bool FocusManager::RedirectAcceleratorTo
+@@ -667,7 +667,7 @@ bool FocusManager::RedirectAcceleratorTo
    const bool accelerator_processed =
        focus_manager->ProcessAccelerator(accelerator);
  

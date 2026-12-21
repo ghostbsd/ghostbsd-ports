@@ -1,22 +1,24 @@
 PORTNAME=	uxplay
 DISTVERSIONPREFIX=	v
 DISTVERSION=	1.73.7
+PORTREVISION=	1
 CATEGORIES=	multimedia
 
 MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	AirPlay Unix mirroring server
 WWW=		https://github.com/FDH2/UxPlay
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-or-later
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 LIB_DEPENDS=	libdbus-1.so:devel/dbus \
 		libdns_sd.so:net/avahi-libdns \
 		libplist-2.0.so:devel/libplist
 
-USES=		cmake gettext-runtime gnome gstreamer localbase:ldflags \
+USES=		cmake cpe gettext-runtime gnome gstreamer localbase:ldflags \
 		pkgconfig python shebangfix ssl xorg
 USE_GITHUB=	yes
+CPE_VENDOR=	antimof
 GH_ACCOUNT=	FDH2
 GH_PROJECT=	UxPlay
 USE_GNOME=	glib20

@@ -1,7 +1,7 @@
 PORTNAME=	beats
 DISTVERSIONPREFIX=	v
 DISTVERSION=	9.2.8
-PORTREVISION=	8
+PORTREVISION=	9
 CATEGORIES=	sysutils
 MASTER_SITES=	https://raw.githubusercontent.com/${GH_ACCOUNT}/${GH_PROJECT}/${DISTVERSIONFULL}/:gomod
 PKGNAMESUFFIX=	${DISTVERSION:R:S|.||}
@@ -16,8 +16,10 @@ LICENSE=	APACHE20
 DEPRECATED=     Support for ${DISTVERSION:R}.x has ended 05 May 2026 - use ${PORTNAME}94 or ${PORTNAME}95 instead
 EXPIRATION_DATE=        2026-12-31
 
-USES=		go:modules
+USES=		cpe go:modules
 USE_GITHUB=	yes
+CPE_VENDOR=	elastic
+CPE_PRODUCT=	elastic_beats
 
 GH_ACCOUNT=	elastic
 

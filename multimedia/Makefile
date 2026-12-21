@@ -41,6 +41,7 @@
     SUBDIR += deforaos-player
     SUBDIR += dovi_tool
     SUBDIR += dragon
+    SUBDIR += dragon-media-backend
     SUBDIR += droidcam
     SUBDIR += dtv-scan-tables
     SUBDIR += dv2sub
@@ -71,9 +72,13 @@
     SUBDIR += get_iplayer
     SUBDIR += gmmlib
     SUBDIR += gmp-api
+    SUBDIR += go2rtc
     SUBDIR += go2tv
     SUBDIR += gpac
     SUBDIR += gpodder
+    SUBDIR += gpu-screen-recorder
+    SUBDIR += gpu-screen-recorder-notification
+    SUBDIR += gpu-screen-recorder-ui
     SUBDIR += graft
     SUBDIR += gst123
     SUBDIR += gstreamer1
@@ -194,7 +199,6 @@
     SUBDIR += libva-utils
     SUBDIR += libva-vdpau-driver
     SUBDIR += libvdpau
-    SUBDIR += libvdpau-va-gl
     SUBDIR += libvlcpp
     SUBDIR += libvpl
     SUBDIR += libvpl-tools

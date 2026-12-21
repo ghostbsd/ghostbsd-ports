@@ -1,6 +1,6 @@
---- src/ui/ozone/platform/x11/x11_window.cc.orig	2026-10-18 18:43:23 UTC
+--- src/ui/ozone/platform/x11/x11_window.cc.orig	2026-11-24 12:50:30 UTC
 +++ src/ui/ozone/platform/x11/x11_window.cc
-@@ -1546,7 +1546,7 @@ void X11Window::OnXWindowStateChanged()
+@@ -1568,7 +1568,7 @@ void X11Window::OnXWindowStateChanged()
    WindowTiledEdges tiled_state = GetTiledState();
    if (tiled_state != tiled_state_) {
      tiled_state_ = tiled_state;

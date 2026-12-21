@@ -1,6 +1,6 @@
---- tools/rust/build_crubit.py.orig	2026-11-17 11:49:09 UTC
+--- tools/rust/build_crubit.py.orig	2026-12-02 00:03:03 UTC
 +++ tools/rust/build_crubit.py
-@@ -128,7 +128,7 @@ CMAKE_STAMP_FILENAME = 'build_crubit_stamp'
+@@ -118,7 +118,7 @@ IS_MAC = sys.platform == 'darwin'
  
  IS_WIN = sys.platform == 'win32'
  IS_MAC = sys.platform == 'darwin'

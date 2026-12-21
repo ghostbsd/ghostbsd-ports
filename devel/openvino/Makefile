@@ -1,5 +1,6 @@
 PORTNAME=	openvino
 DISTVERSION=	2026.1.2
+PORTREVISION=	1
 CATEGORIES=	devel
 
 MAINTAINER=	freebsd@sysctl.cz
@@ -17,7 +18,8 @@ BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}jax>=0.4.2:math/py-jax@${PY_FLAVOR} \
 LIB_DEPENDS=	libOpenCL.so:devel/ocl-icd \
 		libtbb.so:devel/onetbb
 
-USES=		cmake pkgconfig python
+USES=		cmake cpe pkgconfig python
+CPE_VENDOR=	intel
 
 USE_GITHUB=	yes
 USE_LDCONFIG=	yes

@@ -1,6 +1,6 @@
---- src/chrome/browser/ui/actions/chrome_action_id.h.orig	2026-10-18 18:43:23 UTC
+--- src/chrome/browser/ui/actions/chrome_action_id.h.orig	2026-11-24 12:50:30 UTC
 +++ src/chrome/browser/ui/actions/chrome_action_id.h
-@@ -460,7 +460,7 @@
+@@ -299,7 +299,7 @@
    E(kActionVisitDesktopOfLruUser3, IDC_VISIT_DESKTOP_OF_LRU_USER_3) \
    E(kActionVisitDesktopOfLruUser4, IDC_VISIT_DESKTOP_OF_LRU_USER_4) \
    E(kActionVisitDesktopOfLruUser5, IDC_VISIT_DESKTOP_OF_LRU_USER_5)

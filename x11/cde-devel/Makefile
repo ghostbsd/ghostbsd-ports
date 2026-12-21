@@ -1,8 +1,9 @@
 PORTNAME=	cde
 PORTVERSION=	${COMMIT_DATE}
-CATEGORIES=	x11
 PORTREVISION=	1
-CPPFLAGS+=	-I${LOCALBASE}/lmdb0/include
+CATEGORIES=	x11
+CPPFLAGS+=	-I${LOCALBASE}/lmdb0/include \
+		 -I${LOCALBASE}/include/freetype2
 LDFLAGS+=	-L${LOCALBASE}/lmdb0/lib
 CONFIGURE_ENV+=	PKG_CONFIG_PATH=${LOCALBASE}/lmdb0/libdata/pkgconfig
 .if !defined(MASTERDIR)
@@ -16,8 +17,8 @@ WWW=		https://sourceforge.net/p/cdesktopenv/wiki/Home/
 USE_GITHUB=	yes
 GH_ACCOUNT=	cschuber
 GH_PROJECT=	cdesktopenv-code
-GH_TAGNAME=	ea25e781a
-COMMIT_DATE=	2026.10.24
+GH_TAGNAME=	05cd27e1c
+COMMIT_DATE=	2026.12.02
 
 LICENSE=	LGPL21
 
@@ -41,7 +42,8 @@ RUN_DEPENDS=	ksh93:shells/ksh			\
 		xrdb:x11/xrdb \
 		xset:x11/xset \
 		sessreg:x11/sessreg
-LIB_DEPENDS=	liblmdb0.so:databases/lmdb0
+LIB_DEPENDS=	liblmdb0.so:databases/lmdb0 \
+		libXft.so:x11-fonts/libXft
 
 USES=		autoreconf:build cpe iconv gmake jpeg libtool motif perl5 \
 		pkgconfig shebangfix tcl:86 xorg
@@ -140,7 +142,11 @@ post-install:
 	@${ECHO_CMD} MANPATH /usr/local/dt/share/man >  ${STAGEDIR}/${PREFIX}/etc/man.d/cde.conf
 	@${FIND} ${STAGEDIR}/${DT_PREFIX} -type f -exec ${SH} -c '${STRIP_CMD} {} > /dev/null 2>&1' \;
 	@${FIND} ${STAGEDIR}/${DT_PREFIX} -type f -name '*.bak' -delete
-	@cd ${WRKSRC}/examples && @${FIND} . | ${CPIO} -pd ${STAGEDIR}/${DT_PREFIX}/share
+	@${FIND} ${WRKSRC}/examples -type f -name '*.bak' -delete
+	cd ${WRKSRC} && ${COPYTREE_SHARE} examples ${STAGEDIR}${DT_PREFIX}/share
+	@${CHMOD} ${BINMODE} ${STAGEDIR}${DT_PREFIX}/share/examples/template/TemplateNew \
+		${STAGEDIR}${DT_PREFIX}/share/examples/template/TemplateOpen \
+		${STAGEDIR}${DT_PREFIX}/share/examples/template/TemplatePrint
 	@cd ${STAGEDIR}/${DT_PREFIX}; ${LN} -sf share/examples
 	# Only a problem on armv7 so far
 	${FIND} ${STAGEDIR}/${DT_PREFIX} -type f -name 'ecp.*' -delete

@@ -1,5 +1,5 @@
 PORTNAME=	watch
-DISTVERSION=	4.0.7
+DISTVERSION=	4.0.8
 CATEGORIES=	misc
 MASTER_SITES=	SF/procps-ng/Production
 PKGNAMEPREFIX=	gnu-
@@ -9,10 +9,12 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	GNU watch command
 WWW=		https://gitlab.com/procps-ng/procps/
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-only
 
-USES=		gettext-tools gmake libtool localbase:ldflags \
+USES=		cpe gettext-tools gmake libtool localbase:ldflags \
 		ncurses pkgconfig tar:xz
+CPE_VENDOR=	procps-ng_project
+CPE_PRODUCT=	procps-ng
 
 GNU_CONFIGURE=	yes
 

@@ -58,6 +58,7 @@
     SUBDIR += beets
     SUBDIR += bespokesynth
     SUBDIR += bharvestr-lv2
+    SUBDIR += birdnet-go
     SUBDIR += bjumblr-lv2
     SUBDIR += bliss
     SUBDIR += blop
@@ -525,7 +526,6 @@
     SUBDIR += noson
     SUBDIR += noson-app
     SUBDIR += nyquist
-    SUBDIR += oaml
     SUBDIR += ocp
     SUBDIR += odin2-synthesizer
     SUBDIR += ogg2mp3
@@ -773,6 +773,7 @@
     SUBDIR += spectmorph
     SUBDIR += spectrogram
     SUBDIR += speech-denoiser-lv2
+    SUBDIR += speech_tools
     SUBDIR += speex
     SUBDIR += speexdsp
     SUBDIR += spek

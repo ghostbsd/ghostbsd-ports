@@ -1,5 +1,5 @@
 PORTNAME=	fjord
-DISTVERSION=	0.4.5
+DISTVERSION=	0.5.1
 CATEGORIES=	sysutils
 MASTER_SITES=	https://github.com/daemonless/${PORTNAME}/releases/download/v${DISTVERSION}/
 
@@ -7,7 +7,7 @@ MAINTAINER=	ahze@FreeBSD.org
 COMMENT=	Web UI for managing container compose stacks
 WWW=		https://fjord.daemonless.io
 
-LICENSE=	BSD2CLAUSE
+LICENSE=	BSD-2-Clause
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 USES=		go:modules python:env

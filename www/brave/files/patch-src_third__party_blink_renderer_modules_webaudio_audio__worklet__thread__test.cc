@@ -1,6 +1,6 @@
---- src/third_party/blink/renderer/modules/webaudio/audio_worklet_thread_test.cc.orig	2026-05-07 17:02:56 UTC
+--- src/third_party/blink/renderer/modules/webaudio/audio_worklet_thread_test.cc.orig	2026-11-24 12:50:30 UTC
 +++ src/third_party/blink/renderer/modules/webaudio/audio_worklet_thread_test.cc
-@@ -466,7 +466,7 @@ class AudioWorkletThreadPriorityTest
+@@ -463,7 +463,7 @@ class AudioWorkletThreadPriorityTest
      // acquire SCHED_RR, so the thread remains in SCHED_NORMAL. However,
      // ChromeOS applies specific optimizations (Nice -10 and uclamp boost)
      // that are not present on standard Linux.

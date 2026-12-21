@@ -1,5 +1,5 @@
 PORTNAME=	mlflow-skinny
-PORTVERSION=	3.18.0
+PORTVERSION=	3.18.2
 CATEGORIES=	misc python # machine-learning
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -40,8 +40,10 @@ RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}anyio>=3.6.2:devel/py-anyio@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}typing-extensions>=4.0.0:devel/py-typing-extensions@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}uvicorn>0:www/py-uvicorn@${PY_FLAVOR}
 
-USES=		python shebangfix
+USES=		cpe python shebangfix
 USE_PYTHON=	pep517 autoplist concurrent
+CPE_VENDOR=	lfprojects
+CPE_PRODUCT=	mlflow
 
 SHEBANG_FILES=	mlflow/assistant/skills/hooks/mlflow-suggest-hook.py \
 		mlflow/assistant/skills/mlflow-sagemaker/scripts/discover_arns.py \
@@ -53,6 +55,8 @@ SHEBANG_FILES=	mlflow/assistant/skills/hooks/mlflow-suggest-hook.py \
 		mlflow/assistant/skills/tests/scripts/setup_langgraph_autolog_guidance.py \
 		mlflow/assistant/skills/tests/scripts/setup_trace_cases.py \
 		mlflow/assistant/skills/tests/test_skill.py
+
+CONFLICTS_INSTALL=	${PYTHON_PKGNAMEPREFIX}mlflow-tracing # both install mlflow/__init__.py, see https://github.com/mlflow/mlflow/issues/29263
 
 NO_ARCH=	yes
 

@@ -259,13 +259,13 @@
     SUBDIR += libfakekey
     SUBDIR += libfm
     SUBDIR += libfm-extra
-    SUBDIR += libfm-qt
     SUBDIR += libfm-qt6
     SUBDIR += libgnomekbd
     SUBDIR += libinput
     SUBDIR += libmatekbd
     SUBDIR += libsx
     SUBDIR += libsynaptics
+    SUBDIR += libvibrant
     SUBDIR += libwacom
     SUBDIR += libwinpos
     SUBDIR += libxcb
@@ -587,7 +587,6 @@
     SUBDIR += xascii
     SUBDIR += xauth
     SUBDIR += xautolock
-    SUBDIR += xautomation
     SUBDIR += xbacklight
     SUBDIR += xballoon
     SUBDIR += xbanish
