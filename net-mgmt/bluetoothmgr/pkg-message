@@ -1,0 +1,12 @@
+[
+{ type: install
+  message: <<EOM
+Start the BluetoothMgr daemon now and at every boot:
+
+  # sysrc bluetoothmgrd_enable=YES
+  # service bluetoothmgrd start
+
+The Bluetooth icon shows at the next login.
+EOM
+}
+]

@@ -21,6 +21,7 @@
     SUBDIR += bgpuma
     SUBDIR += bind_exporter
     SUBDIR += blackbox_exporter
+    SUBDIR += bluetoothmgr
     SUBDIR += bosun
     SUBDIR += bpft
     SUBDIR += braa
