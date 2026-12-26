@@ -1,0 +1,4 @@
+BluetoothMgr finds, pairs and connects Bluetooth devices, and plays sound
+to Bluetooth headsets and speakers. It has a daemon, a notification area
+icon, a MATE panel applet and a settings window. The icon shows only when
+the computer has a Bluetooth adapter.
