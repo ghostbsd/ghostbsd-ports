@@ -1,0 +1,7 @@
+bin/bluetoothmgr-settings
+bin/bluetoothmgr-status-icon
+etc/rc.d/bluetoothmgrd
+etc/xdg/autostart/bluetoothmgr-status-icon.desktop
+lib/mate-panel/libbluetoothmgr-applet.so
+sbin/bluetoothmgrd
+share/mate-panel/applets/org.ghostbsd.BluetoothMgrApplet.mate-panel-applet

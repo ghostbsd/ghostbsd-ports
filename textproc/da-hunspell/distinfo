@@ -1,0 +1,5 @@
+TIMESTAMP = 1797981130
+SHA256 (hunspell/da-hunspell-2.9.101/da_DK.aff) = ee4fe193d19b72aa64bc0d2b9bcdf44ee44f11d9b4e7dcf6da36fd0e91528561
+SIZE (hunspell/da-hunspell-2.9.101/da_DK.aff) = 82864
+SHA256 (hunspell/da-hunspell-2.9.101/da_DK.dic) = 298aabeca362ee2c71836c5c7748d22080a460bd7193e6fbd2471f27a70d0fd3
+SIZE (hunspell/da-hunspell-2.9.101/da_DK.dic) = 3894244

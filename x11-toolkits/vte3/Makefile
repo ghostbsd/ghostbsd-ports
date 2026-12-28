@@ -1,5 +1,6 @@
 PORTNAME=	vte
 PORTVERSION=	0.80.5
+PORTREVISION=	1
 CATEGORIES=	x11-toolkits gnome
 MASTER_SITES=	GNOME
 PKGNAMESUFFIX=	3
@@ -55,5 +56,9 @@ GNUTLS_MESON_TRUE=	gnutls
 GTK4_LIB_DEPENDS=	libgraphene-1.0.so:graphics/graphene
 GTK4_USE=		GNOME=gtk40
 GTK4_MESON_TRUE=	gtk4
+
+# GhostBSD: skip the demo terminal, upstream has no meson option for it.
+post-patch:
+	@${REINPLACE_CMD} -e "/^subdir('app')/d" ${WRKSRC}/src/meson.build
 
 .include <bsd.port.mk>

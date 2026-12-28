@@ -1,6 +1,6 @@
 PORTNAME=	ginrose
 DISTVERSIONPREFIX=	v
-DISTVERSION=	26.1.3.1
+DISTVERSION=	26.1.5.1
 CATEGORIES=	games
 
 MAINTAINER=	rafaelpasquarella@gmail.com
@@ -22,6 +22,10 @@ USES=		cargo desktop-file-utils gnome
 USE_GITHUB=	yes
 GH_ACCOUNT=	nunreasonable
 USE_GNOME=	cairo glib20 gtk40 libadwaita
+
+# ginrose-arthemis is the launcher for test builds
+CARGO_BUILD_ARGS=	--bin ginrose --bin ginrose-studio
+CARGO_INSTALL_ARGS=	--bin ginrose --bin ginrose-studio
 
 ICON_SIZES=	16 24 32 48 64 128 256 512
 

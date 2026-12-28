@@ -138,6 +138,7 @@
     SUBDIR += cy-aspell
     SUBDIR += cy-hunspell
     SUBDIR += da-aspell
+    SUBDIR += da-hunspell
     SUBDIR += dadadodo
     SUBDIR += dasel
     SUBDIR += datamash
