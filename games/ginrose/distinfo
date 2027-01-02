@@ -1,4 +1,4 @@
-TIMESTAMP = 1797955801
+TIMESTAMP = 1798892509
 SHA256 (rust/crates/adler2-2.0.1.crate) = 320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa
 SIZE (rust/crates/adler2-2.0.1.crate) = 13366
 SHA256 (rust/crates/aho-corasick-1.1.5.crate) = c982642fa9e8606056828ee9a8505737230110bb1099153c79efe865c59d12ba
@@ -423,5 +423,5 @@ SHA256 (rust/crates/zune-core-0.5.4.crate) = c1a65ee146f41cb456b005bc898af3ab149
 SIZE (rust/crates/zune-core-0.5.4.crate) = 30963
 SHA256 (rust/crates/zune-jpeg-0.5.15.crate) = 27bc9d5b815bc103f142aa054f561d9187d191692ec7c2d1e2b4737f8dbd7296
 SIZE (rust/crates/zune-jpeg-0.5.15.crate) = 88879
-SHA256 (nunreasonable-ginrose-v26.1.5.1_GH0.tar.gz) = a529eed889ad7e1fa8ea0b7c1b50814fbf881abca48bee3ee7d66a6cf96d93e1
-SIZE (nunreasonable-ginrose-v26.1.5.1_GH0.tar.gz) = 5471461
+SHA256 (nunreasonable-ginrose-v27.2.0.0_GH0.tar.gz) = 911ca8b81f947d9b908d0082a0bfb9232b59b9cb85cdc768f93677d0263ef584
+SIZE (nunreasonable-ginrose-v27.2.0.0_GH0.tar.gz) = 5548826
