@@ -1,6 +1,6 @@
 PORTNAME=	ginrose
 DISTVERSIONPREFIX=	v
-DISTVERSION=	26.1.5.1
+DISTVERSION=	27.2.0.0
 CATEGORIES=	games
 
 MAINTAINER=	rafaelpasquarella@gmail.com
@@ -13,6 +13,7 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 ONLY_FOR_ARCHS=	amd64
 ONLY_FOR_ARCHS_REASON=	Roblox ships x86-64 macOS clients only
 
+LIB_DEPENDS=	libgraphene-1.0.so:graphics/graphene
 RUN_DEPENDS=	rosemary:emulators/rosemary-ginrose \
 		dejavu>0:x11-fonts/dejavu \
 		gtk-update-icon-cache:graphics/gtk-update-icon-cache \
