@@ -1,4 +1,4 @@
-TIMESTAMP = 1797955801
+TIMESTAMP = 1798892509
 SHA256 (rust/crates/ab_glyph_rasterizer-0.1.10.crate) = 366ffbaa4442f4684d91e2cd7c5ea7c4ed8add41959a31447066e279e432b618
 SIZE (rust/crates/ab_glyph_rasterizer-0.1.10.crate) = 11206
 SHA256 (rust/crates/addr2line-0.27.1.crate) = e567177890eb1617b1f774005b66b26b2377afd138a2ca37aae7d8f0c81429d4
@@ -813,5 +813,5 @@ SHA256 (microlift-mmapio-63737181a5d41923a8c8d9a837f1460c102c0ada_GH0.tar.gz) = 
 SIZE (microlift-mmapio-63737181a5d41923a8c8d9a837f1460c102c0ada_GH0.tar.gz) = 16751
 SHA256 (nunreasonable-microlift-466fe27724e971604fc761dab67e7bb043df6a66_GH0.tar.gz) = 6aa4465c03a0ab5e32355f662529dbce41cd3fb9fff6c4e41958d3587375b547
 SIZE (nunreasonable-microlift-466fe27724e971604fc761dab67e7bb043df6a66_GH0.tar.gz) = 655557
-SHA256 (nunreasonable-ginrose-rosemary-26.1.5.1-ginrose-26.1.5.1_GH0.tar.gz) = c9923e0cb4e0c6ef1f0ed725bcc9c3f623319993d3fa4b45544f283664037b16
-SIZE (nunreasonable-ginrose-rosemary-26.1.5.1-ginrose-26.1.5.1_GH0.tar.gz) = 6966389
+SHA256 (nunreasonable-ginrose-rosemary-27.2.0.0-ginrose-27.2.0.0_GH0.tar.gz) = a1234f3e904dd21663f66c24ba2157d4f95ccfe737fa212ef8cdd6b6965c027c
+SIZE (nunreasonable-ginrose-rosemary-27.2.0.0-ginrose-27.2.0.0_GH0.tar.gz) = 7163750
